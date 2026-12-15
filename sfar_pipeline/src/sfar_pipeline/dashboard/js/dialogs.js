@@ -112,8 +112,26 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
     }
   });
 
+  let returnDialogAfterPdf = null;
+  pdfDialog.addEventListener("close", () => {
+    if (returnDialogAfterPdf && !returnDialogAfterPdf.open) {
+      const dlg = returnDialogAfterPdf;
+      returnDialogAfterPdf = null;
+      dlg.showModal();
+    }
+  });
+
   async function openPdfModal({ reportId, pdfPage, title = "SFAR Source Page", badge = "PDF PROVENANCE", bbox = null }) {
     if (!reportId) return;
+    if (indDialog.open) {
+      returnDialogAfterPdf = indDialog;
+      indDialog.close();
+    } else if (tblDialog.open) {
+      returnDialogAfterPdf = tblDialog;
+      tblDialog.close();
+    } else {
+      returnDialogAfterPdf = null;
+    }
     document.getElementById("pdf-dialog-badge").textContent = badge;
     document.getElementById("pdf-dialog-title").textContent = title;
     activePdfState = {

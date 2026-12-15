@@ -976,6 +976,8 @@ dialog.drawer-dialog .dialog-shell {
   justify-content: space-between;
   gap: 8px;
   inline-size: 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   text-align: start;
   padding: 8px 10px;
   border: 1px solid var(--border);

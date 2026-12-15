@@ -295,6 +295,39 @@ class SFARDataService:
             },
         }
 
+    def _clean_toc_entries(self, r: _ReportIndex) -> list[dict[str, Any]]:
+        """Filter raw PDF filename/hash bookmarks and fall back to extracted section headings if needed."""
+        raw_toc = r.bundle.get("toc", [])
+        clean = [
+            t
+            for t in raw_toc
+            if t.get("title")
+            and not t["title"].lower().strip().endswith(".pdf")
+            and not (len(t["title"].strip()) >= 32 and all(ch in "0123456789abcdefABCDEF" for ch in t["title"].strip()))
+        ]
+        if clean:
+            return clean
+        # Fallback: derive clean chapter/section jump points from extracted tables/findings
+        derived: list[dict[str, Any]] = []
+        seen_ch: set[str] = set()
+        for f in r.bundle.get("findings", []):
+            ch = str(f.get("chapter_no") or "")
+            sec = str(f.get("section_no") or "")
+            key = sec or ch
+            if key and key not in seen_ch and f.get("provenance", {}).get("pdf_page"):
+                seen_ch.add(key)
+                derived.append(
+                    {
+                        "level": 1 if "." not in sec else 2,
+                        "section_code": sec or f"Ch.{ch}",
+                        "title": f.get("title") or f"Section {key}",
+                        "printed_page": f["provenance"].get("printed_page"),
+                        "pdf_page": f["provenance"]["pdf_page"],
+                        "source": "derived_section",
+                    }
+                )
+        return derived[:12]
+
     def get_overview(
         self,
         state_code: Optional[str] = None,
@@ -634,7 +667,7 @@ class SFARDataService:
                     "report_number": reps[0].metadata.get("report_number"),
                     "schema_version": reps[0].metadata.get("schema_version"),
                     "total_pages": reps[0].metadata.get("total_pages"),
-                    "toc": reps[0].bundle.get("toc", []),
+                    "toc": self._clean_toc_entries(reps[0]),
                 }
             ),
             "selected_fy": selected_fy,
