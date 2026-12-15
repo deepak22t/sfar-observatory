@@ -1,0 +1,106 @@
+alias_text,normalized_alias,indicator_id,source_context,match_type,verified
+Gross State Domestic Product,gross state domestic product,SFAR.MACRO.GSDP,Standard SFAR Ch.1,exact,true
+GSDP at current prices,gsdp at current prices,SFAR.MACRO.GSDP,Table 1.2 / 15FC,exact,true
+GSDP,gsdp,SFAR.MACRO.GSDP,Abbreviation,exact,true
+Per Capita Income,per capita income,SFAR.MACRO.PCI,Chart 1.2,exact,true
+Per Capita GSDP,per capita gsdp,SFAR.MACRO.PCI,State variations,semantic_alias,true
+Total Receipts,total receipts,SFAR.REC.TOTAL,Snapshot of Finances,exact,true
+Consolidated Fund Receipts,consolidated fund receipts,SFAR.REC.TOTAL,App 1.2,exact,true
+Revenue Receipts,revenue receipts,SFAR.REC.REV.TOTAL,Table 1.3 / Table 1.5 / PFI,exact,true
+Total Revenue Receipts,total revenue receipts,SFAR.REC.REV.TOTAL,State variations,exact,true
+State's Own Revenue,states own revenue,SFAR.REC.REV.STATE_OWN,SFAR text,exact,true
+State Own Revenue (Tax + Non-Tax),state own revenue tax non tax,SFAR.REC.REV.STATE_OWN,PFI Dashboard,exact,true
+Own-Tax Revenue,own tax revenue,SFAR.REC.REV.OWN_TAX,Karnataka SFAR Table 1.6,exact,true
+Own Tax Revenue,own tax revenue,SFAR.REC.REV.OWN_TAX,PFI / Digital Portal,exact,true
+State's Own Tax Revenue,states own tax revenue,SFAR.REC.REV.OWN_TAX,Legacy SFARs,exact,true
+State Own Tax Revenue,state own tax revenue,SFAR.REC.REV.OWN_TAX,PFI Dashboard,exact,true
+Tax Revenue raised by the State,tax revenue raised by the state,SFAR.REC.REV.OWN_TAX,State variations,semantic_alias,true
+State Goods and Services Tax,state goods and services tax,SFAR.REC.REV.OWN_TAX.SGST,Table 1.6 / St.14,exact,true
+State GST (SGST),state gst sgst,SFAR.REC.REV.OWN_TAX.SGST,PFI Dashboard,exact,true
+SGST,sgst,SFAR.REC.REV.OWN_TAX.SGST,Table 1.6,exact,true
+Taxes on Sales Trade etc.,taxes on sales trade etc,SFAR.REC.REV.OWN_TAX.VAT_SALES,Table 1.6 / LMMH 0040,exact,true
+Sales Tax / VAT,sales tax vat,SFAR.REC.REV.OWN_TAX.VAT_SALES,State variations,exact,true
+Non-Tax Revenue,non tax revenue,SFAR.REC.REV.OWN_NON_TAX,SFAR Digital Dashboard,exact,true
+Own Non-Tax Revenue,own non tax revenue,SFAR.REC.REV.OWN_NON_TAX,State variations,exact,true
+State Own Non-Tax Revenue,state own non tax revenue,SFAR.REC.REV.OWN_NON_TAX,PFI Dashboard,exact,true
+Share of Union Taxes & Duties,share of union taxes duties,SFAR.REC.REV.UNION_SHARE,PFI Dashboard,exact,true
+State's share in Union Taxes and Duties,states share in union taxes and duties,SFAR.REC.REV.UNION_SHARE,Karnataka Table 1.8,exact,true
+Share of Net Proceeds assigned to States,share of net proceeds assigned to states,SFAR.REC.REV.UNION_SHARE,Finance Accounts / SFAR,semantic_alias,true
+Central Tax Devolution,central tax devolution,SFAR.REC.REV.UNION_SHARE,State variations,semantic_alias,true
+Grants-in-aid from Government of India,grants in aid from government of india,SFAR.REC.REV.GOI_GRANTS,Karnataka Table 1.9,exact,true
+Grants-in-Aid from GoI,grants in aid from goi,SFAR.REC.REV.GOI_GRANTS,PFI Dashboard,exact,true
+Grants from the Centre,grants from the centre,SFAR.REC.REV.GOI_GRANTS,PFI / State variations,exact,true
+Arrears of Revenue,arrears of revenue,SFAR.REC.REV.ARREARS_GROSS,Table 1.34,exact,true
+Capital Receipts,capital receipts,SFAR.REC.CAP.TOTAL,Table 1.12,exact,true
+Public Debt Receipts,public debt receipts,SFAR.REC.CAP.DEBT,Table 1.12,exact,true
+Non-Debt Capital Receipts,non debt capital receipts,SFAR.REC.CAP.NON_DEBT,Table 1.12 / Preface,exact,true
+Recoveries of Loans and Advances,recoveries of loans and advances,SFAR.REC.CAP.NON_DEBT,Table 1.12,partial_component,true
+Total Expenditure,total expenditure,SFAR.EXP.TOTAL,Table 1.14,exact,true
+Aggregate Expenditure,aggregate expenditure,SFAR.EXP.TOTAL,Legacy SFARs,semantic_alias,true
+Revenue Expenditure,revenue expenditure,SFAR.EXP.REV.TOTAL,Table 1.16 / PFI,exact,true
+Committed Expenditure,committed expenditure,SFAR.EXP.REV.COMMITTED,Table 1.18,exact,true
+Salaries and Wages,salaries and wages,SFAR.EXP.REV.SALARIES,Table 1.18,exact,true
+Interest Payments and Servicing of Debt,interest payments and servicing of debt,SFAR.EXP.REV.INTEREST,LMMH 2049,exact,true
+Interest Payment & Debt Service,interest payment debt service,SFAR.EXP.REV.INTEREST,PFI Dashboard,exact,true
+Capital Expenditure,capital expenditure,SFAR.EXP.CAP.OUTLAY,Table 1.22(a) / PFI,exact,true
+Capital Outlay,capital outlay,SFAR.EXP.CAP.OUTLAY,PFI Single-State Home,exact,true
+Revenue Deficit (-)/Surplus (+),revenue deficit surplus,SFAR.DEF.REVENUE,Table 1.3 / FRBM Table,exact,true
+Revenue Surplus / Deficit,revenue surplus deficit,SFAR.DEF.REVENUE,State variations,exact,true
+Fiscal Deficit (-)/Surplus (+),fiscal deficit surplus,SFAR.DEF.FISCAL,Table 1.3 / FRBM Table,exact,true
+Gross Fiscal Deficit,gross fiscal deficit,SFAR.DEF.FISCAL,RBI / Legacy SFARs,exact,true
+Primary Deficit (-)/Surplus (+),primary deficit surplus,SFAR.DEF.PRIMARY,Table 1.3 / 1.32,exact,true
+Post-Audit Revenue Deficit,post audit revenue deficit,SFAR.DEF.REVENUE_POST_AUDIT,Table 1.31,exact,true
+Post-Audit Fiscal Deficit,post audit fiscal deficit,SFAR.DEF.FISCAL_POST_AUDIT,Table 1.31,exact,true
+Total Outstanding Liabilities,total outstanding liabilities,SFAR.DEBT.OUTSTANDING_TOTAL,Table 1.28,exact,true
+Outstanding Fiscal Liabilities,outstanding fiscal liabilities,SFAR.DEBT.OUTSTANDING_TOTAL,PFI Dashboard,exact,true
+Public Debt + Other Liabilities,public debt other liabilities,SFAR.DEBT.OUTSTANDING_TOTAL,PFI All-States Home,exact,true
+Total Liabilities,total liabilities,SFAR.DEBT.OUTSTANDING_TOTAL,Table 1.28,exact,true
+Off-budget borrowings,off budget borrowings,SFAR.DEBT.OFF_BUDGET,Table 1.28 / Table 3.1,exact,true
+Debt Sustainability Indicators,debt sustainability indicators,SFAR.DEBT.DSA_DOMAR_GAP,Table 1.32,parent_table,true
+Domar Gap,domar gap,SFAR.DEBT.DSA_DOMAR_GAP,Table 1.32,exact,true
+Guarantees given by the State Government,guarantees given by the state government,SFAR.DEBT.GUARANTEES_OUTSTANDING,Table 1.33,exact,true
+Contingent Liabilities,contingent liabilities,SFAR.DEBT.GUARANTEES_OUTSTANDING,Section 1.5.6,exact,true
+Excess expenditure requiring regularisation,excess expenditure requiring regularisation,SFAR.CTRL.EXCESS_EXP_CURRENT,Table 2.6,exact,true
+Unregularised excess expenditure,unregularised excess expenditure,SFAR.CTRL.EXCESS_EXP_PRIOR_PENDING,Table 2.8,exact,true
+Additional amounts released through executive orders,additional amounts released through executive orders,SFAR.CTRL.EXEC_ORDERS_NO_SANCTION,Table 2.5,exact,true
+Savings not Surrendered,savings not surrendered,SFAR.CTRL.UNSURRENDERED_SAVINGS,Appendix 2.11,exact,true
+Misclassification of revenue expenditure as capital expenditure,misclassification of revenue expenditure as capital expenditure,SFAR.CTRL.MISCLASSIFICATION_REV_CAP,Table 2.14 / App 2.13,exact,true
+Utilisation Certificates pending,utilisation certificates pending,SFAR.QUAL.UC_PENDING_AMT,Table 3.4,exact,true
+Delay in submission of Utilisation Certificates,delay in submission of utilisation certificates,SFAR.QUAL.UC_PENDING_AMT,Section 3.3,exact,true
+Abstract Contingent bills pending,abstract contingent bills pending,SFAR.QUAL.AC_BILLS_PENDING_AMT,Table 3.5,exact,true
+Pending AC / NDC bills,pending ac ndc bills,SFAR.QUAL.AC_BILLS_PENDING_AMT,Section 3.4,exact,true
+Personal Deposit Accounts closing balance,personal deposit accounts closing balance,SFAR.QUAL.PD_CLOSING_BALANCE,Tables 3.6-3.8,exact,true
+Inoperative PD accounts,inoperative pd accounts,SFAR.QUAL.PD_INOPERATIVE_BALANCE,Appendix 3.1,exact,true
+PD Accounts with negative balance,pd accounts with negative balance,SFAR.QUAL.PD_NEGATIVE_BALANCE,Appendix 3.2,exact,true
+Operation of Minor Head-800,operation of minor head 800,SFAR.QUAL.MINOR_800_EXP_AMT,Section 3.6 / Table 3.9,exact,true
+Balances under Suspense and Remittance Heads,balances under suspense and remittance heads,SFAR.QUAL.SUSPENSE_DDR_NET,Table 3.11,exact,true
+Compliance to Accounting Standards (IGAS),compliance to accounting standards igas,SFAR.QUAL.IGAS_COMPLIANCE_SCORE,Table 3.13,exact,true
+Arrears of accounts of Autonomous Bodies,arrears of accounts of autonomous bodies,SFAR.QUAL.AUTONOMOUS_ACCOUNTS_PENDING,Table 3.14,exact,true
+Misappropriations losses thefts,misappropriations losses thefts,SFAR.QUAL.MISAPPROPRIATION_AMT,Tables 3.15-3.16,exact,true
+Gross State Value Added,gross state value added,SFAR.MACRO.GSVA_TOTAL,TN & MH Ch.1 1.1.2.2,exact,true
+GSVA,gsva,SFAR.MACRO.GSVA_TOTAL,TN & MH Ch.1,exact,true
+Labour Force Participation Rate,labour force participation rate,SFAR.MACRO.LFPR,J&K UTFAR Table 1.1,exact,true
+Petroleum royalty,petroleum royalty,SFAR.REC.REV.MINING_PETROLEUM_ROYALTY,Assam Table 1.7 & 1.37,exact,true
+Non-Ferrous Mining and Metallurgical Industries,non ferrous mining and metallurgical industries,SFAR.REC.REV.MINING_PETROLEUM_ROYALTY,Assam Table 1.7,exact,true
+Additional Resource Mobilisation,additional resource mobilisation,SFAR.REC.REV.ADDITIONAL_RESOURCE_MOB,J&K UTFAR Table 1.3,exact,true
+State Finance Commission grants,state finance commission grants,SFAR.EXP.REV.SFC_GRANTS_DUE_RELEASED,TN Table 1.20(b)-(c); KA Table 1.22,exact,true
+Financial Performance of DISCOMs,financial performance of discoms,SFAR.EXP.DISCOM.SUBSIDY_LOSS,TN 3.14; Assam 1.2.4.2,exact,true
+Tariff subsidy and grants to DISCOMs,tariff subsidy and grants to discoms,SFAR.EXP.DISCOM.SUBSIDY_LOSS,TN Table 3.14; Assam Tables 1.23-1.25,exact,true
+Erosion of net worth of SPSEs,erosion of net worth of spses,SFAR.EXP.SPSE.NET_PROFIT_LOSS,Legacy Ch.5,exact,true
+Net Present Value of State Government Investment,net present value of state government investment,SFAR.EXP.SPSE.NPV_INVESTMENT,Legacy App 5.3,exact,true
+Ways and Means Advances,ways and means advances,SFAR.DEBT.WMA_DAYS_AMOUNT,Assam 1.5.4; J&K 1.4.3; TN 1.4.3,exact,true
+Special Drawing Facilities,special drawing facilities,SFAR.DEBT.WMA_DAYS_AMOUNT,RBI / SFAR Cash Balances,semantic_alias,true
+Overdraft from RBI,overdraft from rbi,SFAR.DEBT.OVERDRAFT_DAYS_AMOUNT,J&K 1.4.3; Assam 1.4.3,exact,true
+Post audit Total Public Debt,post audit total public debt,SFAR.DEBT.POST_AUDIT_PUBLIC_DEBT,MH Table 1.31,exact,true
+Unapportioned balances,unapportioned balances,SFAR.DEBT.UNAPPORTIONED_REORG_BALANCES,J&K UTFAR 1.4.2-1.4.3,exact,true
+Advances from Contingency Fund,advances from contingency fund,SFAR.CTRL.CONTINGENCY_ADVANCES,TN 2.7; MH 2.7,exact,true
+Detailed head 99 - Miscellaneous,detailed head 99 miscellaneous,SFAR.CTRL.OMNIBUS_HEAD_99_MISC,TN 2.8.1 & App 2.13,exact,true
+Surrenders in excess of Savings,surrenders in excess of savings,SFAR.CTRL.SURRENDER_EXCESS_SAVINGS,J&K App 2.11,exact,true
+Good Practices,good practices,SFAR.CTRL.GOOD_PRACTICES_COUNT,TN 2.10; MH 1.7/2.9/3.16; Assam 1.8,exact,true
+Unspent amount lying in the Bank Accounts of DDOs,unspent amount lying in the bank accounts of ddos,SFAR.QUAL.DDO_UNSPENT_BANK_BALANCES,MH 3.3; TN 3.3,exact,true
+Funds outside Government accounts,funds outside government accounts,SFAR.QUAL.OUTSIDE_GOVT_FUNDS,MH 3.3; J&K 3.3; Legacy 4.1,exact,true
+Unadjusted Temporary Advances,unadjusted temporary advances,SFAR.QUAL.TEMP_ADVANCES_TA_BILLS,TN 3.5 Table 3.7,exact,true
+TA bills pending,ta bills pending,SFAR.QUAL.TEMP_ADVANCES_TA_BILLS,TN 3.5,semantic_alias,true
+Lapse of deposits to the Government,lapse of deposits to the government,SFAR.QUAL.LAPSE_OF_DEPOSITS,TN 3.11,exact,true
+Funds transferred directly to State implementing agencies,funds transferred directly to state implementing agencies,SFAR.QUAL.DIRECT_CENTRAL_TRANSFERS_SIA,Legacy Ch.4 4.3,exact,true
+Pending ATNs,pending atns,SFAR.QUAL.PAC_PENDING_ATNS,TN 3.16.2,exact,true

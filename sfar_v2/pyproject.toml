@@ -1,0 +1,39 @@
+[project]
+name = "sfar-pipeline-v2"
+version = "0.2.0"
+description = "Quality-gated extraction for CAG State Finances Audit Reports (SFAR/UTFAR)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.1.0",
+    "flashtext>=2.7",
+    "lark>=1.2.2",
+    "pandas>=2.2.0",
+    "pdfplumber>=0.11.4",
+    "pikepdf>=9.4.0",
+    "pydantic>=2.9.0",
+    "pymupdf>=1.24.10",
+    "rapidfuzz>=3.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+scanned = [
+    "img2table>=1.4.0",
+    "gmft>=0.4.0",
+]
+
+[project.scripts]
+sfar-extract-v2 = "sfar_v2.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sfar_v2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

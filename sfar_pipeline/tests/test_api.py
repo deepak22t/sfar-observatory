@@ -107,6 +107,10 @@ def test_pillars_indicator_table_search_and_pdf_render() -> None:
     assert pdf_res.status_code == 200
     assert "inline" in pdf_res.headers.get("content-disposition", "").lower()
 
+    fnd_res = client.get("/api/findings?state=ALL&fy=ALL").json()
+    assert fnd_res["count"] >= 100
+    assert all(f.get("report_id") and (f.get("provenance") or {}).get("pdf_page", 0) >= 1 for f in fnd_res["items"])
+
 
 def test_dynamic_discovery_with_new_state_bundle(tmp_path: Path) -> None:
     """Dropping any new state/year bundle dynamically updates meta, GeoJSON, and overview without code edits."""

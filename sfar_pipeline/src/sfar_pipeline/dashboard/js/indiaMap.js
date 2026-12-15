@@ -62,16 +62,20 @@ function computeProjection(geojson) {
 }
 
 function colorForValue(val, minVal, maxVal) {
-  if (val === null || val === undefined || Number.isNaN(val)) {
-    return "#2563eb";
-  }
+  const isDark =
+    document.documentElement.dataset.theme === "dark" ||
+    (!document.documentElement.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
   const denom = Math.max(maxVal - minVal, 1e-6);
-  const t = maxVal === minVal ? 0.68 : Math.min(1, Math.max(0.15, (val - minVal) / denom));
-  // Rich sapphire-to-teal civic scale
-  const r = Math.round(56 - t * 38);
-  const g = Math.round(130 + t * 18);
-  const b = Math.round(246 - t * 65);
-  return `rgb(${r}, ${g}, ${b})`;
+  const t =
+    val === null || val === undefined || Number.isNaN(val) || maxVal === minVal
+      ? 0.65
+      : Math.min(1, Math.max(0.2, (val - minVal) / denom));
+  if (isDark) {
+    const g = Math.round(92 + t * 135);
+    return `rgb(${g}, ${g}, ${g + 4})`;
+  }
+  const g = Math.round(115 - t * 92);
+  return `rgb(${g}, ${g}, ${g + 4})`;
 }
 
 export function renderIndiaMap(container, {
@@ -122,14 +126,14 @@ export function renderIndiaMap(container, {
       </div>
 
       <div class="map-legend">
-        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center">
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
           <span class="legend-swatch">
-            <span class="swatch-box" style="background:#2563eb"></span>
-            <span>Ingested SFAR Data (${byCode.size} ${byCode.size === 1 ? "State" : "States"})</span>
+            <span class="swatch-box" style="background:var(--ink)"></span>
+            <span>Ingested (${byCode.size})</span>
           </span>
           <span class="legend-swatch">
             <span class="swatch-box" style="background:var(--map-inactive); border:1px solid var(--border-strong)"></span>
-            <span>Not Yet Ingested</span>
+            <span>Not Ingested</span>
           </span>
         </div>
         ${selectedStateCode && selectedStateCode !== "ALL"

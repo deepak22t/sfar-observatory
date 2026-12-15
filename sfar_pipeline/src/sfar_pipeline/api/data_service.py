@@ -651,7 +651,8 @@ class SFARDataService:
     def _enrich_finding(self, r: _ReportIndex, f: dict[str, Any]) -> dict[str, Any]:
         """Ensure report_id and clickable referenced_table_links are populated on every finding."""
         table_links = []
-        for ref in f.get("referenced_tables", []):
+        seen_uids: set[str] = set()
+        for ref in [*(f.get("referenced_tables") or []), *(f.get("referenced_appendices") or [])]:
             ref_norm = str(ref).strip().lower()
             matched_tbl = next(
                 (
@@ -661,12 +662,14 @@ class SFARDataService:
                     and (
                         t.table_id_printed.lower() == ref_norm
                         or t.table_id_printed.lower() == f"table {ref_norm}"
+                        or t.table_id_printed.lower() == f"appendix {ref_norm}"
                         or t.table_id_printed.lower().endswith(f" {ref_norm}")
                     )
                 ),
                 None,
             )
-            if matched_tbl:
+            if matched_tbl and matched_tbl.table_uid not in seen_uids:
+                seen_uids.add(matched_tbl.table_uid)
                 table_links.append(
                     {
                         "label": matched_tbl.table_id_printed or str(ref),
@@ -1316,15 +1319,22 @@ class SFARDataService:
         }
 
     def get_pdf_path(self, report_id: str) -> Path:
-        """Resolve local PDF path safely for an ingested report."""
+        """Resolve local PDF path safely for an ingested report (with repo fallback)."""
         self.refresh()
         idx = self._reports.get(report_id)
         if idx is None:
             raise KeyError(f"Report not found: {report_id}")
         pdf_path = Path(idx.profile["pdf_path"])
-        if not pdf_path.exists():
-            raise FileNotFoundError(f"Source PDF missing on disk: {pdf_path}")
-        return pdf_path
+        if pdf_path.exists():
+            return pdf_path
+        # Fallback to bundled validation_reports PDFs for portable repository clones
+        repo_reports_dir = Path(__file__).resolve().parents[4] / "sfar_v2" / "validation_reports"
+        if repo_reports_dir.exists():
+            state_low = idx.state_name.lower()
+            for cand in repo_reports_dir.glob("*.pdf"):
+                if state_low in cand.name.lower():
+                    return cand
+        raise FileNotFoundError(f"Source PDF missing on disk: {pdf_path}")
 
     def render_pdf_page_png(
         self,

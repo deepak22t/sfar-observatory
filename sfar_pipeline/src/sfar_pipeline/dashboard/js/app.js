@@ -57,6 +57,7 @@ function initThemeToggle() {
     const next = cur === "dark" ? "light" : "dark";
     localStorage.setItem("sfar-theme", next);
     apply(next);
+    if (store.meta) renderCurrentView();
   });
 }
 
@@ -217,10 +218,9 @@ function renderKpiCardHtml(card) {
       </div>
 
       ${compareHtml}
-      <p class="kpi-plain">${escapeHtml(card.plain_english_summary)}</p>
 
       <div class="kpi-footer">
-        <button type="button" class="link-btn" data-open-ind="${escapeHtml(card.indicator_id)}">Inspect Evidence &amp; Formula →</button>
+        <button type="button" class="link-btn" data-open-ind="${escapeHtml(card.indicator_id)}">Evidence &amp; Formula →</button>
         ${prov && prov.report_id ? `<button type="button" class="link-btn" data-open-pdf="${escapeHtml(prov.report_id)}|${prov.pdf_page}" data-bbox='${escapeHtml(JSON.stringify(prov.bbox || null))}' data-title="${escapeHtml(card.canonical_name)}">${escapeHtml(srcLabel)}</button>` : ""}
       </div>
     </article>
@@ -240,8 +240,8 @@ function renderExecutivePanelHtml(overview) {
             <span class="badge badge-verified">${dq.verified_tables ?? 0} / ${dq.total_tables ?? 0} Tables Verified</span>
             <span class="badge badge-pillar">${escapeHtml(st.schema_version || "3ch")} layout</span>
           </div>
-          <h2 style="margin:8px 0 4px; font-size:1.35rem">${escapeHtml(st.state_name)} — State Finances Audit Report</h2>
-          <p class="muted-note" style="margin:0">${escapeHtml(st.report_number || "CAG SFAR")} • ${st.total_pages || "—"} PDF pages • Dual-engine consensus: ${dq.consensus_rate_pct ?? "—"}%</p>
+          <h2 style="margin:6px 0 2px; font-size:1.05rem">${escapeHtml(st.state_name)} — State Finances Audit Report</h2>
+          <p class="muted-note" style="margin:0">${escapeHtml(st.report_number || "CAG SFAR")} • ${st.total_pages || "—"} PDF pages • Consensus: ${dq.consensus_rate_pct ?? "—"}%</p>
         </div>
 
         <div>
@@ -274,9 +274,9 @@ function renderExecutivePanelHtml(overview) {
           <span class="badge badge-pillar">ALL INGESTED STATES (${states.length})</span>
           <span class="badge badge-verified">SFAR-Only Grounded</span>
         </div>
-        <h2 style="margin:8px 0 4px; font-size:1.3rem">Multi-State SFAR Comparison Matrix</h2>
+        <h2 style="margin:6px 0 2px; font-size:1.02rem">Multi-State SFAR Comparison Matrix</h2>
         <p class="muted-note" style="margin:0">
-          Dynamically assembled from extracted SFAR bundles. Click any row or state on the India map to drill down from macro aggregates to exact PDF coordinates.
+          Click any state or map region to filter; click PDF to inspect exact source.
         </p>
       </div>
 
@@ -327,18 +327,12 @@ async function renderOverviewView() {
     </div>
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">Statistical Diagrams &amp; Fiscal Trends</h2>
-        <p class="section-subtitle">Interactive multi-year trajectories, compositional splits, cross-state aggregates, and pillar audit coverage.</p>
-      </div>
+      <h2 class="section-title">Statistical Charts &amp; Fiscal Trends</h2>
     </div>
     <div id="overview-charts-grid" class="charts-grid"></div>
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">Headline Fiscal Aggregates (${overview.selected_state ? escapeHtml(overview.selected_state.state_name) : "Cross-State"})</h2>
-        <p class="section-subtitle">Extracted from canonical SFAR tables with YoY change, % of GSDP, BE variance, and exact source citations.</p>
-      </div>
+      <h2 class="section-title">Headline Aggregates (${overview.selected_state ? escapeHtml(overview.selected_state.state_name) : "Cross-State"})</h2>
     </div>
     <div class="kpi-grid-wrap">
       <div class="kpi-grid">
@@ -347,19 +341,13 @@ async function renderOverviewView() {
     </div>
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">Extracted PDF Charts &amp; Diagrams Preview</h2>
-        <p class="section-subtitle">Cropped directly from the original CAG SFAR PDF pages — click any figure to view its full highlighted source page.</p>
-      </div>
-      <button type="button" class="btn btn-secondary" data-jump-pillar="EXPLORER">Browse All Tables &amp; Charts →</button>
+      <h2 class="section-title">Extracted PDF Diagrams</h2>
+      <button type="button" class="btn btn-secondary" data-jump-pillar="EXPLORER">All Tables &amp; Charts →</button>
     </div>
     ${renderPdfGalleryHtml(overview.pdf_charts_preview, 6)}
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">Explore SFAR Pillars (Top-to-Leaf Drill-Down)</h2>
-        <p class="section-subtitle">Jump directly to Receipts, Expenditure, Fiscal Deficit &amp; Debt, Budgetary Control, or Accounts Quality.</p>
-      </div>
+      <h2 class="section-title">SFAR Pillars</h2>
     </div>
     <div class="pillar-cards-grid">
       ${overview.pillar_summary.map((p) => `
@@ -474,23 +462,17 @@ async function renderPillarView(pillarId) {
         <span class="badge badge-pillar">${data.pdf_charts.length} PDF Figures</span>
         <span class="badge badge-pillar">${data.findings.length} Findings • ${data.recommendations.length} Recs</span>
       </div>
-      <h1 style="margin:8px 0 4px; font-size:1.35rem">${escapeHtml(p.label)}</h1>
+      <h1 style="margin:6px 0 2px; font-size:1.06rem">${escapeHtml(p.label)}</h1>
       <p class="muted-note" style="margin:0">${escapeHtml(p.description)}</p>
     </div>
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">Statistical Charts &amp; Analytics (${escapeHtml(p.label)})</h2>
-        <p class="section-subtitle">Auto-generated from extracted multi-year trends, budget execution, indicator magnitudes, and chapter coverage.</p>
-      </div>
+      <h2 class="section-title">Statistical Charts (${escapeHtml(p.label)})</h2>
     </div>
-    <div id="pillar-charts-grid" class="charts-grid" style="margin-bottom:20px"></div>
+    <div id="pillar-charts-grid" class="charts-grid" style="margin-bottom:14px"></div>
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">Top-to-Leaf Indicators (${data.indicators.length})</h2>
-        <p class="section-subtitle">Ordered hierarchically from macro aggregates down to leaf components. Click any indicator for full trend, formula &amp; PDF proof.</p>
-      </div>
+      <h2 class="section-title">Top-to-Leaf Indicators (${data.indicators.length})</h2>
     </div>
     <div class="kpi-grid-wrap">
       <div class="kpi-grid">
@@ -528,19 +510,13 @@ async function renderPillarView(pillarId) {
 
     ${data.pdf_charts?.length ? `
       <div class="section-header">
-        <div>
-          <h2 class="section-title">Diagrams &amp; Charts from SFAR PDF (${data.pdf_charts.length})</h2>
-          <p class="section-subtitle">Real extracted figures cropped directly from report pages. Click any figure to view the full highlighted page.</p>
-        </div>
+        <h2 class="section-title">PDF Figures (${data.pdf_charts.length})</h2>
       </div>
       ${renderPdfGalleryHtml(data.pdf_charts, 12)}
     ` : ""}
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">Extracted SFAR Source Tables (${data.tables.length})</h2>
-        <p class="section-subtitle">Click "Inspect Ledger" for sortable columns &amp; CSV export, or "PDF" to inspect the exact source table bounding box.</p>
-      </div>
+      <h2 class="section-title">Extracted SFAR Source Tables (${data.tables.length})</h2>
     </div>
     <div class="card">
       ${buildSortableTableHtml({
@@ -587,28 +563,11 @@ async function renderPillarView(pillarId) {
     ` : ""}
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">CAG Audit Findings (${data.findings.length})</h2>
-        <p class="section-subtitle">Extracted verbatim from report chapters with Government Replies, clickable Table references, and PDF page highlights.</p>
-      </div>
+      <h2 class="section-title">CAG Audit Findings (${data.findings.length})</h2>
     </div>
     <div class="findings-grid">
       ${data.findings.map(renderFindingCardHtml).join("") || `<p class="muted-note">No findings categorized under ${escapeHtml(p.label)}.</p>`}
     </div>
-
-    ${data.unmatched_catalogue?.length ? `
-      <details class="card" style="margin-top:20px">
-        <summary style="cursor:pointer; font-weight:700">Additional Catalogue Reference Indicators (${data.unmatched_catalogue.length} defined in SFAR Schema)</summary>
-        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; margin-top:12px">
-          ${data.unmatched_catalogue.map((u) => `
-            <div style="padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.8rem">
-              <button type="button" class="link-btn" data-open-ind="${escapeHtml(u.indicator_id)}"><strong>${escapeHtml(u.canonical_name)}</strong></button>
-              <div class="muted-note" style="margin-top:4px">${escapeHtml(u.plain_english_summary)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </details>
-    ` : ""}
   `;
 
   const chartWrap = document.getElementById("pillar-charts-grid");
@@ -761,36 +720,33 @@ async function renderExplorerView() {
   const exp = await api.getExplorer(store.stateCode, store.fy);
 
   viewContainer.innerHTML = `
-    <div class="card" style="margin-bottom:18px">
+    <div class="card" style="margin-bottom:12px">
       <div class="finding-meta">
         <span class="badge badge-pillar">${exp.reports.length} Report(s)</span>
-        <span class="badge badge-verified">${exp.tables.length} Extracted Tables</span>
-        <span class="badge badge-pillar">${exp.pdf_charts.length} PDF Figures &amp; Charts</span>
-        <span class="badge badge-pillar">${exp.math_rules.length} Accounting Rules</span>
+        <span class="badge badge-verified">${exp.tables.length} Tables</span>
+        <span class="badge badge-pillar">${exp.pdf_charts.length} PDF Figures</span>
+        <span class="badge badge-pillar">${exp.math_rules.length} Math Rules</span>
       </div>
-      <h1 style="margin:8px 0 4px; font-size:1.35rem">Complete SFAR Data &amp; PDF Provenance Repository</h1>
-      <p class="muted-note" style="margin:0">Every table, chart crop, chapter outline, and cross-chapter schema mapping extracted from the ingested PDFs.</p>
+      <h1 style="margin:6px 0 2px; font-size:1.06rem">All SFAR Tables &amp; PDF Provenance</h1>
     </div>
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">Extraction Quality &amp; Verification Scorecard</h2>
-      </div>
+      <h2 class="section-title">Extraction Quality Scorecard</h2>
     </div>
-    <div class="kpi-grid" style="margin-bottom:20px">
+    <div class="kpi-grid" style="margin-bottom:14px">
       ${exp.reports.map((rep) => `
         <article class="card">
           <div class="finding-meta">
             <span class="badge badge-pillar">${escapeHtml(rep.state_code)} • FY ${escapeHtml(rep.financial_year)}</span>
             <span class="badge badge-verified">${rep.validation_summary?.consensus_rate_pct ?? 0}% Consensus</span>
           </div>
-          <h3 style="margin:8px 0 4px; font-size:1.05rem">${escapeHtml(rep.state_name)} (${escapeHtml(rep.report_number || rep.report_id)})</h3>
+          <h3 style="margin:6px 0 3px; font-size:0.92rem">${escapeHtml(rep.state_name)} (${escapeHtml(rep.report_number || rep.report_id)})</h3>
           <div class="mono-id">
-            Verified Tables: ${rep.validation_summary?.verified_tables ?? 0} / ${rep.validation_summary?.total_tables ?? 0}
+            Verified: ${rep.validation_summary?.verified_tables ?? 0} / ${rep.validation_summary?.total_tables ?? 0}
             • Math Pass: ${rep.validation_summary?.math_pass_rate_pct ?? 0}%
-            • Mapped Indicators: ${rep.mapped_indicators_count}
+            • KPIs: ${rep.mapped_indicators_count}
           </div>
-          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+          <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap">
             <button type="button" class="btn btn-primary" data-open-pdf="${escapeHtml(rep.report_id)}|1" data-title="${escapeHtml(rep.state_name)} SFAR">Browse PDF</button>
             <a class="btn btn-secondary" href="/api/reports/${encodeURIComponent(rep.report_id)}/pdf" target="_blank" rel="noopener">Open Full PDF ↗</a>
           </div>
@@ -799,21 +755,15 @@ async function renderExplorerView() {
     </div>
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">All Extracted SFAR Tables (${exp.tables.length})</h2>
-        <p class="section-subtitle">Search any table across all chapters &amp; appendices, inspect its parsed cells, or jump directly to the highlighted PDF page.</p>
-      </div>
+      <h2 class="section-title">Extracted Tables (${exp.tables.length})</h2>
       <search>
-        <input id="explorer-table-filter" type="search" placeholder="Filter by table ID, caption, or chapter…" style="padding:7px 12px; min-width:260px; border:1px solid var(--border-strong); border-radius:8px; background:var(--surface-alt); color:var(--ink)" />
+        <input id="explorer-table-filter" type="search" placeholder="Filter by table ID, caption, or chapter…" style="padding:6px 10px; min-width:240px; border:1px solid var(--border-strong); border-radius:6px; background:var(--surface-alt); color:var(--ink)" />
       </search>
     </div>
-    <div id="explorer-tables-wrap" class="card" style="margin-bottom:24px"></div>
+    <div id="explorer-tables-wrap" class="card" style="margin-bottom:14px"></div>
 
     <div class="section-header">
-      <div>
-        <h2 class="section-title">All Extracted PDF Figures &amp; Charts (${exp.pdf_charts.length})</h2>
-        <p class="section-subtitle">Showing first 24 figures cropped directly from report PDFs (filter by Pillar tabs to narrow down).</p>
-      </div>
+      <h2 class="section-title">Extracted PDF Figures (${exp.pdf_charts.length})</h2>
     </div>
     ${renderPdfGalleryHtml(exp.pdf_charts, 24)}
 

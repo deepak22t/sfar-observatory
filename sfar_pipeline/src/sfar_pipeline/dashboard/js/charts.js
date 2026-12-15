@@ -2,7 +2,7 @@
 
 import { escapeHtml, formatFiscalValue } from "./api.js";
 
-const PALETTE = ["#2563eb", "#059669", "#d97706", "#dc2626", "#7c3aed", "#0891b2"];
+const PALETTE = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
 function compactAxisNum(val) {
   const abs = Math.abs(val);
