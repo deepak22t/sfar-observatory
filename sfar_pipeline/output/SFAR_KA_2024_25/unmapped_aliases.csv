@@ -1,0 +1,195 @@
+raw_label,normalized_label,table_id,chapter_no,pdf_page
+Rural Population (per cent),rural population per cent,Table 1.1,1,26
+Urban Population (per cent),urban population per cent,Table 1.1,1,26
+Population density (persons per sq. km),population density person per sq km,Table 1.1,1,26
+"Sex Ratio per 1,000 Males",sex ratio per 1 000 male,Table 1.1,1,26
+"Infant Mortality Rate per 1,000 Live births",infant mortality rate per 1 000 live birth,Table 1.1,1,26
+Maternal Mortality Rate per lakh women in the age,maternal mortality rate per lakh women in the age,Table 1.1,1,26
+Life Expectancy at Birth (In years),life expectancy at birth in year,Table 1.1,1,26
+Population below Poverty Line (per cent),population below poverty line per cent,Table 1.1,1,26
+Literacy Rate (In per cent),literacy rate in per cent,Table 1.1,1,26
+1.,1,Table 1.3,1,30
+(i),i,Table 1.3,1,30
+(ii),ii,Table 1.3,1,30
+2.,2,Table 1.3,1,30
+3.,3,Table 1.3,1,30
+4.,4,Table 1.3,1,30
+5.,5,Table 1.3,1,30
+6.,6,Table 1.3,1,30
+8.,8,Table 1.3,1,30
+9.,9,Table 1.3,1,30
+11.,11,Table 1.3,1,30
+12.,12,Table 1.3,1,30
+13.,13,Table 1.3,1,30
+14.,14,Table 1.3,1,30
+15.,15,Table 1.3,1,30
+17.,17,Table 1.3,1,30
+B,b,Table 1.4,1,32
+A,a,Table 1.4,1,32
+C,c,Table 1.4,1,32
+E,e,Table 1.4,1,32
+01,01,Table 1.6(a),,39
+C a T,c a t,Table 1.8,,41
+In G S (I,in g s i,Table 1.8,,41
+C T,c t,Table 1.8,,41
+T In th C T,t in th c t,,,42
+U D,u d,,,42
+O,o,,,42
+G C S S,g c s s,Table 1.9,,43
+F C G,f c g,Table 1.9,,43
+O G S T L,o g s t l,Table 1.9,,43
+G P,g p,Table 1.9,,43
+N,n,Table 1.9,,43
+(b) Non-Million Plus Cities (General Basic/Untied Grant),b non million plus city general basic untied grant,,,45
+/Surplus(+) as,surplu as,Table 1.13,1,47
+RE as percentage of TE,re as percentage of te,Table 1.16,1,50
+G S,g s,Table 1.17,1,50
+S S,s s,Table 1.17,1,50
+E S,e s,Table 1.17,1,50
+G A C,g a c,Table 1.17,1,50
+S,s,Table 1.18,,51
+E P,e p,Table 1.18,,51
+C E p R E,c e p r e,,,52
+Gruha Jyothi,gruha jyothi,Table 1.20,,54
+Anna Bhagya,anna bhagya,Table 1.20,,54
+Shakti,shakti,Table 1.20,,54
+Yuva Nidhi,yuva nidhi,Table 1.20,,54
+M M,m m,Table 1.21,,56
+G C m a,g c m a,Table 1.21,,56
+Z P,z p,Table 1.21,,56
+G C,g c,Table 1.21,,56
+T,t,Table 1.21,,56
+E ( U,e u,Table 1.21,,56
+D,d,Table 1.21,,56
+T o,t o,Table 1.21,,56
+R,r,Table 1.21,,56
+A R,a r,Table 1.21,,56
+Amount advanced during the year,amount advanced during the year,Table 1.23,,61
+Amount recovered during the year,amount recovered during the year,Table 1.23,,61
+Interest received,interest received,Table 1.23,,61
+Advances given by the,advance given by the,Table 1.23,,61
+Government Borrowings,government borrowing,Table 1.23,,61
+interest received and interest paid,interest received and interest paid,Table 1.23,,61
+Deposits with Reserve Bank of India,deposit with reserve bank of india,Table 1.26,1,65
+Investments held in the Cash Balance Investment Account,investment held in the cash balance investment account,Table 1.26,1,65
+Remittances in Transit – Local,remittance in transit local,Table 1.26,1,65
+"Cash with departmental officers viz., Forest and Public Works",cash with departmental officer viz forest and public work,Table 1.26,1,65
+Investment of earmarked funds,investment of earmarked fund,Table 1.26,1,65
+Interest realised,interest realised,Table 1.26,1,65
+Internal Debt,internal debt,Table 1.28,1,68
+Loans from GoI,loan from goi,Table 1.28,1,68
+", Provident Funds,",provident fund,Table 1.28,1,68
+Ratio of total,ratio of total,Table 1.31,1,73
+16,16,Table 1.32,1,77
+g,g,Table 1.32,1,77
+Up to 2014-,up to 2014,Table 1.36,,82
+2017-18,2017 18,Table 1.36,,82
+2018-19,2018 19,Table 1.36,,82
+2019-20,2019 20,Table 1.36,,82
+2020-21,2020 21,Table 1.36,,82
+2021-22,2021 22,Table 1.36,,82
+2022-23,2022 23,Table 1.36,,82
+2023-24,2023 24,Table 1.36,,82
+2024-25,2024 25,Table 1.36,,82
+Voted,voted,Table 2.1,,89
+Charged,charged,Table 2.1,,89
+A C a,a c a,Table 2.1,,89
+(TB-RE) as % of TB,tb re as of tb,Table 2.2,,89
+Revenue (Voted),revenue voted,Table 2.4,,92
+Capital (Voted),capital voted,Table 2.4,,92
+Revenue (Charged),revenue charged,Table 2.4,,92
+Capital (Charged),capital charged,Table 2.4,,92
+19,19,Table 2.6,2,94
+24,24,Table 2.6,2,94
+26,26,Table 2.14,,100
+Last Quarter of the year (Jan to Mar-2025),last quarter of the year jan to mar 2025,Table 2.15,2,101
+Krishna Bhagya Jala Nigam Ltd.,krishna bhagya jala nigam ltd,Table 3.1,,117
+Karnataka Neeravari Nigama Ltd.,karnataka neeravari nigama ltd,Table 3.1,,117
+Cauvery Neeravari Nigama Ltd.,cauvery neeravari nigama ltd,Table 3.1,,117
+Vishveshwaraya Jala Nigam Ltd.,vishveshwaraya jala nigam ltd,Table 3.1,,117
+109,109,Table 3.11,,125
+110,110,Table 3.11,,125
+112,112,Table 3.11,,125
+123,123,Table 3.11,,125
+H,h,Table 3.15,,130
+L,l,Table 3.15,,130
+P,p,Table 3.15,,130
+K D,k d,Table 3.15,,130
+K H D C,k h d c,Table 3.15,,130
+K D C,k d c,Table 3.15,,130
+K,k,Table 3.15,,130
+A M s,a m s,Table 3.15,,130
+F,f,Table 3.15,,130
+H w,h w,Table 3.15,,130
+0-5,0 5,Table 3.16,,131
+"2,33,342.93",2 33 342 93,Appendix 1.2,,140
+"1,63,505.04",1 63 505 04,Appendix 1.2,,140
+"13,117.41",13 117 41,Appendix 1.2,,140
+"41,192.63",41 192 63,Appendix 1.2,,140
+"15,527.85",15 527 85,Appendix 1.2,,140
+"9,865.95",9 865 95,Appendix 1.2,,140
+"3,768.63",3 768 63,Appendix 1.2,,140
+"1,893.27",1 893 27,Appendix 1.2,,140
+"83,942.63",83 942 63,,,141
+35.99,35 99,,,141
+306.11,306 11,,,141
+263.14,263 14,,,141
+3.98,3 98,,,141
+38.99,38 99,,,141
+"90,279.93",90 279 93,,,141
+"84,334.12",84 334 12,,,141
+"5,945.81",5 945 81,,,141
+"3,68,797.79",3 68 797 79,,,141
+"9,861.00",9 861 00,,,141
+"9,676.52",9 676 52,,,141
+"2,69,298.72",2 69 298 72,,,141
+0.00,0 00,,,141
+"79,961.55",79 961 55,,,141
+"5,43,362.45$",5 43 362 45,,,141
+"4,17,454.56",4 17 454 56,Appendix 1.3,,144
+"4,00,292.60",4 00 292 60,Appendix 1.3,,144
+"8,312.96",8 312 96,Appendix 1.3,,144
+"8,849.00",8 849 00,Appendix 1.3,,144
+"53,405.78",53 405 78,Appendix 1.3,,144
+0.07,0 07,Appendix 1.3,,144
+15.58,15 58,Appendix 1.3,,144
+"3,832.82",3 832 82,Appendix 1.3,,144
+7.89,7 89,Appendix 1.3,,144
+(-)18.25,18 25,Appendix 1.3,,144
+0.02,0 02,Appendix 1.3,,144
+"49,567.65",49 567 65,Appendix 1.3,,144
+500.00,500 00,Appendix 1.3,,144
+"49,290.49",49 290 49,Appendix 1.3,,144
+"67,347.89",67 347 89,Appendix 1.3,,144
+"67,969.29",67 969 29,Appendix 1.3,,144
+"6,026.44",6 026 44,Appendix 1.3,,144
+"6,61,994.45",6 61 994 45,Appendix 1.3,,144
+"5,08,558.20",5 08 558 20,Appendix 1.3,,144
+"73,486.87",73 486 87,Appendix 1.3,,144
+"4,35,071.33",4 35 071 33,Appendix 1.3,,144
+"42,268.12",42 268 12,Appendix 1.3,,144
+"5,155.26",5 155 26,Appendix 1.3,,144
+"37,199.07",37 199 07,,,145
+(-)86.21,86 21,,,145
+991.79,991 79,,,145
+6.94,6 94,,,145
+"1,07,264.47",1 07 264 47,,,145
+0.01,0 01,,,145
+"4,699.34",4 699 34,,,145
+6.20,6 20,,,145
+"35,415.56",35 415 56,,,145
+"67,143.36",67 143 36,,,145
+"2,938.93",2 938 93,,,145
+"9,271.57",9 271 57,,,145
+"(-)6,314.54",6 314 54,,,145
+(-)17.91,17 91,,,145
+18,18,Appendix 2.1,,147
+20,20,Appendix 2.1,,147
+21,21,Appendix 2.1,,147
+22,22,Appendix 2.1,,147
+23,23,Appendix 2.2,,148
+25,25,Appendix 2.2,,148
+27,27,Appendix 2.2,,148
+28,28,Appendix 2.2,,148
+29,29,Appendix 2.2,,148
+35,35,,,166

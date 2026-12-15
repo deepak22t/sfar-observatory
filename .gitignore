@@ -1,0 +1,31 @@
+# Python / Virtualenvs / Caches
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+
+# IDE & OS
+.vscode/
+.jupyter/
+.DS_Store
+Thumbs.db
+
+# Unrelated scratch / legacy NMT artifacts in workspace
+data/
+models/
+sfar_v2/
+*.zip
+*.ipynb
+inspect_project.py
+load_data.py
+model.py
+requirements.txt
+translation_model_test.py
+translation_model_train.py
+CLAUDE.md
+
+# Local raw PDFs if copied into repo root
+*.pdf

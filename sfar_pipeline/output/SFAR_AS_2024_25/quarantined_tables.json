@@ -1,0 +1,639 @@
+[
+  {
+    "table_uid": "SFAR_AS_2024_25_T002",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 22)",
+    "pdf_pages": [
+      22
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(6x14) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T003",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 25)",
+    "pdf_pages": [
+      25
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(29x11) vs plumber=(20x8)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T007",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 28)",
+    "pdf_pages": [
+      28
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(13x14) vs plumber=(4x9)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T016",
+    "table_id_printed": "Table 1.13",
+    "caption": "Table 1.13: 15th FC Projection vis-à-vis actuals",
+    "pdf_pages": [
+      42
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(9x11) vs plumber=(4x1)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T017",
+    "table_id_printed": "Table 1.14",
+    "caption": "Table 1.14: Total Expenditure and its composition",
+    "pdf_pages": [
+      42
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(6x18) vs plumber=(4x1)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T024",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 50)",
+    "pdf_pages": [
+      50
+    ],
+    "consensus_passed": true,
+    "consensus_note": "consensus ok (70/70 numeric cells matched)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=23785.34 vs printed_total=3002.98",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=32002.58 vs printed_total=3650.94",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=46948.61 vs printed_total=15479.46",
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=39005.76 vs printed_total=6453.39",
+      "Vertical roll-up mismatch in '2024-25': sum(leaves)=32898.72 vs printed_total=5314.50"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T031",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 58)",
+    "pdf_pages": [
+      58
+    ],
+    "consensus_passed": true,
+    "consensus_note": "consensus ok (40/40 numeric cells matched)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=-4705.66 vs printed_total=-3773.61",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=-1355.63 vs printed_total=-803.47",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=7813.95 vs printed_total=8618.00",
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=-3075.83 vs printed_total=-3979.86",
+      "Vertical roll-up mismatch in '2024-25': sum(leaves)=2526.81 vs printed_total=3095.80"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T045",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 74)",
+    "pdf_pages": [
+      74
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(10x18) vs plumber=(3x9)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T047",
+    "table_id_printed": "Table 2.1",
+    "caption": "Table 2.1: Actual expenditure vis-à-vis budget provision during financial year 2024-25",
+    "pdf_pages": [
+      84
+    ],
+    "consensus_passed": true,
+    "consensus_note": "consensus ok (59/59 numeric cells matched)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Original Grant/ App.': sum(leaves)=143890.62 vs printed_total=19376.09",
+      "Vertical roll-up mismatch in '': sum(leaves)=24782.08 vs printed_total=10697.83",
+      "Vertical roll-up mismatch in 'Total Budget': sum(leaves)=168672.70 vs printed_total=30073.92",
+      "Vertical roll-up mismatch in 'Actual Expenditure': sum(leaves)=145546.64 vs printed_total=29625.76",
+      "Vertical roll-up mismatch in 'Excess (+) / Savings (-)': sum(leaves)=-23126.06 vs printed_total=-448.16"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T062",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 95)",
+    "pdf_pages": [
+      95
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(4x7) vs plumber=(9x7)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T064",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 99)",
+    "pdf_pages": [
+      99
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(16x8) vs plumber=(2x1)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T065",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 100)",
+    "pdf_pages": [
+      100
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(6x8) vs plumber=(2x1)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T066",
+    "table_id_printed": "Table 2.15",
+    "caption": "Table 2.15: Sub-Heads where 50 per cent of the total expenditure was incurred in March 2025",
+    "pdf_pages": [
+      100
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(8x6) vs plumber=(2x1)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T069",
+    "table_id_printed": "Table 2.18",
+    "caption": "Table 2.18: Status of Migration to SNA SPARSH for Schemes under Grants 38 & 51",
+    "pdf_pages": [
+      102
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(3x9) vs plumber=(3x7)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T091",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 134)",
+    "pdf_pages": [
+      134
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(12x23) vs plumber=(2x1)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T092",
+    "table_id_printed": "Table 3.10",
+    "caption": "Table 3.10: Status of Reconciliation of Receipts and Disbursement by Controlling Officers",
+    "pdf_pages": [
+      134
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(11x11) vs plumber=(2x1)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T095",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 138)",
+    "pdf_pages": [
+      138
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(5x5) vs plumber=(7x6)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T096",
+    "table_id_printed": "Table 3.13",
+    "caption": "Table 3.13: Arrears of Accounts of State Public Sector",
+    "pdf_pages": [
+      140
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(5x3) vs plumber=(7x6)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'No. of Accounts 44': sum(leaves)=92.00 vs printed_total=240.00"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T099",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 155)",
+    "pdf_pages": [
+      155
+    ],
+    "consensus_passed": true,
+    "consensus_note": "consensus ok (98/98 numeric cells matched)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=427831.20 vs printed_total=118.65",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=521184.63 vs printed_total=128.77",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=619602.12 vs printed_total=133.66",
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=728573.51 vs printed_total=126.37",
+      "Vertical roll-up mismatch in '2024-25': sum(leaves)=829219.54 vs printed_total=130.35"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T103",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 161)",
+    "pdf_pages": [
+      161
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(16x15) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T104",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 162)",
+    "pdf_pages": [
+      162
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(16x15) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T105",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 163)",
+    "pdf_pages": [
+      163
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(16x19) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T106",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 164)",
+    "pdf_pages": [
+      164
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(16x8) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T109",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 175)",
+    "pdf_pages": [
+      175
+    ],
+    "consensus_passed": true,
+    "consensus_note": "consensus ok (52/52 numeric cells matched)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Original Provision': sum(leaves)=2491.49 vs printed_total=22.90",
+      "Vertical roll-up mismatch in 'Supplementary Provision': sum(leaves)=323.40 vs printed_total=3.80",
+      "Vertical roll-up mismatch in 'Actual Expenditure': sum(leaves)=1693.71 vs printed_total=21.08",
+      "Vertical roll-up mismatch in '': sum(leaves)=-797.77 vs printed_total=-1.82"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T111",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 177)",
+    "pdf_pages": [
+      177
+    ],
+    "consensus_passed": true,
+    "consensus_note": "consensus ok (62/62 numeric cells matched)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Original Provision': sum(leaves)=32868.04 vs printed_total=7191.71",
+      "Vertical roll-up mismatch in 'Supplementary provision': sum(leaves)=15997.37 vs printed_total=10000.00",
+      "Vertical roll-up mismatch in 'Total Budget': sum(leaves)=48865.41 vs printed_total=17191.71",
+      "Vertical roll-up mismatch in 'Actual expenditure': sum(leaves)=45813.85 vs printed_total=17012.95",
+      "Vertical roll-up mismatch in '': sum(leaves)=3051.56 vs printed_total=178.76"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T112",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 178)",
+    "pdf_pages": [
+      178
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(9x15) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '5.00': sum(leaves)=189.98 vs printed_total=184.98",
+      "Vertical roll-up mismatch in '-3.56': sum(leaves)=59.06 vs printed_total=62.62",
+      "Vertical roll-up mismatch in '-7.34': sum(leaves)=13.15 vs printed_total=20.49",
+      "Vertical roll-up mismatch in '-3.73': sum(leaves)=31.73 vs printed_total=35.46",
+      "Vertical roll-up mismatch in '-33.12': sum(leaves)=49.30 vs printed_total=82.42",
+      "Vertical roll-up mismatch in '-7.68': sum(leaves)=45.90 vs printed_total=53.58",
+      "Vertical roll-up mismatch in '-10.44': sum(leaves)=80.45 vs printed_total=90.89",
+      "Vertical roll-up mismatch in '-24.87': sum(leaves)=77.88 vs printed_total=102.75",
+      "Vertical roll-up mismatch in '-43.36': sum(leaves)=2003.91 vs printed_total=2047.27",
+      "Vertical roll-up mismatch in '-64.10': sum(leaves)=0.00 vs printed_total=64.10"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T113",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 179)",
+    "pdf_pages": [
+      179
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(9x16) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '-303.70': sum(leaves)=1851.68 vs printed_total=2155.38",
+      "Vertical roll-up mismatch in '-75.00': sum(leaves)=440.00 vs printed_total=515.00",
+      "Vertical roll-up mismatch in '-3.99': sum(leaves)=0.71 vs printed_total=4.70",
+      "Vertical roll-up mismatch in '-150.00': sum(leaves)=200.00 vs printed_total=350.00",
+      "Vertical roll-up mismatch in '-112.26': sum(leaves)=438.75 vs printed_total=551.01",
+      "Vertical roll-up mismatch in '-20.88': sum(leaves)=609.37 vs printed_total=630.25",
+      "Vertical roll-up mismatch in '-18.02': sum(leaves)=0.00 vs printed_total=18.02",
+      "Vertical roll-up mismatch in '-3.45': sum(leaves)=0.00 vs printed_total=3.45",
+      "Vertical roll-up mismatch in '-16.27': sum(leaves)=129.29 vs printed_total=145.56",
+      "Vertical roll-up mismatch in '-614.74': sum(leaves)=1709.97 vs printed_total=2324.71",
+      "Vertical roll-up mismatch in '-16.70': sum(leaves)=325.46 vs printed_total=342.16",
+      "Vertical roll-up mismatch in '-83.05': sum(leaves)=239.33 vs printed_total=322.38"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T114",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 180)",
+    "pdf_pages": [
+      180
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(9x17) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '-13.49': sum(leaves)=8.59 vs printed_total=22.08",
+      "Vertical roll-up mismatch in '-51.37': sum(leaves)=0.00 vs printed_total=51.37",
+      "Vertical roll-up mismatch in '-23.11': sum(leaves)=95.84 vs printed_total=118.95",
+      "Vertical roll-up mismatch in '-5.71': sum(leaves)=10.85 vs printed_total=16.56",
+      "Vertical roll-up mismatch in '-80.41': sum(leaves)=18.87 vs printed_total=99.28",
+      "Vertical roll-up mismatch in '-23.04': sum(leaves)=4.33 vs printed_total=27.37",
+      "Vertical roll-up mismatch in '-5.03': sum(leaves)=5.22 vs printed_total=10.25",
+      "Vertical roll-up mismatch in '-33.10': sum(leaves)=34.42 vs printed_total=67.52",
+      "Vertical roll-up mismatch in '-7.77': sum(leaves)=15.07 vs printed_total=22.84",
+      "Vertical roll-up mismatch in '-12.21': sum(leaves)=33.72 vs printed_total=45.93",
+      "Vertical roll-up mismatch in '-12.74': sum(leaves)=21.65 vs printed_total=34.39",
+      "Vertical roll-up mismatch in '-16.23': sum(leaves)=7.07 vs printed_total=23.30",
+      "Vertical roll-up mismatch in '-9.04': sum(leaves)=135.64 vs printed_total=144.68"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T115",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 181)",
+    "pdf_pages": [
+      181
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(15x15) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '-34.25': sum(leaves)=341.35 vs printed_total=375.60",
+      "Vertical roll-up mismatch in '-360.23': sum(leaves)=3.00 vs printed_total=363.23",
+      "Vertical roll-up mismatch in '-145.02': sum(leaves)=393.55 vs printed_total=538.57",
+      "Vertical roll-up mismatch in '-153.53': sum(leaves)=183.91 vs printed_total=337.44",
+      "Vertical roll-up mismatch in '-7.78': sum(leaves)=22.57 vs printed_total=30.35",
+      "Vertical roll-up mismatch in '-248.62': sum(leaves)=206.38 vs printed_total=455.00",
+      "Vertical roll-up mismatch in '-15.76': sum(leaves)=10.25 vs printed_total=26.01",
+      "Vertical roll-up mismatch in '-8.82': sum(leaves)=7.50 vs printed_total=16.32",
+      "Vertical roll-up mismatch in '-24.98': sum(leaves)=331.27 vs printed_total=356.25",
+      "Vertical roll-up mismatch in '-32.42': sum(leaves)=546.56 vs printed_total=578.98"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T116",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 182)",
+    "pdf_pages": [
+      182
+    ],
+    "consensus_passed": true,
+    "consensus_note": "consensus ok (75/75 numeric cells matched)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '': sum(leaves)=56994.23 vs printed_total=12101.86",
+      "Vertical roll-up mismatch in 'Actual Expenditure': sum(leaves)=46317.83 vs printed_total=9550.34",
+      "Vertical roll-up mismatch in 'Savings': sum(leaves)=-10676.40 vs printed_total=-2551.52",
+      "Vertical roll-up mismatch in '': sum(leaves)=-10614.53 vs printed_total=-2551.52"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T122",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 191)",
+    "pdf_pages": [
+      191
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(9x7) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T125",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 194)",
+    "pdf_pages": [
+      194
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(13x15) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '26.64': sum(leaves)=52.52 vs printed_total=9.12",
+      "Vertical roll-up mismatch in '47.42': sum(leaves)=61.34 vs printed_total=165.65",
+      "Vertical roll-up mismatch in '52.45': sum(leaves)=62.12 vs printed_total=39.73",
+      "Vertical roll-up mismatch in '37.82': sum(leaves)=69.67 vs printed_total=1012.66",
+      "Vertical roll-up mismatch in '29.84': sum(leaves)=52.11 vs printed_total=120.72",
+      "Vertical roll-up mismatch in '30.20': sum(leaves)=70.77 vs printed_total=228.21",
+      "Vertical roll-up mismatch in '19.93': sum(leaves)=80.07 vs printed_total=8.33",
+      "Vertical roll-up mismatch in '23.76': sum(leaves)=75.13 vs printed_total=820.13",
+      "Vertical roll-up mismatch in '69.39': sum(leaves)=75.13 vs printed_total=433.33",
+      "Vertical roll-up mismatch in '62.03': sum(leaves)=62.03 vs printed_total=0.79",
+      "Vertical roll-up mismatch in '25.31': sum(leaves)=65.95 vs printed_total=15.33"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T126",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 195)",
+    "pdf_pages": [
+      195
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(21x15) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '19.13': sum(leaves)=52.62 vs printed_total=5711.51",
+      "Vertical roll-up mismatch in '33.91': sum(leaves)=52.01 vs printed_total=628.69",
+      "Vertical roll-up mismatch in '28.87': sum(leaves)=56.22 vs printed_total=3905.11",
+      "Vertical roll-up mismatch in '66.85': sum(leaves)=74.32 vs printed_total=42.02",
+      "Vertical roll-up mismatch in '50.20': sum(leaves)=61.87 vs printed_total=168.90",
+      "Vertical roll-up mismatch in '9.49': sum(leaves)=65.02 vs printed_total=51.63",
+      "Vertical roll-up mismatch in '30.38': sum(leaves)=62.20 vs printed_total=4.18",
+      "Vertical roll-up mismatch in '23.14': sum(leaves)=51.90 vs printed_total=208.65",
+      "Vertical roll-up mismatch in '46.03': sum(leaves)=90.73 vs printed_total=44.88",
+      "Vertical roll-up mismatch in '39.13': sum(leaves)=54.03 vs printed_total=56.91"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T127",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 196)",
+    "pdf_pages": [
+      196
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(3x13) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T128",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 197)",
+    "pdf_pages": [
+      197
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(4x10) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T129",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 200)",
+    "pdf_pages": [
+      200
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(2x17) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T130",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 203)",
+    "pdf_pages": [
+      203
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(15x8) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '52.36': sum(leaves)=948.27 vs printed_total=749.63",
+      "Vertical roll-up mismatch in '141.64': sum(leaves)=2001.58 vs printed_total=2143.22",
+      "Vertical roll-up mismatch in '-14.67': sum(leaves)=2352.47 vs printed_total=2182.69",
+      "Vertical roll-up mismatch in '-124.93': sum(leaves)=2275.10 vs printed_total=2100.17"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T131",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 204)",
+    "pdf_pages": [
+      204,
+      205
+    ],
+    "consensus_passed": false,
+    "consensus_note": "numeric mismatch (3/16); shape fitz=(13x15) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2021/182 dated 11.01.2022': sum(leaves)=1095.40 vs printed_total=2324.72",
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2021/189 dated 24.02.2022': sum(leaves)=4039.19 vs printed_total=4139.74",
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2022/261 dated 19.03.2023': sum(leaves)=1729.51 vs printed_total=1408.19",
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2023/312 dated 08.03.2024': sum(leaves)=2245.41 vs printed_total=1936.56",
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2024/523 dated 08.02.2025': sum(leaves)=1510.99 vs printed_total=1202.62",
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2022/271 dated 20.03.2023': sum(leaves)=548.81 vs printed_total=538.57",
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2023/288 dated 26.12.2023': sum(leaves)=1799.49 vs printed_total=2155.38",
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2023/333 dated 15.03.2024': sum(leaves)=501.83 vs printed_total=342.16",
+      "Vertical roll-up mismatch in 'FIN/DIS/TEA/001/2024/596 dated 21.03.2025': sum(leaves)=360.89 vs printed_total=180.20",
+      "Vertical roll-up mismatch in '': sum(leaves)=753.89 vs printed_total=599.38"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T132",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 206)",
+    "pdf_pages": [
+      206
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(13x13) vs plumber=(1x2)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '153.05': sum(leaves)=52.87 vs printed_total=158.60",
+      "Vertical roll-up mismatch in '150.00': sum(leaves)=252.64 vs printed_total=325.00",
+      "Vertical roll-up mismatch in '110.00': sum(leaves)=50.06 vs printed_total=170.00",
+      "Vertical roll-up mismatch in '100.00': sum(leaves)=474.64 vs printed_total=724.00",
+      "Vertical roll-up mismatch in '100.00': sum(leaves)=747.60 vs printed_total=927.40"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T133",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 207)",
+    "pdf_pages": [
+      207
+    ],
+    "consensus_passed": false,
+    "consensus_note": "numeric mismatch (25/172)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '130.82': sum(leaves)=54.43 vs printed_total=134.36",
+      "Vertical roll-up mismatch in '177.66': sum(leaves)=140.89 vs printed_total=271.71",
+      "Vertical roll-up mismatch in '185.98': sum(leaves)=209.81 vs printed_total=387.47",
+      "Vertical roll-up mismatch in '305.83': sum(leaves)=299.96 vs printed_total=485.94",
+      "Vertical roll-up mismatch in '244.49': sum(leaves)=538.52 vs printed_total=844.35",
+      "Vertical roll-up mismatch in '226.99': sum(leaves)=687.68 vs printed_total=931.79",
+      "Vertical roll-up mismatch in '315.54': sum(leaves)=704.83 vs printed_total=931.80",
+      "Vertical roll-up mismatch in '278.91': sum(leaves)=1095.41 vs printed_total=1410.43",
+      "Vertical roll-up mismatch in '423.66': sum(leaves)=1035.11 vs printed_total=1314.30",
+      "Vertical roll-up mismatch in '357.23': sum(leaves)=1432.22 vs printed_total=1855.94",
+      "Vertical roll-up mismatch in '332.12': sum(leaves)=1795.71 vs printed_total=2153.00",
+      "Vertical roll-up mismatch in '267.26': sum(leaves)=2355.22 vs printed_total=2687.22",
+      "Vertical roll-up mismatch in '285.86': sum(leaves)=2504.56 vs printed_total=2771.82",
+      "Vertical roll-up mismatch in '334.08': sum(leaves)=3009.04 vs printed_total=3294.90",
+      "Vertical roll-up mismatch in '209.38': sum(leaves)=3417.33 vs printed_total=3751.41"
+    ]
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T134",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 208)",
+    "pdf_pages": [
+      208
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(18x29) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T135",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 209)",
+    "pdf_pages": [
+      209
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(19x28) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T136",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 210)",
+    "pdf_pages": [
+      210
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(18x28) vs plumber=(1x2)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_AS_2024_25_T137",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 211)",
+    "pdf_pages": [
+      211
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape fitz=(19x16) vs plumber=(1x2)",
+    "validation_errors": []
+  }
+]

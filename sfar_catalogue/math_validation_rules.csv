@@ -1,0 +1,17 @@
+rule_id,pillar,rule_type,left_side_expression,operator,right_side_expression,tolerance_pct,severity,description
+MATH.REC.01,RECEIPTS,cross_indicator_identity,SFAR.REC.REV.OWN_TAX + SFAR.REC.REV.OWN_NON_TAX,==,SFAR.REC.REV.STATE_OWN,0.1,error,State Own Revenue must equal Own-Tax plus Own Non-Tax Revenue.
+MATH.REC.02,RECEIPTS,cross_indicator_identity,SFAR.REC.REV.UNION_SHARE + SFAR.REC.REV.GOI_GRANTS,==,SFAR.REC.REV.CENTRAL_TRANSFERS,0.1,error,Central Transfers must equal Share in Union Taxes plus GoI Grants-in-Aid.
+MATH.REC.03,RECEIPTS,cross_indicator_identity,SFAR.REC.REV.STATE_OWN + SFAR.REC.REV.CENTRAL_TRANSFERS,==,SFAR.REC.REV.TOTAL,0.1,error,Total Revenue Receipts must equal State Own Revenue plus Central Transfers.
+MATH.REC.04,RECEIPTS,cross_indicator_identity,SFAR.REC.CAP.DEBT + SFAR.REC.CAP.NON_DEBT,==,SFAR.REC.CAP.TOTAL,0.1,error,Total Capital Receipts must equal Debt plus Non-Debt Capital Receipts.
+MATH.REC.05,RECEIPTS,vertical_rollup,SUM(OWN_TAX_MAJOR_HEADS),==,SFAR.REC.REV.OWN_TAX,0.2,error,All own-tax heads in Table 1.6 must roll up to Total Own-Tax Revenue.
+MATH.EXP.01,EXPENDITURE,cross_indicator_identity,SFAR.EXP.REV.TOTAL + SFAR.EXP.CAP.OUTLAY + SFAR.EXP.LOANS_ADVANCES,==,SFAR.EXP.TOTAL,0.2,error,Total Expenditure must equal Revenue Expenditure plus Capital Outlay plus Loans & Advances.
+MATH.EXP.02,EXPENDITURE,cross_indicator_identity,SFAR.EXP.SECTOR.GENERAL + SFAR.EXP.SECTOR.SOCIAL + SFAR.EXP.SECTOR.ECONOMIC,<=,SFAR.EXP.TOTAL,1.0,warning,Sum of sectoral expenditure (excl. Grants/Loans if separated) must not exceed Total Expenditure.
+MATH.EXP.03,EXPENDITURE,cross_indicator_identity,SFAR.EXP.REV.SALARIES + SFAR.EXP.REV.PENSIONS + SFAR.EXP.REV.INTEREST,==,SFAR.EXP.REV.COMMITTED,0.5,warning,Committed Expenditure must equal Salaries + Pensions + Interest (check report-specific footnote if Subsidies are included).
+MATH.DEF.01,DEFICIT_DEBT,accounting_identity,SFAR.REC.REV.TOTAL - SFAR.EXP.REV.TOTAL,==,SFAR.DEF.REVENUE,0.5,error,Revenue Surplus/Deficit must match Revenue Receipts minus Revenue Expenditure (verify sign convention).
+MATH.DEF.02,DEFICIT_DEBT,accounting_identity,SFAR.EXP.TOTAL - (SFAR.REC.REV.TOTAL + SFAR.REC.CAP.NON_DEBT),==,abs(SFAR.DEF.FISCAL),0.5,error,Fiscal Deficit must match Total Expenditure minus Non-Debt Receipts.
+MATH.DEF.03,DEFICIT_DEBT,accounting_identity,abs(SFAR.DEF.FISCAL) - SFAR.EXP.REV.INTEREST,==,abs(SFAR.DEF.PRIMARY),0.5,error,Primary Deficit must equal Fiscal Deficit minus Interest Payments.
+MATH.DEF.04,DEFICIT_DEBT,ratio_bound,abs(SFAR.DEF.FISCAL) / SFAR.MACRO.GSDP * 100,==,SFAR.DEF.FISCAL_GSDP_PCT,1.0,warning,Fiscal Deficit % of GSDP should match SFAR ratio within 1% relative tolerance (GSDP revision differences possible).
+MATH.CTRL.01,BUDGET_CONTROL,horizontal_table,Original_BE + Supplementary,==,Total_Provision,0.05,error,In Ch.2 Appropriation tables Total Provision must equal Original BE plus Supplementary.
+MATH.CTRL.02,BUDGET_CONTROL,horizontal_table,Total_Provision - Actual_Expenditure,==,Savings_or_Minus_Excess,0.05,error,In Grant tables Savings(+) or Excess(-) must equal Total Provision minus Actual Expenditure.
+MATH.UNIT.01,ACCOUNT_QUALITY,magnitude_guard,cell_value / SFAR.REC.REV.TOTAL,<=,10.0,0.0,error,If any sub-table figure exceeds 10x Revenue Receipts check for raw Rupees vs Crore unit mismatch (e.g. App 2.13 & App 3.2).
+MATH.TABLE.01,OVERVIEW,vertical_rollup,SUM(table_data_rows),==,table_printed_total_row,0.1,error,Every extracted table with a Total/Grand Total row must satisfy vertical roll-up before publishing.

@@ -1,0 +1,339 @@
+raw_label,normalized_label,table_id,chapter_no,pdf_page
+"Rural Population (per cent); Census of India, 2011",rural population per cent censu of india 2011,Table 1.1,1,21
+"Urban Population (per cent); Census of India, 2011",urban population per cent censu of india 2011,Table 1.1,1,21
+"Population density (Census of India, 2011)",population density censu of india 2011,Table 1.1,1,21
+"Sex Ratio per 1,000 Males (Census of India, 2011)",sex ratio per 1 000 male censu of india 2011,Table 1.1,1,21
+"Infant Mortality Rate per 1,000 Live births {Sample Registration System (SRS), Statistical Report 2023}",infant mortality rate per 1 000 live birth sample registration system srs statistical report 2023,Table 1.1,1,21
+"Maternal Mortality Rate per 1,000 Live births (Maternal Mortality Bulletin 2021-23)",maternal mortality rate per 1 000 live birth maternal mortality bulletin 2021 23,Table 1.1,1,21
+Life Expectancy at Birth (SRS based Abridged Life Tables 2019-23),life expectancy at birth srs based abridged life table 2019 23,Table 1.1,1,21
+"Population below Poverty Line (Headcount Ratio) (Multidimensional Poverty Index, 2023, NITI Aayog)",population below poverty line headcount ratio multidimensional poverty index 2023 niti aayog,Table 1.1,1,21
+"Literacy Rate (Periodic Labour Force Survey-Annual Report, 2023-24, MoSPI)",literacy rate periodic labour force survey annual report 2023 24 mospi,Table 1.1,1,21
+GDP of India (₹ in crore),gdp of india in crore,,,22
+PCI of India (in ₹),pci of india in,,,22
+PCI of Assam (in ₹),pci of assam in,,,22
+1,1,,,25
+(i),i,,,25
+(ii),ii,,,25
+2,2,,,25
+3,3,,,25
+4,4,,,25
+5,5,,,25
+6,6,,,25
+8,8,,,25
+9,9,,,25
+11,11,,,25
+12,12,,,25
+13,13,,,25
+14,14,,,26
+16,16,,,26
+17,17,,,26
+A,a,Table 1.4,,27
+B,b,Table 1.4,,27
+C,c,Table 1.4,,27
+D,d,Table 1.4,,27
+E,e,Table 1.4,,27
+Vehicle Tax,vehicle tax,Table 1.6,,29
+Dividends and Profits,dividend and profit,Table 1.7,,33
+Central Goods and Services Tax (CGST),central good and service tax cgst,Table 1.8,,37
+Taxes on Income other than Corporation Tax,taxe on income other than corporation tax,Table 1.8,,37
+Union Excise Duties,union excise duty,Table 1.8,,37
+Grants for Centrally Sponsored Schemes,grant for centrally sponsored scheme,Table 1.9,,38
+Other transfers/Grants to States/Union Territories with Legislature,other transfer grant to state union territory with legislature,Table 1.9,,38
+PMAY-Rural,pmay rural,Table 1.10,,39
+Integrated Child Development Service Schemes,integrated child development service scheme,Table 1.10,,39
+Samagra Shikha - Elementary Education,samagra shikha elementary education,Table 1.10,,39
+National Urban Health Mission,national urban health mission,Table 1.10,,39
+Pradhan Mantri Poshan Shakti Nirman (PM Poshan),pradhan mantri poshan shakti nirman pm poshan,Table 1.10,,39
+(i) Grants to PRIs,i grant to pris,Table 1.11,,39
+(a) Performance/Tied Grants,a performance tied grant,Table 1.11,,39
+(b) Untied Grants,b untied grant,Table 1.11,,39
+(ii) Grants to ULBs,ii grant to ulbs,Table 1.11,,39
+(a) Non-Million Plus Cities (Performance/Tied Grant),a non million plus city performance tied grant,Table 1.11,,39
+(b) Non-Million Plus Cities (General Basic/Untied Grant),b non million plus city general basic untied grant,Table 1.11,,39
+State Disaster Response Fund (SDRF),state disaster response fund sdrf,Table 1.11,,39
+State Disaster Mitigation Fund (SDMF),state disaster mitigation fund sdmf,Table 1.11,,39
+Internal Debt*,internal debt,,,41
+Loans and advances from GoI,loan and advance from goi,,,41
+Appropriation to Contingency Fund,appropriation to contingency fund,Table 1.14,1,42
+Grant to Local Bodies,grant to local body,Table 1.15,,44
+RE as percentage of TE,re as percentage of te,Table 1.16,,45
+Grants-In-Aid and Contributions,grant in aid and contribution,Table 1.17,,45
+Salaries & Wages10,salary wages10,Table 1.18,,46
+Expenditure on Pensions,expenditure on pension,Table 1.18,,46
+Orunodoi,orunodoi,Table 1.20,,49
+Swahid Kushal Konwar Sarbajanin Briddha Pension Achoni,swahid kushal konwar sarbajanin briddha pension achoni,Table 1.20,,49
+Micro Entrepreneurs Support Scheme,micro entrepreneur support scheme,Table 1.20,,49
+Amaar Aalohi Rural Homestay Scheme,amaar aalohi rural homestay scheme,Table 1.20,,49
+Assam Tea Industries Special Incentive Scheme,assam tea industry special incentive scheme,Table 1.20,,49
+Assistance to Mising Autonomous Council (MAC),assistance to mising autonomou council mac,Table 1.20,,49
+Assistance to the Rabha Hasong Autonomous Council (RHAC),assistance to the rabha hasong autonomou council rhac,Table 1.20,,49
+Apon Ghar Interest Subvention Scheme,apon ghar interest subvention scheme,Table 1.20,,49
+Sakhi Express,sakhi express,Table 1.20,,49
+One Time Special Grant for Development of SC Community,one time special grant for development of sc community,Table 1.20,,49
+Municipal Corporations and Municipalities,municipal corporation and municipality,,,50
+GIA for creation of Capital assets to Municipal Corporations and Municipalities,gia for creation of capital asset to municipal corporation and municipality,,,50
+Zilla parishads and other Panchayati Raj Institutions,zilla parishad and other panchayati raj institution,,,50
+GIA for creation of Capital assets to PRIs,gia for creation of capital asset to pris,,,50
+"Educational Institutions (Aided Schools, Colleges, Universities, etc.)",educational institution aided school college university etc,,,50
+Development Authorities,development authority,,,50
+Hospitals and Other Charitable Institutions,hospital and other charitable institution,,,50
+Other Institutions,other institution,,,50
+Revenue from Operations,revenue from operation,Table 1.23,,55
+GoA Targeted subsidy for consumers on account of Tariff,goa targeted subsidy for consumer on account of tariff,Table 1.23,,55
+Power Purchase Cost,power purchase cost,Table 1.23,,55
+Smart Metering,smart metering,Table 1.24,,55
+Feeder Metering,feeder metering,Table 1.24,,55
+Distribution Transformer Metering,distribution transformer metering,Table 1.24,,55
+Opening Balance of loans outstanding,opening balance of loan outstanding,Table 1.26,,56
+Amount advanced during the year,amount advanced during the year,Table 1.26,,56
+Amount recovered during the year,amount recovered during the year,Table 1.26,,56
+Closing Balance of the loans outstanding,closing balance of the loan outstanding,Table 1.26,,56
+Interest received,interest received,Table 1.26,,56
+Interest rate on Loans and Advances given by the Government (per cent),interest rate on loan and advance given by the government per cent,Table 1.26,,56
+Average rate of interest on Government Borrowings (per cent),average rate of interest on government borrowing per cent,Table 1.26,,56
+Difference between rate of interest received and interest paid (per cent),difference between rate of interest received and interest paid per cent,Table 1.26,,56
+"Small Savings, Provident Funds, etc.",small saving provident fund etc,Table 1.27,1,57
+Deposits and Advances,deposit and advance,,,58
+Suspense and Miscellaneous,suspense and miscellaneou,,,58
+Deposits with Reserve Bank of India16,deposit with reserve bank of india16,Table 1.29,,60
+Investments held in Cash Balance Investment Account,investment held in cash balance investment account,Table 1.29,,60
+"Cash with Departmental Officers viz., Public Works, Forest Officers",cash with departmental officer viz public work forest officer,Table 1.29,,60
+Permanent advances for contingent expenditure with department officers,permanent advance for contingent expenditure with department officer,Table 1.29,,60
+Investment in earmarked funds,investment in earmarked fund,Table 1.29,,60
+2020-21,2020 21,Table 1.30,,60
+2021-22,2021 22,Table 1.30,,60
+2022-23,2022 23,Table 1.30,,60
+2023-24,2023 24,Table 1.30,,60
+2024-25,2024 25,Table 1.30,,60
+Loans from GoI*,loan from goi,Table 1.31,1,62
+Public Account Liabilities,public account liability,Table 1.31,1,62
+Reserve Funds bearing Interest,reserve fund bearing interest,Table 1.31,1,62
+Reserve Funds not bearing Interest,reserve fund not bearing interest,Table 1.31,1,62
+Deposits bearing Interest,deposit bearing interest,Table 1.31,1,62
+Deposits not bearing Interest,deposit not bearing interest,Table 1.31,1,62
+Repayments/ Receipts (per cent),repayment receipt per cent,,,63
+15,15,Table 1.35,1,69
+f,f,,,70
+g,g,,,70
+Outstanding amount of guarantees at the beginning of the year,outstanding amount of guarantee at the beginning of the year,Table 1.36,1,71
+Outstanding guarantees at the end of the year,outstanding guarantee at the end of the year,Table 1.36,1,71
+2009-10,2009 10,Table 1.40,,75
+2010-11,2010 11,Table 1.40,,75
+2013-14,2013 14,Table 1.40,,75
+2018-19,2018 19,Table 1.40,,75
+2019-20,2019 20,Table 1.40,,75
+Voted,voted,Table 2.1,,84
+Charged,charged,Table 2.1,,84
+Original Budget,original budget,Table 2.2,,84
+Revised Estimates (REs),revised estimate res,Table 2.2,,84
+Actual Expenditure (AE),actual expenditure ae,Table 2.2,,84
+Percentage of supplementary to the original provision,percentage of supplementary to the original provision,Table 2.2,,84
+Percentage of overall savings/ excess to the overall provision,percentage of overall saving excess to the overall provision,Table 2.2,,84
+TB-RE,tb re,Table 2.2,,84
+RE-AE,re ae,Table 2.2,,84
+(TB-RE) as % of TB,tb re as of tb,Table 2.2,,84
+(RE-AE) as % of TB,re ae as of tb,Table 2.2,,84
+State Schemes,state scheme,Table 2.3,2,85
+Central Share for CSS,central share for css,Table 2.3,2,85
+State Share for CSS,state share for css,,,86
+EAP – Externally Aided Projects,eap externally aided project,,,86
+Revenue Voted,revenue voted,Table 2.4,,87
+Capital Voted,capital voted,,,88
+Revenue Charged,revenue charged,,,88
+Capital Charged,capital charged,,,88
+23,23,Table 2.5,2,89
+2006-07,2006 07,Table 2.6,2,89
+2225-02-800-{2951} Assistance to Amri Karbi Development Council,2225 02 800 2951 assistance to amri karbi development council,Table 2.9,,91
+2402 Soil and Water Conservation,2402 soil and water conservation,,,94
+Education,education,,,95
+Last Quarter of the year (January to March – 2025),last quarter of the year january to march 2025,Table 2.13,2,97
+Last month of the year (March – 2025),last month of the year march 2025,Table 2.13,2,97
+Last day of the year (31 March 2025),last day of the year 31 march 2025,Table 2.13,2,97
+VLC,vlc,Table 2.16,,101
+SNA PFMS (SNA- 01 Report),sna pfms sna 01 report,Table 2.16,,101
+"2025-26 (up to 22 December, 2025)",2025 26 up to 22 december 2025,Table 2.17,,102
+i) Revenue- Voted,i revenue voted,Table 2.19,,109
+ii) Capital- Voted,ii capital voted,Table 2.19,,109
+2225-03-800-{2612} Project Management Unit (PMU) for Tea Garden Scheme,2225 03 800 2612 project management unit pmu for tea garden scheme,Table 2.20,,110
+2225-03-800-{5977} Repairing and Maintenance of Tea Tribes Boys & Girls Hostel,2225 03 800 5977 repairing and maintenance of tea tribe boys girl hostel,Table 2.20,,110
+Autonomous Council,autonomou council,Table 2.23,,112
+Development Council,development council,Table 2.23,,112
+2225-02-102-{6234} Modahi Development Council,2225 02 102 6234 modahi development council,Table 2.24,2,112
+2225-02-102-{6229} Barman Dimasa Kachari Development Council,2225 02 102 6229 barman dimasa kachari development council,Table 2.24,2,112
+2402-00-001-{0172} Headquarters Establishment,2402 00 001 0172 headquarter establishment,Table 2.27,,114
+2402-00-001-{0240} Subordinate Establishment,2402 00 001 0240 subordinate establishment,Table 2.27,,114
+2415-02-004-{0262} Zonal Research,2415 02 004 0262 zonal research,Table 2.27,,114
+G: 39 2235-02-102- {0177}-ICDS,g 39 2235 02 102 0177 icds,Table 2.28,2,115
+G: 64 5054-03-337- {0337}-General Road Works,g 64 5054 03 337 0337 general road work,Table 2.28,2,115
+G: 63 4711-01-103- {2855}-State Specific Scheme,g 63 4711 01 103 2855 state specific scheme,Table 2.28,2,115
+G: 26 2202-03-103- {4556}- Provincialised Teachers/ Employees Serving,g 26 2202 03 103 4556 provincialised teacher employee serving,Table 2.28,2,115
+G: 11 3451-00-091- {1421}-Sub- Divisional Development Schemes,g 11 3451 00 091 1421 sub divisional development scheme,Table 2.28,2,115
+Assam Infrastructure,assam infrastructure,Table 3.1,,121
+Financing Authority (AIFA),financing authority aifa,,,122
+Prior to 2019-20,prior to 2019 20,Table 3.4,,128
+Up to 2023-24,up to 2023 24,Table 3.5,,129
+Funds parked in PD accounts,fund parked in pd account,Table 3.6,,131
+No. of administrators,no of administrator,Table 3.6,,131
+0049-04-800-{4013} Interest on HBA to State Government Servant,0049 04 800 4013 interest on hba to state government servant,Table 3.8,,132
+101,101,Table 3.9,,133
+102,102,Table 3.9,,133
+107,107,Table 3.9,,133
+109,109,Table 3.9,,133
+110,110,Table 3.9,,133
+112,112,Table 3.9,,133
+123,123,Table 3.9,,133
+103,103,,,134
+0-1,0 1,Table 3.12,,138
+1-3,1 3,Table 3.12,,138
+3-5,3 5,Table 3.12,,138
+5-10,5 10,Table 3.12,,138
+More than 10,more than 10,Table 3.12,,138
+Women and Child Development,women and child development,,,138
+Education (Higher),education higher,,,138
+Panchayat and Rural Development,panchayat and rural development,,,138
+Welfare of Tribal Affairs (Plain),welfare of tribal affair plain,,,138
+7. Contingency Fund Receipts,7 contingency fund receipt,,,153
+8. Public Account Receipts^,8 public account receipt,,,153
+13. Appropriation to Contingency Fund,13 appropriation to contingency fund,,,154
+Loans and Advances from Government of India,loan and advance from government of india,,,154
+16. Total disbursement out of Consolidated Fund (14+15)38,16 total disbursement out of consolidated fund 14 15 38,,,154
+18. Public Account disbursements^,18 public account disbursement,,,154
+19. Total disbursement by the State (16+17+18),19 total disbursement by the state 16 17 18,,,154
+30. Maximum amount guaranteed (year-end),30 maximum amount guaranteed year end,,,155
+Expenditure on Social and Economic,expenditure on social and economic,,,155
+"91,534.49",91 534 49,,,156
+"28,178.12",28 178 12,,,156
+"5,902.90",5 902 90,,,156
+"35,330.57",35 330 57,,,156
+"16,205.52",16 205 52,,,156
+"5,599.23",5 599 23,,,156
+318.15,318 15,,,156
+"2,628.41",2 628 41,,,156
+"6,229.60",6 229 60,,,156
+"3,282.45",3 282 45,,,156
+"1,222.73",1 222 73,,,156
+5.65,5 65,,,156
+"2,054.07",2 054 07,,,156
+"27,771.60",27 771 60,,,156
+"21,766.42",21 766 42,,,156
+"6,005.18",6 005 18,,,156
+"20,855.14",20 855 14,,,156
+"2,150.35",2 150 35,,,156
+"3,099.23",3 099 23,,,156
+"2,516.24",2 516 24,,,156
+"4,893.15",4 893 15,,,156
+"8,196.17",8 196 17,,,156
+"1,11,972.66",1 11 972 66,,,159
+"98,639",98 639,,,159
+0.01,0 01,,,159
+-0.02,0 02,,,159
+"13,333.67",13 333 67,,,159
+"14,417.67",14 417 67,,,159
+61.81,61 81,,,159
+87.38,87 38,,,159
+0.08,0 08,,,159
+14268.40,14268 40,,,159
+"2,000",2 000,,,159
+"14,376.34",14 376 34,,,159
+"4,517.36",4 517 36,,,159
+"7,453.60",7 453 60,,,159
+"4,952.50",4 952 50,,,159
+"1,40,980.13",1 40 980 13,,,159
+"11,474.30",11 474 30,,,159
+"1,29,505.83",1 29 505 83,,,159
+"3,345.54",3 345 54,,,159
+"2,593.23",2 593 23,,,159
+675.88,675 88,,,159
+76.43,76 43,,,159
+"3,840.81",3 840 81,,,159
+880.23,880 23,,,159
+760.67,760 67,,,159
+"9,882.75",9 882 75,,,159
+-223,223,,,160
+7.94,7 94,,,160
+"5,988.69",5 988 69,,,160
+"4,109.12",4 109 12,,,160
+As per Audit Report on SPSEs,as per audit report on spse,,,164
+As per Finance Accounts,as per finance account,,,164
+18,18,,,174
+19,19,,,174
+20,20,,,174
+21,21,,,174
+22,22,,,174
+24,24,,,174
+25,25,,,174
+26,26,,,174
+27,27,,,174
+28,28,,,174
+29,29,,,175
+30,30,,,175
+31,31,,,175
+32,32,,,175
+33,33,,,175
+34,34,,,175
+35,35,,,175
+36,36,,,175
+Original Grant,original grant,,,178
+Sl. No.,sl no,,,178
+37,37,,,184
+38,38,,,184
+39,39,,,184
+40,40,,,184
+41,41,,,184
+42,42,,,184
+43,43,,,184
+44,44,,,184
+45,45,,,184
+46,46,,,184
+47,47,,,184
+48,48,,,184
+49,49,,,184
+50,50,,,184
+51,51,,,184
+52,52,,,184
+53,53,,,184
+54,54,,,184
+55,55,,,184
+56,56,,,184
+57,57,,,184
+58,58,,,184
+59,59,,,184
+60,60,,,184
+61,61,,,184
+62,62,,,184
+63,63,,,184
+64,64,,,184
+65,65,,,184
+66,66,,,184
+67,67,,,184
+68,68,,,184
+69,69,,,184
+70,70,,,184
+71,71,,,184
+72,72,,,184
+73,73,,,184
+74,74,,,184
+75,75,,,184
+76,76,,,184
+77,77,,,184
+78,78,,,184
+79,79,,,184
+80,80,,,184
+81,81,,,184
+82,82,,,184
+83,83,,,184
+Misclassified Amount (₹),misclassified amount,,,191
+Percentage,percentage,,,194
+Percentage Expenditure in 4th qtr.,percentage expenditure in 4th qtr,,,194
+Allocation during 2024-25,allocation during 2024 25,,,194
+Expenditure incurred,expenditure incurred,,,203
+Bank Interest,bank interest,,,203
+Funds paid to,fund paid to,,,207
+Employee’s,employee s,,,207
+Opening,opening,,,207
+UCs cleared during 2024-25,ucs cleared during 2024 25,,,208
+Addition of UCs due during 2024-25,addition of ucs due during 2024 25,,,208
+Outstanding UCs due as on 01 April 2024,outstanding ucs due as on 01 april 2024,,,208
+AC bills cleared during 2024-25,ac bill cleared during 2024 25,,,210
+Addition of AC bills due during the year 2024-25,addition of ac bill due during the year 2024 25,,,210
+Outstanding DCC Bills at the beginning of 2024-25,outstanding dcc bill at the beginning of 2024 25,,,210

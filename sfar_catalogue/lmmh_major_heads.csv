@@ -1,0 +1,80 @@
+major_head_code,fund_part,account_section,sector_name,official_head_name,linked_indicator_id
+0005,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Central Goods and Services Tax (CGST),SFAR.REC.REV.UNION_SHARE.CGST
+0006,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,State Goods and Services Tax (SGST),SFAR.REC.REV.OWN_TAX.SGST
+0020,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Corporation Tax,SFAR.REC.REV.UNION_SHARE.CORP_TAX
+0021,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Taxes on Income other than Corporation Tax,SFAR.REC.REV.UNION_SHARE.INCOME_TAX
+0029,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Land Revenue,SFAR.REC.REV.OWN_TAX.LAND_REV
+0030,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Stamps and Registration Fees,SFAR.REC.REV.OWN_TAX.STAMPS_REG
+0037,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Customs,SFAR.REC.REV.UNION_SHARE.CUSTOMS_EXCISE
+0038,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Union Excise Duties,SFAR.REC.REV.UNION_SHARE.CUSTOMS_EXCISE
+0039,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,State Excise,SFAR.REC.REV.OWN_TAX.EXCISE
+0040,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Taxes on Sales Trade etc.,SFAR.REC.REV.OWN_TAX.VAT_SALES
+0041,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Taxes on Vehicles,SFAR.REC.REV.OWN_TAX.VEHICLES
+0044,Consolidated Fund,Receipt Heads (Revenue Account),Tax Revenue,Service Tax,SFAR.REC.REV.UNION_SHARE
+0049,Consolidated Fund,Receipt Heads (Revenue Account),Non-Tax Revenue,Interest Receipts,SFAR.REC.REV.OWN_NON_TAX
+0070,Consolidated Fund,Receipt Heads (Revenue Account),Non-Tax Revenue,Other Administrative Services,SFAR.REC.REV.OWN_NON_TAX
+0202,Consolidated Fund,Receipt Heads (Revenue Account),Non-Tax Revenue,Education Sports Art and Culture,SFAR.REC.REV.OWN_NON_TAX
+0217,Consolidated Fund,Receipt Heads (Revenue Account),Non-Tax Revenue,Urban Development,SFAR.REC.REV.OWN_NON_TAX
+2011,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Parliament / State Legislatures,SFAR.EXP.SECTOR.GENERAL
+2014,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Administration of Justice,SFAR.EXP.SECTOR.GENERAL
+2015,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Elections,SFAR.EXP.SECTOR.GENERAL
+2016,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Audit,SFAR.EXP.SECTOR.GENERAL
+2029,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Land Revenue,SFAR.EXP.SECTOR.GENERAL
+2048,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Appropriation for Reduction or Avoidance of Debt,SFAR.EXP.SECTOR.GENERAL
+2049,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Interest Payments,SFAR.EXP.REV.INTEREST
+2052,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Secretariat - General Services,SFAR.EXP.SECTOR.GENERAL
+2053,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,District Administration,SFAR.EXP.SECTOR.GENERAL
+2056,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Jails,SFAR.EXP.SECTOR.GENERAL
+2059,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Public Works,SFAR.EXP.SECTOR.GENERAL
+2070,Consolidated Fund,Expenditure Heads (Revenue Account),General Services,Other Administrative Services,SFAR.EXP.SECTOR.GENERAL
+2202,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,General Education,SFAR.EXP.SECTOR.SOCIAL
+2210,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Medical and Public Health,SFAR.EXP.SECTOR.SOCIAL
+2215,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Water Supply and Sanitation,SFAR.EXP.SECTOR.SOCIAL
+2216,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Housing,SFAR.EXP.SECTOR.SOCIAL
+2217,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Urban Development,SFAR.EXP.SECTOR.SOCIAL
+2220,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Information and Publicity,SFAR.EXP.SECTOR.SOCIAL
+2225,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Welfare of Scheduled Castes Scheduled Tribes and Other Backward Classes,SFAR.EXP.SECTOR.SOCIAL
+2230,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Labour Employment and Skill Development,SFAR.EXP.SECTOR.SOCIAL
+2236,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Nutrition,SFAR.EXP.SECTOR.SOCIAL
+2245,Consolidated Fund,Expenditure Heads (Revenue Account),Social Services,Relief on Account of Natural Calamities,SFAR.EXP.SECTOR.SOCIAL
+2401,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Crop Husbandry,SFAR.EXP.SECTOR.ECONOMIC
+2403,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Animal Husbandry,SFAR.EXP.SECTOR.ECONOMIC
+2404,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Dairy Development,SFAR.EXP.SECTOR.ECONOMIC
+2406,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Forestry and Wild Life,SFAR.EXP.SECTOR.ECONOMIC
+2415,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Agricultural Research and Education,SFAR.EXP.SECTOR.ECONOMIC
+2425,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Co-operation,SFAR.EXP.SECTOR.ECONOMIC
+2501,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Special Programmes for Rural Development,SFAR.EXP.SECTOR.ECONOMIC
+2700,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Major Irrigation,SFAR.EXP.SECTOR.ECONOMIC
+2701,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Medium Irrigation,SFAR.EXP.SECTOR.ECONOMIC
+2810,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,New and Renewable Energy,SFAR.EXP.SECTOR.ECONOMIC
+2852,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Industries,SFAR.EXP.SECTOR.ECONOMIC
+3054,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Roads and Bridges,SFAR.EXP.SECTOR.ECONOMIC
+3451,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Secretariat - Economic Services,SFAR.EXP.SECTOR.ECONOMIC
+3456,Consolidated Fund,Expenditure Heads (Revenue Account),Economic Services,Civil Supplies,SFAR.EXP.SECTOR.ECONOMIC
+3604,Consolidated Fund,Expenditure Heads (Revenue Account),Grants-in-Aid and Contributions,Compensation and Assignments to Local Bodies and Panchayati Raj Institutions,SFAR.EXP.REV.LOCAL_BODIES
+4000,Consolidated Fund,Receipt Heads (Capital Account),Capital Receipts,Miscellaneous Capital Receipts,SFAR.REC.CAP.NON_DEBT
+4055,Consolidated Fund,Expenditure Heads (Capital Account),General Services,Capital Outlay on Police,SFAR.EXP.CAP.OUTLAY
+4059,Consolidated Fund,Expenditure Heads (Capital Account),General Services,Capital Outlay on Public Works,SFAR.EXP.CAP.OUTLAY
+4202,Consolidated Fund,Expenditure Heads (Capital Account),Social Services,Capital Outlay on Education Sports Art and Culture,SFAR.EXP.CAP.OUTLAY
+4210,Consolidated Fund,Expenditure Heads (Capital Account),Social Services,Capital Outlay on Medical and Public Health,SFAR.EXP.CAP.OUTLAY
+4216,Consolidated Fund,Expenditure Heads (Capital Account),Social Services,Capital Outlay on Housing,SFAR.EXP.CAP.OUTLAY
+4217,Consolidated Fund,Expenditure Heads (Capital Account),Social Services,Capital Outlay on Urban Development,SFAR.EXP.CAP.OUTLAY
+4225,Consolidated Fund,Expenditure Heads (Capital Account),Social Services,Capital Outlay on Welfare of SC ST and OBC,SFAR.EXP.CAP.OUTLAY
+4406,Consolidated Fund,Expenditure Heads (Capital Account),Economic Services,Capital Outlay on Forestry and Wild Life,SFAR.EXP.CAP.OUTLAY
+4425,Consolidated Fund,Expenditure Heads (Capital Account),Economic Services,Capital Outlay on Co-operation,SFAR.EXP.CAP.OUTLAY
+4700,Consolidated Fund,Expenditure Heads (Capital Account),Economic Services,Capital Outlay on Major Irrigation,SFAR.EXP.CAP.OUTLAY
+4701,Consolidated Fund,Expenditure Heads (Capital Account),Economic Services,Capital Outlay on Medium Irrigation,SFAR.EXP.CAP.OUTLAY
+4702,Consolidated Fund,Expenditure Heads (Capital Account),Economic Services,Capital Outlay on Minor Irrigation,SFAR.EXP.CAP.OUTLAY
+5475,Consolidated Fund,Expenditure Heads (Capital Account),Economic Services,Capital Outlay on Other General Economic Services,SFAR.EXP.CAP.OUTLAY
+6001,Consolidated Fund,Public Debt Loans and Advances,Public Debt,Internal Debt of the Central Government,SFAR.DEBT.PUBLIC_DEBT_ONLY
+6202,Consolidated Fund,Public Debt Loans and Advances,Loans and Advances,Loans for Education Sports Art and Culture,SFAR.EXP.LOANS_ADVANCES
+6217,Consolidated Fund,Public Debt Loans and Advances,Loans and Advances,Loans for Urban Development,SFAR.EXP.LOANS_ADVANCES
+7610,Consolidated Fund,Public Debt Loans and Advances,Loans and Advances,Loans to Government Servants etc.,SFAR.EXP.LOANS_ADVANCES
+8000,Contingency Fund,Contingency Fund,Contingency Fund,Contingency Fund,SFAR.DEF.FISCAL
+8001,Public Account,Small Savings Provident Funds etc.,Public Account,National Savings Fund,SFAR.DEBT.PUBLIC_ACCOUNT_NET
+8342,Public Account,Deposits and Advances,Public Account,Other Deposits,SFAR.DEBT.PUBLIC_ACCOUNT_NET
+8658,Public Account,Suspense and Miscellaneous,Public Account,Suspense Accounts,SFAR.QUAL.SUSPENSE_DDR_NET
+8782,Public Account,Remittances,Public Account,Cash Remittances and Adjustments between Officers,SFAR.QUAL.SUSPENSE_DDR_NET
+8999,Public Account,Cash Balance,Public Account,Cash Balance,SFAR.DEBT.CASH_BALANCE_CLOSING
+0801,Consolidated Fund,Receipt Heads (Revenue Account),Economic Services,Power Receipts,SFAR.EXP.DISCOM.SUBSIDY_LOSS
+4801,Consolidated Fund,Expenditure Heads (Capital Account),Economic Services,Capital Outlay on Power Projects,SFAR.EXP.DISCOM.SUBSIDY_LOSS

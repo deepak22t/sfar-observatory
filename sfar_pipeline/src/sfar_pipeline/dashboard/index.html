@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>SFAR Observatory — Dynamic State Finances Audit Report Analytics</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sfar-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main dashboard content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">SFAR</div>
+        <div>
+          <div class="brand-title">State Finances Audit Report Observatory</div>
+          <div class="brand-subtitle">100% CAG SFAR-Grounded • Top-to-Leaf Provenance &amp; Audit Analytics</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="filter-bar" role="group" aria-label="Dashboard global filters">
+          <label class="filter-control">
+            <span class="filter-label">State / UT</span>
+            <select id="state-filter" aria-label="Filter by State or Union Territory">
+              <option value="ALL">All Ingested States</option>
+            </select>
+          </label>
+
+          <label class="filter-control">
+            <span class="filter-label">Financial Year</span>
+            <select id="fy-filter" aria-label="Filter by Financial Year">
+              <option value="ALL">Latest Available</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="utility-actions">
+          <button type="button" id="open-search-btn" class="btn btn-secondary" title="Search indicators, tables, findings (Ctrl+K)">
+            <span aria-hidden="true">⌕</span>
+            <span>Search</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" id="open-glossary-btn" class="btn btn-secondary">
+            <span aria-hidden="true">?</span>
+            <span>Glossary</span>
+          </button>
+          <button type="button" id="reload-data-btn" class="btn btn-ghost" title="Re-scan output directory for newly ingested SFAR bundles">
+            ↻ Refresh Data
+          </button>
+          <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" title="Toggle light or dark theme">
+            <span id="theme-toggle-icon" aria-hidden="true">◐</span>
+            <span id="theme-toggle-text">Theme</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="pillar-nav-wrap" aria-label="SFAR thematic pillars">
+      <div id="pillar-tablist" class="pillar-tablist" role="tablist" aria-label="SFAR Fiscal Pillars and Views">
+        <!-- Populated dynamically from /api/meta + Findings view -->
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <section id="status-banner" class="status-banner" hidden>
+      <span id="status-banner-text"></span>
+    </section>
+
+    <div id="view-container" class="view-container">
+      <div class="loading-state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading extracted SFAR reports and India States map…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        Data source strictly restricted to ingested CAG State Finances Audit Reports (SFAR/UTFAR).
+        Every metric carries exact Table/Para/PDF Page &amp; Bounding Box provenance.
+      </p>
+      <p id="footer-catalogue-stats" class="footer-meta"></p>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> 1: Indicator Evidence & Provenance Drawer -->
+  <dialog id="indicator-dialog" class="drawer-dialog" closedby="any" aria-labelledby="ind-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <span id="ind-dialog-pillar" class="badge badge-pillar">PILLAR</span>
+          <span id="ind-dialog-id" class="mono-id"></span>
+          <h2 id="ind-dialog-title" class="dialog-title">Indicator Evidence</h2>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog="indicator-dialog" aria-label="Close indicator evidence drawer">✕</button>
+      </header>
+      <div id="ind-dialog-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 2: Reconstructed SFAR Table Inspector -->
+  <dialog id="table-dialog" class="wide-dialog" closedby="any" aria-labelledby="tbl-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <span id="tbl-dialog-status" class="badge">VERIFIED</span>
+          <span id="tbl-dialog-uid" class="mono-id"></span>
+          <h2 id="tbl-dialog-title" class="dialog-title">Table Detail</h2>
+        </div>
+        <div class="dialog-header-actions">
+          <button type="button" id="tbl-export-csv-btn" class="btn btn-secondary">Export CSV</button>
+          <button type="button" id="tbl-open-pdf-btn" class="btn btn-primary">View PDF Page</button>
+          <button type="button" class="btn btn-ghost btn-icon" data-close-dialog="table-dialog" aria-label="Close table inspector">✕</button>
+        </div>
+      </header>
+      <div id="tbl-dialog-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 3: PDF Page & Bounding Box Highlight Viewer -->
+  <dialog id="pdf-dialog" class="wide-dialog" closedby="any" aria-labelledby="pdf-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <span id="pdf-dialog-badge" class="badge badge-pillar">PDF SOURCE</span>
+          <h2 id="pdf-dialog-title" class="dialog-title">SFAR Source Page</h2>
+        </div>
+        <div class="dialog-header-actions">
+          <button type="button" id="pdf-prev-btn" class="btn btn-secondary">◀ Prev</button>
+          <span id="pdf-page-counter" class="mono-id">Page 1</span>
+          <button type="button" id="pdf-next-btn" class="btn btn-secondary">Next ▶</button>
+          <a id="pdf-raw-link" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open Full PDF ↗</a>
+          <button type="button" class="btn btn-ghost btn-icon" data-close-dialog="pdf-dialog" aria-label="Close PDF viewer">✕</button>
+        </div>
+      </header>
+      <div id="pdf-dialog-body" class="dialog-body pdf-viewer-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 4: Global Instant Search -->
+  <dialog id="search-dialog" class="medium-dialog" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <h2 id="search-dialog-title" class="dialog-title">Search SFAR Knowledge Base</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog="search-dialog" aria-label="Close global search">✕</button>
+      </header>
+      <div class="dialog-body">
+        <search>
+          <form id="global-search-form" class="search-form">
+            <label for="global-search-input" class="sr-only">Search indicators, tables, audit findings, recommendations, or glossary</label>
+            <input id="global-search-input" type="search" placeholder="Search e.g. GSDP, Own Tax Revenue, FRBM, Committed Expenditure, UC Pending…" autocomplete="off" />
+          </form>
+        </search>
+        <div id="global-search-results" class="search-results">
+          <p class="muted-note">Type 2 or more characters to search across all extracted indicators, tables, findings, recommendations, and glossary definitions.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> 5: Plain-English SFAR Glossary -->
+  <dialog id="glossary-dialog" class="medium-dialog" closedby="any" aria-labelledby="glossary-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <h2 id="glossary-dialog-title" class="dialog-title">SFAR Plain-English Fiscal Glossary</h2>
+          <p class="dialog-subtitle">Authoritative definitions adapted from CAG SFAR Basis &amp; Approach notes</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog="glossary-dialog" aria-label="Close glossary">✕</button>
+      </header>
+      <div class="dialog-body">
+        <search>
+          <input id="glossary-search-input" type="search" class="glossary-search" placeholder="Filter glossary terms (e.g. Consolidated Fund, Primary Deficit, Re-appropriation)…" autocomplete="off" />
+        </search>
+        <div id="glossary-list" class="glossary-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
