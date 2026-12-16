@@ -1,7 +1,7 @@
 /** Main SFAR Dashboard Coordinator — strictly data-driven, zero state/year/catalogue hardcoding. */
 
-import { api, buildPdfCropUrl, escapeHtml, formatFiscalValue, formatSignedPct, unitLabel } from "./api.js";
-import { renderCompositionCard, renderGroupedBarChart, renderMultiLineChart, renderSparklineSVG } from "./charts.js";
+import { api, escapeHtml, formatFiscalValue, formatSignedPct, unitLabel } from "./api.js";
+import { renderCompositionCard, renderGroupedBarChart, renderHorizontalBarChart, renderMultiLineChart, renderSparklineSVG } from "./charts.js";
 import { createDialogControllers } from "./dialogs.js";
 import { renderIndiaMap } from "./indiaMap.js";
 import { attachTableSort, buildSortableTableHtml } from "./tableComponent.js";
@@ -33,33 +33,6 @@ function navigateToView(viewId) {
 }
 
 const dialogs = createDialogControllers(() => ({ state: store.stateCode, fy: store.fy }), navigateToView);
-
-function initThemeToggle() {
-  const btn = document.getElementById("theme-toggle");
-  const textEl = document.getElementById("theme-toggle-text");
-  const apply = (mode) => {
-    if (mode === "dark" || mode === "light") {
-      document.documentElement.dataset.theme = mode;
-      btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
-      textEl.textContent = mode === "dark" ? "Dark" : "Light";
-    } else {
-      delete document.documentElement.dataset.theme;
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      btn.setAttribute("aria-pressed", prefersDark ? "true" : "false");
-      textEl.textContent = prefersDark ? "Dark" : "Light";
-    }
-  };
-
-  apply(localStorage.getItem("sfar-theme"));
-  btn.addEventListener("click", () => {
-    const cur = document.documentElement.dataset.theme
-      || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = cur === "dark" ? "light" : "dark";
-    localStorage.setItem("sfar-theme", next);
-    apply(next);
-    if (store.meta) renderCurrentView();
-  });
-}
 
 function populateDynamicFilters(meta) {
   const prevState = store.stateCode;
@@ -127,44 +100,6 @@ function populateDynamicFilters(meta) {
     const cs = meta.catalogue_stats;
     footerStatsEl.textContent = `${cs.reports_ingested} SFAR reports ingested • ${cs.indicators_count} canonical indicators • ${cs.math_rules_count} accounting rules • ${cs.glossary_count} glossary terms`;
   }
-}
-
-function renderPdfGalleryHtml(chartsList, limit = 12) {
-  const items = (chartsList || []).filter((ch) => ch.report_id && ch.bbox);
-  if (!items.length) return `<p class="muted-note">No PDF figures/charts extracted for this view.</p>`;
-
-  return `
-    <div class="pdf-gallery-grid">
-      ${items.slice(0, limit).map((ch) => {
-        const cropUrl = buildPdfCropUrl(ch.report_id, ch.pdf_page, ch.bbox, 130);
-        return `
-          <article class="card pdf-figure-card">
-            <div>
-              <div class="finding-meta" style="margin-bottom:6px">
-                <span class="badge badge-pillar">${escapeHtml(ch.state_name)} • ${escapeHtml(ch.chart_id_printed || "Figure")}</span>
-                <span class="mono-id">PDF p.${ch.pdf_page}</span>
-              </div>
-              <h4 style="margin:0 0 8px; font-size:0.86rem; line-height:1.35">${escapeHtml(ch.caption)}</h4>
-            </div>
-            ${cropUrl ? `
-              <div class="pdf-figure-img-wrap">
-                <img src="${cropUrl}" alt="${escapeHtml(ch.caption)}" loading="lazy" />
-              </div>
-            ` : ""}
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.76rem">
-              <span class="mono-id">${ch.printed_page ? `Printed p.${escapeHtml(ch.printed_page)}` : `Page ${ch.pdf_page}`}</span>
-              <button type="button" class="btn btn-secondary"
-                      data-open-pdf="${escapeHtml(ch.report_id)}|${ch.pdf_page}"
-                      data-bbox='${escapeHtml(JSON.stringify(ch.bbox || null))}'
-                      data-title="${escapeHtml(ch.caption)}">
-                Open PDF Page + Box
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("")}
-    </div>
-  `;
 }
 
 function formatStatusLabel(status) {
@@ -344,18 +279,13 @@ async function renderOverviewView() {
 
     <div class="section-header">
       <h2 class="section-title">Headline Aggregates (${overview.selected_state ? escapeHtml(overview.selected_state.state_name) : "Cross-State"})</h2>
+      <button type="button" class="btn btn-secondary" data-jump-pillar="EXPLORER">All Tables &amp; Ledger →</button>
     </div>
     <div class="kpi-grid-wrap">
       <div class="kpi-grid">
         ${overview.kpi_cards.map(renderKpiCardHtml).join("")}
       </div>
     </div>
-
-    <div class="section-header">
-      <h2 class="section-title">Extracted PDF Diagrams</h2>
-      <button type="button" class="btn btn-secondary" data-jump-pillar="EXPLORER">All Tables &amp; Charts →</button>
-    </div>
-    ${renderPdfGalleryHtml(overview.pdf_charts_preview, 6)}
 
     <div class="section-header">
       <h2 class="section-title">SFAR Pillars</h2>
@@ -422,6 +352,15 @@ async function renderOverviewView() {
       onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
     });
   }
+  if (charts.be_vs_actual_headline) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderGroupedBarChart(slot, {
+      ...charts.be_vs_actual_headline,
+      caption: "Comparing sanctioned Budget Estimates against audited Actuals (₹ Crore).",
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
   if (charts.state_comparison) {
     const slot = document.createElement("div");
     chartsGrid.appendChild(slot);
@@ -438,6 +377,24 @@ async function renderOverviewView() {
     chartsGrid.appendChild(slot);
     renderMultiLineChart(slot, {
       ...charts.revenue_trends_by_state,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
+  if (charts.deficit_gsdp_comparison) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderGroupedBarChart(slot, {
+      ...charts.deficit_gsdp_comparison,
+      caption: "Comparing Fiscal Deficit, Revenue Deficit/Surplus, and Outstanding Debt as % of GSDP.",
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
+  if (charts.expenditure_mix_by_state) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderHorizontalBarChart(slot, {
+      ...charts.expenditure_mix_by_state,
+      caption: "Own Tax Capacity vs Committed Expenditure vs Capital Outlay across states (₹ Crore).",
       onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
     });
   }
@@ -470,7 +427,6 @@ async function renderPillarView(pillarId) {
         <span class="badge badge-pillar">${escapeHtml(p.id)}</span>
         <span class="badge badge-verified">${data.indicators.length} Canonical Indicators Extracted</span>
         <span class="badge badge-pillar">${data.tables.length} SFAR Tables</span>
-        <span class="badge badge-pillar">${data.pdf_charts.length} PDF Figures</span>
         <span class="badge badge-pillar">${data.findings.length} Findings • ${data.recommendations.length} Recs</span>
       </div>
       <h1 style="margin:6px 0 2px; font-size:1.06rem">${escapeHtml(p.label)}</h1>
@@ -518,13 +474,6 @@ async function renderPillarView(pillarId) {
         }).join("") || `<p class="muted-note">No canonical summary rows matched for this pillar; explore full extracted tables and PDF charts below.</p>`}
       </div>
     </div>
-
-    ${data.pdf_charts?.length ? `
-      <div class="section-header">
-        <h2 class="section-title">PDF Figures (${data.pdf_charts.length})</h2>
-      </div>
-      ${renderPdfGalleryHtml(data.pdf_charts, 12)}
-    ` : ""}
 
     <div class="section-header">
       <h2 class="section-title">Extracted SFAR Source Tables (${data.tables.length})</h2>
@@ -590,11 +539,35 @@ async function renderPillarView(pillarId) {
       onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
     });
   }
+  if (pc.component_breakdown?.items?.length) {
+    const slot = document.createElement("div");
+    chartWrap.appendChild(slot);
+    renderCompositionCard(slot, {
+      ...pc.component_breakdown,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
   if (pc.indicator_comparison?.categories?.length) {
     const slot = document.createElement("div");
     chartWrap.appendChild(slot);
-    renderGroupedBarChart(slot, {
-      ...pc.indicator_comparison,
+    if (pc.indicator_comparison.series?.length === 1) {
+      renderHorizontalBarChart(slot, {
+        ...pc.indicator_comparison,
+        onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+      });
+    } else {
+      renderGroupedBarChart(slot, {
+        ...pc.indicator_comparison,
+        onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+      });
+    }
+  }
+  if (pc.ratio_comparison?.categories?.length) {
+    const slot = document.createElement("div");
+    chartWrap.appendChild(slot);
+    renderHorizontalBarChart(slot, {
+      ...pc.ratio_comparison,
+      caption: "Percentage & ratio indicators extracted directly from SFAR tables.",
       onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
     });
   }
@@ -618,7 +591,7 @@ async function renderPillarView(pillarId) {
     chartWrap.appendChild(slot);
     renderGroupedBarChart(slot, {
       ...pc.coverage_breakdown,
-      caption: "Extracted tables verified vs queued for audit review by report chapter.",
+      caption: "Extracted tables machine-checked vs quarantined for audit review by report chapter.",
     });
   }
 
@@ -690,6 +663,8 @@ async function renderFindingsView() {
       </div>
     </div>
 
+    <div id="findings-charts-grid" class="charts-grid" style="margin-bottom:14px"></div>
+
     <div class="section-header">
       <h2 class="section-title">Formal Audit Recommendations (${rRes.count})</h2>
     </div>
@@ -709,6 +684,37 @@ async function renderFindingsView() {
   const gpCheck = document.getElementById("good-practice-toggle");
   const grid = document.getElementById("findings-cards-grid");
   const cntEl = document.getElementById("findings-visible-count");
+  const fCharts = document.getElementById("findings-charts-grid");
+
+  if (fRes.items.length || rRes.items.length) {
+    const pillars = [...new Set(fRes.items.map((f) => f.pillar || "OVERVIEW"))];
+    const slot1 = document.createElement("div");
+    fCharts.appendChild(slot1);
+    renderHorizontalBarChart(slot1, {
+      title: "Audit Findings by Fiscal Pillar",
+      caption: "Distribution of extracted CAG SFAR audit observations & good practices.",
+      categories: pillars,
+      series: [
+        { indicator_id: "", label: "Total Findings", values: pillars.map((p) => fRes.items.filter((f) => (f.pillar || "OVERVIEW") === p).length) },
+        { indicator_id: "", label: "Good Practices", values: pillars.map((p) => fRes.items.filter((f) => (f.pillar || "OVERVIEW") === p && f.is_good_practice).length) },
+      ],
+      unit: "count",
+    });
+
+    const states = [...new Set([...fRes.items.map((f) => f.state_name), ...rRes.items.map((r) => r.state_name)])];
+    const slot2 = document.createElement("div");
+    fCharts.appendChild(slot2);
+    renderGroupedBarChart(slot2, {
+      title: "Findings & Recommendations by State",
+      caption: "Count of audit paragraphs vs formal CAG recommendations extracted.",
+      categories: states,
+      series: [
+        { indicator_id: "", label: "Findings", values: states.map((s) => fRes.items.filter((f) => f.state_name === s).length) },
+        { indicator_id: "", label: "Recommendations", values: states.map((s) => rRes.items.filter((r) => r.state_name === s).length) },
+      ],
+      unit: "count",
+    });
+  }
 
   const applyFilter = async () => {
     const filtered = await api.getFindings({
@@ -735,11 +741,15 @@ async function renderExplorerView() {
       <div class="finding-meta">
         <span class="badge badge-pillar">${exp.reports.length} Report(s)</span>
         <span class="badge badge-verified">${exp.tables.length} Tables</span>
-        <span class="badge badge-pillar">${exp.pdf_charts.length} PDF Figures</span>
         <span class="badge badge-pillar">${exp.math_rules.length} Math Rules</span>
       </div>
       <h1 style="margin:6px 0 2px; font-size:1.06rem">All SFAR Tables &amp; PDF Provenance</h1>
     </div>
+
+    <div class="section-header">
+      <h2 class="section-title">Verification &amp; KPI Coverage Visual</h2>
+    </div>
+    <div id="explorer-charts-grid" class="charts-grid" style="margin-bottom:14px"></div>
 
     <div class="section-header">
       <h2 class="section-title">Extraction Quality Scorecard</h2>
@@ -772,11 +782,6 @@ async function renderExplorerView() {
       </search>
     </div>
     <div id="explorer-tables-wrap" class="card" style="margin-bottom:14px"></div>
-
-    <div class="section-header">
-      <h2 class="section-title">Extracted PDF Figures (${exp.pdf_charts.length})</h2>
-    </div>
-    ${renderPdfGalleryHtml(exp.pdf_charts, 24)}
 
     ${exp.crosswalk?.length ? `
       <div class="section-header">
@@ -852,6 +857,36 @@ async function renderExplorerView() {
     wireCommonInteractiveTriggers(wrap);
   };
 
+  const expCharts = document.getElementById("explorer-charts-grid");
+  if (exp.reports.length) {
+    const s1 = document.createElement("div");
+    expCharts.appendChild(s1);
+    renderGroupedBarChart(s1, {
+      title: "Table Extraction & Verification Volume by State",
+      caption: "Machine-checked vs quarantined tables extracted from SFAR PDFs.",
+      categories: exp.reports.map((rep) => `${rep.state_code} (${rep.financial_year})`),
+      series: [
+        { indicator_id: "", label: "Machine Checked", values: exp.reports.map((rep) => rep.validation_summary?.verified_tables ?? 0) },
+        { indicator_id: "", label: "Quarantined", values: exp.reports.map((rep) => (rep.validation_summary?.total_tables ?? 0) - (rep.validation_summary?.verified_tables ?? 0)) },
+        { indicator_id: "", label: "Mapped KPIs", values: exp.reports.map((rep) => rep.mapped_indicators_count ?? 0) },
+      ],
+      unit: "count",
+    });
+
+    const s2 = document.createElement("div");
+    expCharts.appendChild(s2);
+    renderHorizontalBarChart(s2, {
+      title: "Parser Consensus & Math Pass Rates (%)",
+      caption: "Dual-parser structural agreement & arithmetic verification scores.",
+      categories: exp.reports.map((rep) => rep.state_name),
+      series: [
+        { indicator_id: "", label: "Spatial Consensus %", values: exp.reports.map((rep) => rep.validation_summary?.consensus_rate_pct ?? 0) },
+        { indicator_id: "", label: "Math Rule Pass %", values: exp.reports.map((rep) => rep.validation_summary?.math_pass_rate_pct ?? 0) },
+      ],
+      unit: "percent",
+    });
+  }
+
   renderTbls("");
   filterInput.addEventListener("input", () => renderTbls(filterInput.value));
   const cwTbl = viewContainer.querySelector("#explorer-crosswalk-table");
@@ -914,8 +949,6 @@ async function renderCurrentView() {
 }
 
 async function bootstrap() {
-  initThemeToggle();
-
   stateFilterEl.addEventListener("change", () => {
     store.stateCode = stateFilterEl.value;
     renderCurrentView();

@@ -1,7 +1,7 @@
 /** Native <dialog> drawers and modals for Provenance Evidence, Table Ledger, PDF BBox, Search, and Glossary. */
 
-import { api, buildPdfCropUrl, escapeHtml, formatFiscalValue, formatSignedPct, unitLabel } from "./api.js";
-import { renderMultiLineChart } from "./charts.js";
+import { api, escapeHtml, formatFiscalValue, formatSignedPct, unitLabel } from "./api.js";
+import { renderGroupedBarChart, renderHorizontalBarChart, renderMultiLineChart } from "./charts.js";
 import { attachTableSort, buildSortableTableHtml, exportRowsToCsv } from "./tableComponent.js";
 
 export function createDialogControllers(getStateFilter, onNavigatePillar) {
@@ -39,7 +39,7 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
     const prevBtn = document.getElementById("pdf-prev-btn");
     const nextBtn = document.getElementById("pdf-next-btn");
 
-    const { reportId, pdfPage, bbox } = activePdfState;
+    const { reportId, pdfPage, bbox, title } = activePdfState;
     if (!reportId) {
       counter.textContent = "Unavailable";
       prevBtn.disabled = true;
@@ -49,54 +49,24 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
       return;
     }
 
+    const pdfUrl = `/api/reports/${encodeURIComponent(reportId)}/pdf#page=${pdfPage}`;
     counter.textContent = `PDF Page ${pdfPage}`;
-    rawLink.href = `/api/reports/${encodeURIComponent(reportId)}/pdf#page=${pdfPage}`;
-    body.innerHTML = `<div class="loading-state"><div class="spinner"></div><p>Rendering exact PDF page ${pdfPage}…</p></div>`;
+    rawLink.href = pdfUrl;
+    prevBtn.disabled = pdfPage <= 1;
+    nextBtn.disabled = false;
 
-    try {
-      const res = await fetch(`/api/reports/${encodeURIComponent(reportId)}/pages/${pdfPage}.png?dpi=165`);
-      if (!res.ok) throw new Error(`Failed to render PDF page (${res.status})`);
-      const pdfW = Number(res.headers.get("X-Pdf-Width-Pt") || 595);
-      const pdfH = Number(res.headers.get("X-Pdf-Height-Pt") || 842);
-      const totalPages = Number(res.headers.get("X-Total-Pages") || pdfPage);
-      activePdfState.totalPages = totalPages;
+    const bboxText = bbox && bbox.x0 !== undefined
+      ? `Region coordinates (pt): x=[${Math.round(bbox.x0)}, ${Math.round(bbox.x1)}], y=[${Math.round(bbox.top ?? bbox.y0 ?? 0)}, ${Math.round(bbox.bottom ?? bbox.y1 ?? 0)}]`
+      : "Full SFAR PDF page view";
 
-      counter.textContent = `PDF Page ${pdfPage} of ${totalPages}`;
-      prevBtn.disabled = pdfPage <= 1;
-      nextBtn.disabled = pdfPage >= totalPages;
-
-      const blob = await res.blob();
-      if (activePdfState.blobUrl) URL.revokeObjectURL(activePdfState.blobUrl);
-      const imgUrl = URL.createObjectURL(blob);
-      activePdfState.blobUrl = imgUrl;
-
-      let overlayHtml = "";
-      const yTop = bbox?.top ?? bbox?.y0;
-      const yBottom = bbox?.bottom ?? bbox?.y1;
-      const boxPage = bbox?.page ?? pdfPage;
-      const refPdfW = bbox?.page_width || pdfW;
-      const refPdfH = bbox?.page_height || pdfH;
-      if (bbox && boxPage === pdfPage && yTop !== undefined && yBottom !== undefined && refPdfW > 0 && refPdfH > 0) {
-        const leftPct = Math.max(0, (bbox.x0 / refPdfW) * 100);
-        const topPct = Math.max(0, (yTop / refPdfH) * 100);
-        const widthPct = Math.min(100 - leftPct, ((bbox.x1 - bbox.x0) / refPdfW) * 100);
-        const heightPct = Math.min(100 - topPct, ((yBottom - yTop) / refPdfH) * 100);
-        overlayHtml = `
-          <div class="pdf-bbox-overlay"
-               style="left:${leftPct.toFixed(2)}%; top:${topPct.toFixed(2)}%; width:${widthPct.toFixed(2)}%; height:${heightPct.toFixed(2)}%"
-               title="Extracted SFAR source bounding box"></div>
-        `;
-      }
-
-      body.innerHTML = `
-        <div class="pdf-stage">
-          <img class="pdf-page-img" src="${imgUrl}" alt="Rendered SFAR PDF page ${pdfPage}" />
-          ${overlayHtml}
-        </div>
-      `;
-    } catch (err) {
-      body.innerHTML = `<p class="muted-note">Could not render page: ${escapeHtml(err.message)}</p>`;
-    }
+    body.innerHTML = `
+      <div class="ref-chain-box">
+        <span class="badge badge-pillar">Native PDF Document</span>
+        <span>${escapeHtml(title || reportId)}</span>
+        <span class="mono-id">• Page ${pdfPage} • ${escapeHtml(bboxText)}</span>
+      </div>
+      <iframe class="pdf-native-frame" src="${pdfUrl}" title="SFAR PDF Document Page ${pdfPage}"></iframe>
+    `;
   }
 
   document.getElementById("pdf-prev-btn").addEventListener("click", () => {
@@ -106,10 +76,8 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
     }
   });
   document.getElementById("pdf-next-btn").addEventListener("click", () => {
-    if (activePdfState.pdfPage < activePdfState.totalPages) {
-      activePdfState.pdfPage += 1;
-      renderPdfPageStage();
-    }
+    activePdfState.pdfPage += 1;
+    renderPdfPageStage();
   });
 
   let returnDialogAfterPdf = null;
@@ -220,7 +188,6 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
       const footHtml = data.footnotes?.length
         ? `<div class="muted-note"><strong>Footnotes:</strong> ${escapeHtml(data.footnotes.join(" • "))}</div>`
         : "";
-      const cropUrl = buildPdfCropUrl(data.report_id, firstPdfPage, data.bbox, 130);
 
       body.innerHTML = `
         <div class="ref-chain-box">
@@ -231,12 +198,6 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
           <span>→ Printed p.${escapeHtml((data.printed_pages || []).join(", ") || "—")} (PDF p.${escapeHtml((data.pdf_pages || []).join(", "))})</span>
           <span class="mono-id">• Unit: ${escapeHtml(unitLabel(data.unit_as_printed))} (×${data.unit_multiplier_to_cr})</span>
         </div>
-        ${cropUrl ? `
-          <details>
-            <summary class="link-btn" style="cursor:pointer">Show cropped PDF table snapshot from Page ${firstPdfPage}</summary>
-            <div style="margin-top:8px"><img class="pdf-crop-preview" src="${cropUrl}" alt="Cropped PDF snapshot of ${escapeHtml(data.caption)}" loading="lazy" /></div>
-          </details>
-        ` : ""}
         ${errHtml}
         ${buildSortableTableHtml({
           id: "table-inspector-grid",
@@ -308,7 +269,6 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
       pillarEl.textContent = cat.pillar;
       titleEl.textContent = cat.canonical_name;
 
-      const cropUrl = obs ? buildPdfCropUrl(obs.report_id, obs.pdf_page, obs.bbox, 130) : null;
       const heroSection = obs
         ? `
           <div class="card" style="background:var(--surface-alt)">
@@ -325,7 +285,7 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
               </div>
               <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end">
                 <button type="button" class="btn btn-primary" data-jump-pdf="${escapeHtml(obs.report_id)}|${obs.pdf_page}" data-bbox='${escapeHtml(JSON.stringify(obs.bbox || null))}'>
-                  View Highlighted PDF (p.${obs.printed_page || obs.pdf_page})
+                  Open PDF Citation (p.${obs.printed_page || obs.pdf_page})
                 </button>
                 <a class="link-btn" href="/api/reports/${encodeURIComponent(obs.report_id)}/pdf#page=${obs.pdf_page}" target="_blank" rel="noopener">Open Raw PDF Page ${obs.pdf_page} ↗</a>
               </div>
@@ -338,12 +298,6 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
               <span>→ Printed p.${escapeHtml(obs.printed_page ?? "—")} (PDF p.${obs.pdf_page})</span>
               <span class="mono-id">• Row: "${escapeHtml(obs.raw_label)}" (${escapeHtml(obs.match_method)})</span>
             </div>
-            ${cropUrl ? `
-              <div style="margin-top:10px">
-                <div class="mono-id" style="margin-bottom:4px">Extracted Source Region Preview (from PDF p.${obs.pdf_page}):</div>
-                <img class="pdf-crop-preview" src="${cropUrl}" alt="Source PDF extract for ${escapeHtml(cat.canonical_name)}" loading="lazy" />
-              </div>
-            ` : ""}
           </div>
         `
         : `<div class="finding-subblock">No numeric table row matched in the active selection; see cross-state data or audit findings below.</div>`;
@@ -433,6 +387,7 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
           </div>
         </div>
         <div id="drawer-trend-chart"></div>
+        <div id="drawer-compare-chart"></div>
         ${stateCompHtml}
         ${findingsHtml}
         ${occurrencesHtml}
@@ -448,6 +403,31 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
             labels: actuals.map((s) => s.fy),
             series: [{ indicator_id: indicatorId, label: cat.canonical_name, values: actuals.map((s) => s.value) }],
             unit: obs.unit,
+          });
+        } else if (obs.latest_be !== null && obs.latest_actual !== null) {
+          renderGroupedBarChart(chartSlot, {
+            title: `${obs.state_or_ut}: Budget Estimate vs Actuals`,
+            caption: `Extracted directly from ${obs.table_id_printed || obs.table_uid}`,
+            categories: [obs.financial_year],
+            series: [
+              { indicator_id: indicatorId, label: "Budget Estimate (BE)", values: [obs.latest_be] },
+              { indicator_id: indicatorId, label: "Audited Actuals", values: [obs.latest_actual] },
+            ],
+            unit: obs.unit,
+          });
+        }
+      }
+
+      const compChartSlot = body.querySelector("#drawer-compare-chart");
+      if (data.state_comparisons?.length >= 2) {
+        const validComps = data.state_comparisons.filter((sc) => sc.latest_actual !== null && sc.latest_actual !== undefined);
+        if (validComps.length >= 2) {
+          renderHorizontalBarChart(compChartSlot, {
+            title: `${cat.canonical_name}: Cross-State Comparison`,
+            caption: "Comparing extracted latest actuals across all ingested states.",
+            categories: validComps.map((sc) => `${sc.state_or_ut} (${sc.financial_year})`),
+            series: [{ indicator_id: indicatorId, label: cat.canonical_name, values: validComps.map((sc) => sc.latest_actual) }],
+            unit: validComps[0].unit,
           });
         }
       }

@@ -1,48 +1,44 @@
-/* Strict Monochrome (Black / Light-Black / Dark-Black / White / Gray) Compact UI */
+/* White, Black & Orange Editorial Governance Theme */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#f4f4f5, #09090b);
-  --surface: light-dark(#ffffff, #111113);
-  --surface-alt: light-dark(#fafafa, #18181b);
-  --surface-hover: light-dark(#f0f0f2, #222226);
-  --ink: light-dark(#09090b, #fafafa);
-  --ink-muted: light-dark(#52525b, #a1a1aa);
-  --border: light-dark(#e4e4e7, #27272a);
-  --border-strong: light-dark(#d4d4d8, #3f3f46);
+  color-scheme: light;
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface-alt: #fafafa;
+  --surface-hover: #fff7ed;
+  --ink: #111111;
+  --ink-muted: #52525b;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
 
-  --accent: light-dark(#18181b, #f4f4f5);
-  --accent-soft: light-dark(#f4f4f5, #1f1f23);
-  --accent-ink: light-dark(#ffffff, #09090b);
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-soft: #fff7ed;
+  --accent-border: #fdba74;
+  --accent-ink: #ffffff;
 
-  --good: light-dark(#18181b, #fafafa);
-  --good-soft: light-dark(#f4f4f5, #1f1f23);
-  --warn: light-dark(#3f3f46, #d4d4d8);
-  --warn-soft: light-dark(#fafafa, #18181b);
-  --bad: light-dark(#18181b, #e4e4e7);
-  --bad-soft: light-dark(#f4f4f5, #18181b);
+  --good: #111111;
+  --good-soft: #f4f4f5;
+  --warn: #c2410c;
+  --warn-soft: #fff7ed;
+  --bad: #111111;
+  --bad-soft: #f4f4f5;
 
-  --chart-1: light-dark(#09090b, #fafafa);
-  --chart-2: light-dark(#52525b, #a1a1aa);
-  --chart-3: light-dark(#71717a, #71717a);
-  --chart-4: light-dark(#a1a1aa, #52525b);
-  --chart-5: light-dark(#27272a, #d4d4d8);
+  --chart-1: #ea580c;
+  --chart-2: #111111;
+  --chart-3: #fb923c;
+  --chart-4: #52525b;
+  --chart-5: #9a3412;
+  --chart-6: #a1a1aa;
 
-  --map-inactive: light-dark(#e4e4e7, #161619);
-  --map-inactive-stroke: light-dark(#d4d4d8, #27272a);
-  --map-active-stroke: light-dark(#09090b, #fafafa);
+  --map-inactive: #f1f1f3;
+  --map-inactive-stroke: #d4d4d8;
+  --map-active-stroke: #111111;
 
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 10px;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.14);
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
+  --shadow-sm: 0 1px 2px rgba(17, 17, 17, 0.05);
+  --shadow-md: 0 6px 18px rgba(17, 17, 17, 0.12);
 }
 
 *, *::before, *::after {
@@ -205,7 +201,7 @@ body {
 }
 
 .btn:focus-visible, select:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -214,7 +210,7 @@ body {
   color: var(--accent-ink);
 }
 .btn-primary:hover {
-  opacity: 0.88;
+  background: var(--accent-hover);
 }
 
 .btn-secondary {
@@ -294,8 +290,8 @@ kbd {
 }
 
 .pillar-tab[aria-selected="true"] {
-  color: var(--ink);
-  border-block-end-color: var(--ink);
+  color: var(--accent-hover);
+  border-block-end-color: var(--accent);
   background: var(--surface);
 }
 
@@ -591,17 +587,24 @@ kbd {
 }
 
 .badge-verified, .badge-good {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
 }
 .badge-mixed, .badge-quarantined {
+  background: var(--accent-soft);
   border-style: dashed;
-  color: var(--ink);
+  border-color: var(--accent);
+  color: var(--accent-hover);
 }
-.badge-pillar, .badge-alert {
+.badge-pillar {
   background: var(--surface-alt);
   color: var(--ink);
+}
+.badge-alert {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-hover);
 }
 
 .kpi-footer {
@@ -1052,49 +1055,29 @@ dialog.drawer-dialog .dialog-shell {
 .compare-fill {
   block-size: 100%;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--accent);
 }
 
-.pdf-crop-preview {
-  display: block;
-  max-inline-size: 100%;
-  max-block-size: 250px;
-  object-fit: contain;
+.comp-bar-track {
+  inline-size: 100%;
+  block-size: 4px;
+  border-radius: 999px;
+  background: #f1f1f3;
+  overflow: hidden;
+  margin-block-start: 4px;
+}
+
+.comp-bar-fill {
+  block-size: 100%;
+  border-radius: 999px;
+}
+
+.pdf-native-frame {
+  inline-size: 100%;
+  block-size: 74dvh;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: #ffffff;
-  padding: 4px;
-}
-
-.pdf-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 10px;
-}
-
-.pdf-figure-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.pdf-figure-img-wrap {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 4px;
-  display: grid;
-  place-items: center;
-  min-block-size: 140px;
-  max-block-size: 210px;
-  overflow: hidden;
-}
-
-.pdf-figure-img-wrap img {
-  max-inline-size: 100%;
-  max-block-size: 196px;
-  object-fit: contain;
 }
 
 .ref-chain-box {

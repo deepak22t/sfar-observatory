@@ -557,6 +557,37 @@ class SFARDataService:
                     if iid in r.best_indicators and r.best_indicators[iid].latest_actual is not None
                 ],
             }
+            be_items = [
+                {
+                    "indicator_id": iid,
+                    "label": self.catalogue.indicators[iid]["canonical_name"],
+                    "be": r.best_indicators[iid].latest_be,
+                    "actual": r.best_indicators[iid].latest_actual,
+                }
+                for iid in _HEADLINE_INDICATOR_IDS
+                if iid in r.best_indicators
+                and r.best_indicators[iid].unit == "INR_crore"
+                and r.best_indicators[iid].latest_be is not None
+                and r.best_indicators[iid].latest_actual is not None
+            ][:7]
+            if be_items:
+                charts_payload["be_vs_actual_headline"] = {
+                    "title": f"{r.state_name}: Budget Estimate (BE) vs Actuals ({r.financial_year})",
+                    "unit": "INR_crore",
+                    "categories": [item["label"] for item in be_items],
+                    "series": [
+                        {
+                            "indicator_id": be_items[0]["indicator_id"],
+                            "label": "Budget Estimate (BE)",
+                            "values": [item["be"] for item in be_items],
+                        },
+                        {
+                            "indicator_id": be_items[0]["indicator_id"],
+                            "label": "Audited Actuals",
+                            "values": [item["actual"] for item in be_items],
+                        },
+                    ],
+                }
         else:
             comp_ids = ["SFAR.REC.REV.TOTAL", "SFAR.EXP.REV.TOTAL", "SFAR.EXP.CAP.OUTLAY", "SFAR.DEF.FISCAL"]
             charts_payload["state_comparison"] = {
@@ -576,6 +607,48 @@ class SFARDataService:
                     for iid in comp_ids
                 ],
             }
+            deficit_pct_ids = [
+                "SFAR.DEF.FISCAL_GSDP_PCT",
+                "SFAR.DEF.REVENUE_GSDP_PCT",
+                "SFAR.DEBT.GSDP_PCT",
+            ]
+            if any(iid in r.best_indicators for r in reps for iid in deficit_pct_ids):
+                charts_payload["deficit_gsdp_comparison"] = {
+                    "title": f"Fiscal Deficit, Revenue Deficit & Debt (% of GSDP — {selected_fy})",
+                    "unit": "percent",
+                    "categories": [r.state_name for r in reps],
+                    "series": [
+                        {
+                            "indicator_id": iid,
+                            "label": self.catalogue.indicators[iid]["canonical_name"],
+                            "values": [
+                                r.best_indicators[iid].latest_actual if iid in r.best_indicators else None
+                                for r in reps
+                            ],
+                        }
+                        for iid in deficit_pct_ids
+                        if any(iid in r.best_indicators for r in reps)
+                    ],
+                }
+            mix_ids = ["SFAR.REC.REV.OWN_TAX", "SFAR.EXP.REV.COMMITTED", "SFAR.EXP.CAP.OUTLAY"]
+            if any(iid in r.best_indicators for r in reps for iid in mix_ids):
+                charts_payload["expenditure_mix_by_state"] = {
+                    "title": f"Own Tax Revenue vs Committed Expenditure vs Capital Outlay ({selected_fy})",
+                    "unit": "INR_crore",
+                    "categories": [r.state_name for r in reps],
+                    "series": [
+                        {
+                            "indicator_id": iid,
+                            "label": self.catalogue.indicators[iid]["canonical_name"],
+                            "values": [
+                                r.best_indicators[iid].latest_actual if iid in r.best_indicators else None
+                                for r in reps
+                            ],
+                        }
+                        for iid in mix_ids
+                        if any(iid in r.best_indicators for r in reps)
+                    ],
+                }
             # Cross-state multi-year Revenue Receipts comparison
             rr_fys = sorted(
                 {
@@ -900,6 +973,65 @@ class SFARDataService:
                         }
                     ],
                 }
+
+        # Percentage / Ratio comparison bar chart (for Deficit % GSDP, Debt % GSDP, Own Tax %, etc.)
+        pct_inds = [
+            ind_entry
+            for ind_entry in indicators_out
+            if ind_entry["unit"] == "percent"
+            and any(o.get("latest_actual") is not None for o in ind_entry["observations"])
+        ][:8]
+        if pct_inds:
+            if len(reps) > 1:
+                pillar_charts["ratio_comparison"] = {
+                    "title": f"{p_def['label']}: Key Ratios & Percentages (%)",
+                    "unit": "percent",
+                    "categories": [ind["canonical_name"] for ind in pct_inds],
+                    "series": [
+                        {
+                            "indicator_id": "",
+                            "label": r.state_name,
+                            "values": [
+                                next((o["latest_actual"] for o in ind["observations"] if o["state_code"] == r.state_code), None)
+                                for ind in pct_inds
+                            ],
+                        }
+                        for r in reps
+                    ],
+                }
+            else:
+                pillar_charts["ratio_comparison"] = {
+                    "title": f"{p_def['label']}: Key Ratios & Percentages (%)",
+                    "unit": "percent",
+                    "categories": [ind["canonical_name"] for ind in pct_inds],
+                    "series": [
+                        {
+                            "indicator_id": pct_inds[0]["indicator_id"],
+                            "label": f"{reps[0].state_name} ({reps[0].financial_year})",
+                            "values": [ind["observations"][0]["latest_actual"] for ind in pct_inds],
+                        }
+                    ],
+                }
+
+        # Leaf sub-component composition donut+bar (for single-state or first selected state)
+        leaf_items = [
+            {
+                "indicator_id": ind["indicator_id"],
+                "label": ind["canonical_name"],
+                "value": ind["observations"][0]["latest_actual"],
+            }
+            for ind in indicators_out
+            if ind["unit"] == "INR_crore"
+            and ind["hierarchy_level"] >= 2
+            and ind["observations"][0].get("latest_actual") is not None
+            and float(ind["observations"][0]["latest_actual"]) > 0
+        ][:7]
+        if len(reps) == 1 and len(leaf_items) >= 2:
+            pillar_charts["component_breakdown"] = {
+                "title": f"{reps[0].state_name}: {p_def['short_label']} Component Mix",
+                "unit": "INR_crore",
+                "items": leaf_items,
+            }
 
         # Tables belonging to this pillar
         tables_out: list[dict[str, Any]] = []

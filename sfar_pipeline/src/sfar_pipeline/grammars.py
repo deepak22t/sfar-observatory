@@ -138,6 +138,22 @@ def _collect_tokens(node: Tree | Token) -> str:
     return "".join(_collect_tokens(c) for c in node.children)
 
 
+def repair_comma_artifact(raw_num: str) -> str:
+    """Recover the first valid number when PDF span overlap concatenates two comma numbers (e.g. '1,31,921,31,921' -> '1,31,921')."""
+    if "," not in raw_num:
+        return raw_num
+    int_part, dot, dec_part = raw_num.partition(".")
+    groups = int_part.split(",")
+    if len(groups) < 4:
+        return raw_num
+    for idx in range(1, len(groups) - 1):
+        # In valid Indian grouping only the final integer group is 3 digits; in International all trailing groups are 3 digits.
+        if len(groups[idx]) == 3 and len(groups[idx + 1]) != 3:
+            repaired = ",".join(groups[: idx + 1])
+            return f"{repaired}{dot}{dec_part}" if dot else repaired
+    return raw_num
+
+
 @lru_cache(maxsize=16384)
 def parse_indian_number(raw: str) -> tuple[Optional[float], bool]:
     """Parse an Indian-formatted number or missing marker using a Lark CFG (zero regex).
@@ -192,7 +208,7 @@ def parse_indian_number(raw: str) -> tuple[Optional[float], bool]:
             if "-" in txt or "−" in txt:
                 sign = -1.0
         elif isinstance(child, Tree) and child.data == "core_number":
-            num_str = _collect_tokens(child).replace(",", "")
+            num_str = repair_comma_artifact(_collect_tokens(child)).replace(",", "")
 
     if not num_str:
         return None, False

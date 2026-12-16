@@ -3,19 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="light" />
   <link rel="icon" href="data:," />
   <title>SFAR Observatory — Dynamic State Finances Audit Report Analytics</title>
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("sfar-theme");
-        if (saved === "dark" || saved === "light") {
-          document.documentElement.dataset.theme = saved;
-        }
-      } catch (e) {}
-    })();
-  </script>
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
@@ -60,10 +50,6 @@
           </button>
           <button type="button" id="reload-data-btn" class="btn btn-ghost" title="Re-scan output directory for newly ingested SFAR bundles">
             ↻ Refresh Data
-          </button>
-          <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" title="Toggle light or dark theme">
-            <span id="theme-toggle-icon" aria-hidden="true">◐</span>
-            <span id="theme-toggle-text">Theme</span>
           </button>
         </div>
       </div>

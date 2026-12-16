@@ -62,20 +62,16 @@ function computeProjection(geojson) {
 }
 
 function colorForValue(val, minVal, maxVal) {
-  const isDark =
-    document.documentElement.dataset.theme === "dark" ||
-    (!document.documentElement.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
   const denom = Math.max(maxVal - minVal, 1e-6);
   const t =
     val === null || val === undefined || Number.isNaN(val) || maxVal === minVal
-      ? 0.65
-      : Math.min(1, Math.max(0.2, (val - minVal) / denom));
-  if (isDark) {
-    const g = Math.round(92 + t * 135);
-    return `rgb(${g}, ${g}, ${g + 4})`;
-  }
-  const g = Math.round(115 - t * 92);
-  return `rgb(${g}, ${g}, ${g + 4})`;
+      ? 0.55
+      : Math.min(1, Math.max(0.15, (val - minVal) / denom));
+  // Crisp White -> Warm Light Orange (#fdba74) -> Deep Orange (#c2410c) gradient
+  const r = Math.round(253 - t * 59);
+  const g = Math.round(186 - t * 121);
+  const b = Math.round(116 - t * 104);
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
 export function renderIndiaMap(container, {
@@ -128,7 +124,7 @@ export function renderIndiaMap(container, {
       <div class="map-legend">
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
           <span class="legend-swatch">
-            <span class="swatch-box" style="background:var(--ink)"></span>
+            <span class="swatch-box" style="background:var(--accent)"></span>
             <span>Ingested (${byCode.size})</span>
           </span>
           <span class="legend-swatch">

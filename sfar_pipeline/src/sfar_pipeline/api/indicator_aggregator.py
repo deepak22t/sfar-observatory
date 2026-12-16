@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Optional
 
 from sfar_pipeline.catalogue import SFARCatalogue, normalize_label
+from sfar_pipeline.grammars import repair_comma_artifact
 
 _PROVISIONAL_SUFFIXES = ("(pe)", "(ae)", "(fre)", "(re)", "(be)", "(p)", "(q)", "*")
 _RATIO_KEYWORDS = (
@@ -88,9 +89,14 @@ def parse_fy_token(text: str) -> Optional[str]:
 
 def parse_numeric_flexible(text: str, cell_numeric: Optional[float] = None) -> Optional[float]:
     """Parse SFAR numeric strings including provisional tags like '5,69,287 (PE)' or '-' markers."""
+    raw = text.strip()
+    if raw and "," in raw:
+        repaired = repair_comma_artifact(raw)
+        if repaired != raw:
+            raw = repaired
+            cell_numeric = None
     if cell_numeric is not None:
         return float(cell_numeric)
-    raw = text.strip()
     if not raw or raw in {"-", "--", "---", "nil", "Nil", "NIL", "NA", "N.A.", "*"}:
         return None
     low = raw.lower()
