@@ -1,7 +1,17 @@
 /** Main SFAR Dashboard Coordinator — strictly data-driven, zero state/year/catalogue hardcoding. */
 
 import { api, escapeHtml, formatFiscalValue, formatSignedPct, unitLabel } from "./api.js";
-import { renderCompositionCard, renderGroupedBarChart, renderHorizontalBarChart, renderMultiLineChart, renderSparklineSVG } from "./charts.js";
+import {
+  attachChartTooltips,
+  renderCompositionCard,
+  renderGroupedBarChart,
+  renderHistogramChart,
+  renderHorizontalBarChart,
+  renderMultiLineChart,
+  renderNestedTreemap,
+  renderSparklineSVG,
+  renderWaterfallChart,
+} from "./charts.js";
 import { createDialogControllers } from "./dialogs.js";
 import { renderIndiaMap } from "./indiaMap.js";
 import { attachTableSort, buildSortableTableHtml } from "./tableComponent.js";
@@ -142,53 +152,136 @@ const SECTION_CONTEXT = {
   },
 };
 
-function renderTreeNodeHtml(node, depth = 0) {
-  const hasChildren = Array.isArray(node.children) && node.children.length > 0;
-  const valStr = formatFiscalValue(node.latest_actual, node.unit);
-  const yoyBadge = node.yoy_pct !== null && node.yoy_pct !== undefined
-    ? `<span class="badge ${node.yoy_pct >= 0 ? "badge-verified" : "badge-alert"}">YoY ${formatSignedPct(node.yoy_pct)}</span>`
-    : "";
-  const gsdpBadge = node.pct_of_gsdp !== null && node.pct_of_gsdp !== undefined
-    ? `<span class="badge badge-pillar">${node.pct_of_gsdp}% GSDP</span>`
-    : "";
-  const shareBar = node.share_of_parent_pct !== null && node.share_of_parent_pct !== undefined
-    ? `
-      <div style="min-width:92px">
-        <div class="mono-id">${node.share_of_parent_pct}% of parent</div>
-        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:${Math.min(100, node.share_of_parent_pct)}%; background:var(--accent)"></div></div>
-      </div>
-    `
-    : `<div class="kpi-meta-pills">${gsdpBadge}${yoyBadge}</div>`;
+const CONTAIN_SWATCHES = ["#111111", "#ea580c", "#374151", "#fb923c", "#6b7280", "#fed7aa"];
 
-  const rowInner = `
-    <div style="min-width:0">
-      <div style="display:flex; align-items:center; gap:6px">
-        ${hasChildren ? `<span class="tree-toggle-caret" aria-hidden="true">▸</span>` : `<span style="inline-size:14px; display:inline-block; color:var(--ink-muted)">•</span>`}
-        <strong style="font-size:${depth === 0 ? "0.86rem" : "0.81rem"}">${escapeHtml(node.canonical_name)}</strong>
+function renderContainedChildCardHtml(ch, parentVal, color) {
+  const valStr = formatFiscalValue(ch.latest_actual, ch.unit);
+  const share = ch.share_of_parent_pct !== null && ch.share_of_parent_pct !== undefined
+    ? ch.share_of_parent_pct
+    : (parentVal && ch.unit === "INR_crore" && ch.latest_actual !== null
+        ? Number(Math.min(100, (Math.abs(ch.latest_actual) / Math.abs(parentVal)) * 100).toFixed(1))
+        : null);
+  const grandkids = Array.isArray(ch.children) ? ch.children : [];
+
+  return `
+    <div class="contain-child-card" style="border-left-color:${color}">
+      <div>
+        <div class="contain-child-top">
+          <span class="contain-child-title">${escapeHtml(ch.canonical_name)}</span>
+          ${share !== null ? `<span class="badge badge-pillar" style="flex-shrink:0">${share}%</span>` : ""}
+        </div>
+        <div class="contain-child-val num" style="margin-top:4px">${valStr}</div>
+        ${share !== null ? `<div class="comp-bar-track" style="margin-top:5px"><div class="comp-bar-fill" style="width:${Math.min(100, share)}%; background:${color}"></div></div>` : ""}
+        ${ch.yoy_pct !== null && ch.yoy_pct !== undefined ? `<div class="kpi-meta-pills" style="margin-top:5px"><span class="badge ${ch.yoy_pct >= 0 ? "badge-verified" : "badge-alert"}">YoY ${formatSignedPct(ch.yoy_pct)}</span></div>` : ""}
+        <p class="muted-note" style="margin:5px 0 0; font-size:0.71rem; line-height:1.3">${escapeHtml(ch.plain_english_summary || "")}</p>
+        ${grandkids.length ? `
+          <div class="contain-grandkids">
+            <div style="font-size:0.66rem; font-weight:750; text-transform:uppercase; color:#c2410c">Sub-Components (${grandkids.length})</div>
+            ${grandkids.map((gk) => `
+              <div class="contain-grandkid-row">
+                <button type="button" class="link-btn" style="color:var(--ink); font-weight:600; text-align:start" data-open-ind="${escapeHtml(gk.indicator_id)}">${escapeHtml(gk.canonical_name)}</button>
+                <span class="num" style="font-weight:700; white-space:nowrap">${formatFiscalValue(gk.latest_actual, gk.unit)}${gk.share_of_parent_pct !== null && gk.share_of_parent_pct !== undefined ? ` (${gk.share_of_parent_pct}%)` : ""}</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
       </div>
-      <div class="muted-note" style="padding-inline-start:20px; font-size:0.72rem">${escapeHtml(node.plain_english_summary || "")}</div>
-    </div>
-    <div class="num" style="font-weight:800; font-size:${depth === 0 ? "0.96rem" : "0.86rem"}; white-space:nowrap">${valStr}</div>
-    <div>${shareBar}</div>
-    <div style="display:flex; align-items:center; gap:8px; white-space:nowrap">
-      <button type="button" class="chip-btn" data-open-ind="${escapeHtml(node.indicator_id)}">Analysis →</button>
-      ${node.report_id ? `<button type="button" class="link-btn" style="font-size:0.71rem" data-open-pdf="${escapeHtml(node.report_id)}|${node.pdf_page}" data-bbox='${escapeHtml(JSON.stringify(node.bbox || null))}' data-title="${escapeHtml(node.canonical_name)}">${escapeHtml(node.source_ref || `p.${node.pdf_page}`)}</button>` : ""}
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; border-top:1px solid var(--border); padding-top:6px">
+        <button type="button" class="chip-btn" data-open-ind="${escapeHtml(ch.indicator_id)}">Analysis →</button>
+        ${ch.report_id ? `<button type="button" class="link-btn" style="font-size:0.7rem" data-open-pdf="${escapeHtml(ch.report_id)}|${ch.pdf_page}" data-bbox='${escapeHtml(JSON.stringify(ch.bbox || null))}' data-title="${escapeHtml(ch.canonical_name)}">${escapeHtml(ch.source_ref || `p.${ch.pdf_page}`)}</button>` : ""}
+      </div>
     </div>
   `;
+}
 
-  if (!hasChildren) {
-    return `<div class="tree-row ${depth === 0 ? "is-root" : ""}">${rowInner}</div>`;
+function renderContainedParentPanelHtml(root) {
+  const children = Array.isArray(root.children) ? root.children : [];
+  const valStr = formatFiscalValue(root.latest_actual, root.unit);
+  const parentVal = Number(root.latest_actual || 0);
+
+  let ribbonHtml = "";
+  let residualHtml = "";
+  const sectorIds = new Set(["SFAR.EXP.SECTOR.GENERAL", "SFAR.EXP.SECTOR.SOCIAL", "SFAR.EXP.SECTOR.ECONOMIC"]);
+  if (root.unit === "INR_crore" && parentVal > 0 && children.length) {
+    const posKidsAll = children.filter((c) => c.unit === "INR_crore" && Number(c.latest_actual || 0) > 0);
+    const hasSector = posKidsAll.some((c) => sectorIds.has(c.indicator_id));
+    const hasNonSector = posKidsAll.some((c) => !sectorIds.has(c.indicator_id));
+    const ribbonGroups = (hasSector && hasNonSector)
+      ? [
+          { title: `Account Composition inside ${root.canonical_name}`, list: posKidsAll.filter((c) => !sectorIds.has(c.indicator_id)) },
+          { title: `Sectoral Split inside ${root.canonical_name}`, list: posKidsAll.filter((c) => sectorIds.has(c.indicator_id)) },
+        ]
+      : [{ title: `Inside ${root.canonical_name} (${posKidsAll.length} sub-components)`, list: posKidsAll }];
+
+    const ribbonBlocks = ribbonGroups.map((grp, gIdx) => {
+      const childSum = grp.list.reduce((s, c) => s + Number(c.latest_actual || 0), 0);
+      const denom = Math.max(parentVal, childSum);
+      const rem = parentVal - childSum;
+      const segments = grp.list.map((c, idx) => {
+        const pct = Math.max(1.5, (Number(c.latest_actual) / denom) * 100);
+        const col = CONTAIN_SWATCHES[(idx + gIdx * 2) % CONTAIN_SWATCHES.length];
+        return `<button type="button" class="contain-ribbon-seg" style="width:${pct.toFixed(2)}%; background:${col}"
+          data-open-ind="${escapeHtml(c.indicator_id)}"
+          data-tip-title="${escapeHtml(c.canonical_name)}"
+          data-tip-value="${escapeHtml(formatFiscalValue(c.latest_actual, c.unit))}"
+          data-tip-meta="${pct.toFixed(1)}% inside ${escapeHtml(root.canonical_name)}"
+          aria-label="${escapeHtml(`${c.canonical_name}: ${pct.toFixed(1)}%`)}"></button>`;
+      });
+      if (rem > parentVal * 0.02) {
+        const remPct = (rem / denom) * 100;
+        segments.push(`<span class="contain-ribbon-seg" style="width:${remPct.toFixed(2)}%; background:#d4d4d8"
+          data-tip-title="Other / Residual Sub-heads"
+          data-tip-value="${escapeHtml(formatFiscalValue(rem, root.unit))}"
+          data-tip-meta="${remPct.toFixed(1)}% residual inside ${escapeHtml(root.canonical_name)}"></span>`);
+        if (gIdx === 0) {
+          residualHtml = `
+            <div class="contain-child-card is-residual">
+              <div>
+                <div class="contain-child-top">
+                  <span class="contain-child-title">Other / Residual Sub-heads</span>
+                  <span class="badge badge-pillar">${remPct.toFixed(1)}%</span>
+                </div>
+                <div class="contain-child-val num" style="margin-top:4px; color:var(--ink-secondary)">${formatFiscalValue(rem, root.unit)}</div>
+                <p class="muted-note" style="margin:5px 0 0; font-size:0.71rem">Minor or unmapped line items included within ${escapeHtml(root.canonical_name)}.</p>
+              </div>
+              <div style="font-size:0.68rem; color:var(--ink-muted)">Computed residual balance</div>
+            </div>
+          `;
+        }
+      }
+      return `
+        <div class="contain-ribbon-label" style="${gIdx > 0 ? "margin-top:7px" : ""}">
+          <span>${escapeHtml(grp.title)}</span>
+          <span class="num">100% Parent Span = ${valStr}</span>
+        </div>
+        <div class="contain-ribbon">${segments.join("")}</div>
+      `;
+    });
+    ribbonHtml = `<div class="contain-ribbon-wrap">${ribbonBlocks.join("")}</div>`;
   }
 
   return `
-    <div class="tree-node">
-      <details ${depth === 0 ? "open" : ""}>
-        <summary class="tree-row ${depth === 0 ? "is-root" : ""}">${rowInner}</summary>
-        <div class="tree-children">
-          ${node.children.map((ch) => renderTreeNodeHtml(ch, depth + 1)).join("")}
+    <article class="contain-parent">
+      <header class="contain-parent-hdr">
+        <div class="hdr-meta">
+          <strong style="font-size:0.94rem">${escapeHtml(root.canonical_name)}</strong>
+          ${root.pct_of_gsdp !== null && root.pct_of_gsdp !== undefined ? `<span class="hdr-pill">${root.pct_of_gsdp}% of GSDP</span>` : ""}
+          ${root.yoy_pct !== null && root.yoy_pct !== undefined ? `<span class="hdr-pill">YoY ${formatSignedPct(root.yoy_pct)}</span>` : ""}
         </div>
-      </details>
-    </div>
+        <div class="hdr-meta">
+          <span class="hdr-val">${valStr}</span>
+          <button type="button" class="hdr-btn" data-open-ind="${escapeHtml(root.indicator_id)}">Analysis →</button>
+          ${root.report_id ? `<button type="button" class="hdr-pdf-btn" data-open-pdf="${escapeHtml(root.report_id)}|${root.pdf_page}" data-bbox='${escapeHtml(JSON.stringify(root.bbox || null))}' data-title="${escapeHtml(root.canonical_name)}">${escapeHtml(root.source_ref || `p.${root.pdf_page}`)}</button>` : ""}
+        </div>
+      </header>
+      ${ribbonHtml}
+      <div class="contain-body">
+        <div class="contain-children-grid">
+          ${children.map((ch, idx) => renderContainedChildCardHtml(ch, parentVal, CONTAIN_SWATCHES[idx % CONTAIN_SWATCHES.length])).join("")}
+          ${residualHtml}
+        </div>
+      </div>
+    </article>
   `;
 }
 
@@ -196,7 +289,18 @@ function renderHierarchyTreeHtml(roots, emptyMsg = "No hierarchical indicators e
   if (!roots || !roots.length) {
     return `<p class="muted-note">${escapeHtml(emptyMsg)}</p>`;
   }
-  return `<div class="fiscal-tree">${roots.map((n) => renderTreeNodeHtml(n, 0)).join("")}</div>`;
+  const parents = roots.filter((r) => Array.isArray(r.children) && r.children.length > 0);
+  const standalones = roots.filter((r) => !Array.isArray(r.children) || r.children.length === 0);
+  return `
+    <div class="contain-stack">
+      ${parents.map(renderContainedParentPanelHtml).join("")}
+      ${standalones.length ? `
+        <div class="contain-standalone-grid">
+          ${standalones.map((n, idx) => renderContainedChildCardHtml(n, null, idx % 2 === 0 ? "#111111" : "#ea580c")).join("")}
+        </div>
+      ` : ""}
+    </div>
+  `;
 }
 
 const PILLAR_DISPLAY_NAMES = {
@@ -489,10 +593,11 @@ async function renderOverviewView() {
 
     <div class="section-header">
       <div>
-        <h2 class="section-title">Fiscal Hierarchy Breakdown (Top-to-Leaf Components)</h2>
-        <p class="section-subtitle">Expand any parent head to inspect its exact sub-components and source reference</p>
+        <h2 class="section-title">Nested Fiscal Architecture &amp; Inside-Parent Containment</h2>
+        <p class="section-subtitle">Visual treemap and parent-enclosed modules showing every component inside its fiscal parent head</p>
       </div>
     </div>
+    <div id="overview-treemap-slot" style="margin-bottom:14px"></div>
     ${renderHierarchyTreeHtml(overview.hierarchy_tree)}
 
     ${conclusionsPreview.length ? `
@@ -539,6 +644,37 @@ async function renderOverviewView() {
 
   const chartsGrid = document.getElementById("overview-charts-grid");
   const charts = overview.charts || {};
+  if (charts.fiscal_waterfall) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderWaterfallChart(slot, {
+      ...charts.fiscal_waterfall,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
+  if (charts.yoy_growth_histogram) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderHistogramChart(slot, {
+      ...charts.yoy_growth_histogram,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
+  if (charts.be_realisation_histogram) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderHistogramChart(slot, {
+      ...charts.be_realisation_histogram,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
+  const overviewTreemapSlot = document.getElementById("overview-treemap-slot");
+  if (overviewTreemapSlot && overview.treemap_hierarchy?.items?.length) {
+    renderNestedTreemap(overviewTreemapSlot, {
+      ...overview.treemap_hierarchy,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
   if (charts.economy_growth_benchmark) {
     const slot = document.createElement("div");
     chartsGrid.appendChild(slot);
@@ -651,6 +787,7 @@ async function renderOverviewView() {
   const matrixTbl = viewContainer.querySelector("#overview-states-matrix");
   if (matrixTbl) attachTableSort(matrixTbl);
 
+  attachChartTooltips(viewContainer);
   wireCommonInteractiveTriggers(viewContainer);
 }
 
@@ -687,10 +824,11 @@ async function renderPillarView(pillarId) {
 
     <div class="section-header">
       <div>
-        <h2 class="section-title">Component Breakdown</h2>
-        <p class="section-subtitle">Click Analysis on any indicator to inspect trends, formulas, audit observations, and CAG PDF reference</p>
+        <h2 class="section-title">Nested Component Architecture (${escapeHtml(p.short_label)})</h2>
+        <p class="section-subtitle">Parent-enclosed visual breakdown — hover tiles or segments for exact ₹ Crore share, click Analysis for CAG PDF provenance</p>
       </div>
     </div>
+    <div id="pillar-treemap-slot" style="margin-bottom:14px"></div>
     ${renderHierarchyTreeHtml(data.hierarchy_tree, `No hierarchical indicators available for ${p.label} in current selection.`)}
 
     ${data.conclusions?.length ? `
@@ -727,7 +865,30 @@ async function renderPillarView(pillarId) {
     </div>
   `;
 
+  const pillarTreemapSlot = document.getElementById("pillar-treemap-slot");
+  if (pillarTreemapSlot && data.treemap_hierarchy?.items?.length) {
+    renderNestedTreemap(pillarTreemapSlot, {
+      ...data.treemap_hierarchy,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
   const chartWrap = document.getElementById("pillar-charts-grid");
+  if (pc.yoy_growth_histogram?.bins?.length) {
+    const slot = document.createElement("div");
+    chartWrap.appendChild(slot);
+    renderHistogramChart(slot, {
+      ...pc.yoy_growth_histogram,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
+  if (pc.be_realisation_histogram?.bins?.length) {
+    const slot = document.createElement("div");
+    chartWrap.appendChild(slot);
+    renderHistogramChart(slot, {
+      ...pc.be_realisation_histogram,
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
   if (pc.multi_year_trends?.labels?.length && pc.multi_year_trends?.series?.length) {
     const slot = document.createElement("div");
     chartWrap.appendChild(slot);
@@ -792,6 +953,7 @@ async function renderPillarView(pillarId) {
     });
   }
 
+  attachChartTooltips(viewContainer);
   wireCommonInteractiveTriggers(viewContainer);
 }
 

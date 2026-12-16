@@ -115,10 +115,18 @@ def _is_valid_recommendation_text(text: str) -> bool:
 
 
 def _split_recommendation_bullets(full_text: str) -> list[str]:
-    """Split chapter-end recommendation blocks cleanly across bullet glyphs, roman markers, or paragraphs."""
+    """Split chapter-end recommendation blocks cleanly across bullet glyphs, roman/digit markers, or paragraphs."""
     normalized = full_text.replace("", "\n• ").replace("➢", "\n• ").replace("", "\n• ")
-    for marker in (" (i) ", " (ii) ", " (iii) ", " (iv) ", " (v) ", " (vi) ", " i. ", " ii. ", " iii. ", " iv. ", " v. "):
+    for marker in (
+        " (i) ", " (ii) ", " (iii) ", " (iv) ", " (v) ", " (vi) ",
+        " i. ", " ii. ", " iii. ", " iv. ", " v. ", " vi. ",
+        " 1. ", " 2. ", " 3. ", " 4. ", " 5. ", " 6. ",
+    ):
         normalized = normalized.replace(marker, "\n• ")
+    # Also split bare numbered items like ' 2 An appropriate...' or ' 3 Government should...'
+    for d in (" 2 ", " 3 ", " 4 ", " 5 ", " 6 "):
+        for starter in ("Government", "The ", "State ", "An ", "In ", "Department", "Finance"):
+            normalized = normalized.replace(f"{d}{starter}", f"\n• {starter}")
     raw_chunks = [c.strip("• \t\n") for c in normalized.split("\n• ") if c.strip()]
     if len(raw_chunks) <= 1:
         raw_chunks = [p.strip("• \t\n") for p in normalized.split("\n\n") if p.strip()]

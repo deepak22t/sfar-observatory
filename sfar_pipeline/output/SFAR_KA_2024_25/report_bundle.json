@@ -10,7 +10,7 @@
     "pdf_track": "track_1_tagged"
   },
   "profile": {
-    "pdf_path": "c:\\Desktop\\encoder-decoder\\sfar_v2\\validation_reports\\SFAR_Karnataka_2024_25.pdf",
+    "pdf_path": "..\\sfar_v2\\validation_reports\\SFAR_Karnataka_2024_25.pdf",
     "pdf_sha256": "2c915dfaf45e71ada7d13a279eea47ded92f156b6ffc70d32d629a68d8566ac7",
     "pdf_version": "1.7",
     "total_pages": 188,
@@ -1608,7 +1608,7 @@
       "Para 1.2.4.2 references missing Table 1.22",
       "Para 1.6.1 references missing Table 1.35"
     ],
-    "unmapped_alias_count": 340
+    "unmapped_alias_count": 337
   },
   "tables": [
     {
@@ -2900,10 +2900,37 @@
       "validation_errors": [],
       "canonical_mappings": [
         {
+          "row_idx": 0,
+          "raw_label": "GDP of India (₹ in crore)",
+          "indicator_id": "SFAR.MACRO.INDIA_GDP",
+          "canonical_name": "India National GDP (Current Prices)",
+          "pillar": "OVERVIEW",
+          "confidence": 0.95,
+          "match_method": "flashtext"
+        },
+        {
           "row_idx": 1,
           "raw_label": "GSDP of Karnataka (₹ in crore)",
           "indicator_id": "SFAR.MACRO.GSDP",
           "canonical_name": "Gross State Domestic Product (GSDP)",
+          "pillar": "OVERVIEW",
+          "confidence": 0.95,
+          "match_method": "flashtext"
+        },
+        {
+          "row_idx": 2,
+          "raw_label": "PCI of India (in ₹)",
+          "indicator_id": "SFAR.MACRO.INDIA_PCI",
+          "canonical_name": "All-India Per Capita Income",
+          "pillar": "OVERVIEW",
+          "confidence": 0.95,
+          "match_method": "flashtext"
+        },
+        {
+          "row_idx": 3,
+          "raw_label": "PCI of Karnataka (in ₹)",
+          "indicator_id": "SFAR.MACRO.PCI",
+          "canonical_name": "Per Capita Income (State)",
           "pillar": "OVERVIEW",
           "confidence": 0.95,
           "match_method": "flashtext"
@@ -31944,7 +31971,7 @@
             "row_idx": 1,
             "col_idx": 2,
             "text_as_printed": "1,31,921,31,921",
-            "numeric_value": 13192131921.0,
+            "numeric_value": 131921.0,
             "is_numeric": true,
             "is_missing_marker": false,
             "bbox": null,
@@ -62213,6 +62240,15 @@
           "match_method": "fuzzy_rapidfuzz"
         },
         {
+          "row_idx": 24,
+          "raw_label": "Rate of growth of",
+          "indicator_id": "SFAR.MACRO.GSDP_GROWTH",
+          "canonical_name": "GSDP Growth Rate (YoY)",
+          "pillar": "OVERVIEW",
+          "confidence": 1.0,
+          "match_method": "fuzzy_rapidfuzz"
+        },
+        {
           "row_idx": 25,
           "raw_label": "outstanding total",
           "indicator_id": "SFAR.DEBT.OUTSTANDING_TOTAL",
@@ -87169,6 +87205,15 @@
       "validation_status": "quarantined",
       "validation_errors": [],
       "canonical_mappings": [
+        {
+          "row_idx": 2,
+          "raw_label": "Rate of Growth of",
+          "indicator_id": "SFAR.MACRO.GSDP_GROWTH",
+          "canonical_name": "GSDP Growth Rate (YoY)",
+          "pillar": "OVERVIEW",
+          "confidence": 1.0,
+          "match_method": "fuzzy_rapidfuzz"
+        },
         {
           "row_idx": 5,
           "raw_label": "GSDP (in nominal",
@@ -482513,7 +482558,9 @@
       "referenced_paragraphs": [],
       "linked_indicators": [
         "SFAR.MACRO.GSDP",
-        "SFAR.MACRO.PCI"
+        "SFAR.MACRO.PCI",
+        "SFAR.MACRO.INDIA_GDP",
+        "SFAR.MACRO.GSDP_GROWTH"
       ],
       "provenance": {
         "target_type": "FINDING",
@@ -482927,7 +482974,8 @@
         "SFAR.EXP.REV.TOTAL",
         "SFAR.EXP.CAP.OUTLAY",
         "SFAR.EXP.TOTAL",
-        "SFAR.MACRO.GSDP"
+        "SFAR.MACRO.GSDP",
+        "SFAR.MACRO.GSDP_GROWTH"
       ],
       "provenance": {
         "target_type": "FINDING",
@@ -485763,7 +485811,7 @@
       "chapter_no": "1",
       "section_no": "1.8",
       "rec_source": "chapter_end",
-      "rec_text": "The State Government, in order to boost the Capital Expenditure and prevent time and cost overruns, should formulate guidelines to ensure quick completion of incomplete projects and prioritise works nearing completion. 2 Budgetary Management This chapter reviews Karnataka’s budgetary process, revealing gaps between budget estimates and actual expenditure, with issues like excess spending, persistent savings, and last-minute fund surrenders. It highlights weaknesses in financial planning, control, and compliance, stressing the need for realistic budgeting, timely fund utilisation, and modern practices like gender and green budgeting.",
+      "rec_text": "The State Government, in order to boost the Capital Expenditure and prevent time and cost overruns, should formulate guidelines to ensure quick completion of incomplete projects and prioritise works nearing completion.",
       "linked_indicators": [
         "SFAR.EXP.CAP.OUTLAY"
       ],
@@ -485881,11 +485929,9 @@
       "chapter_no": "2",
       "section_no": "2.9",
       "rec_source": "chapter_end",
-      "rec_text": "GoK should analyze the reasons for the excess expenditure and work on its budget preparation to avoid such future occurrences. 3 Financial Reporting Practices This chapter provides broad based perspective of quality of the State Government Accounts rendered by various authorities of the State Government and status of compliance with prescribed financial rules, procedures and directives. Compliance with financial rules, procedures and directives as well as the completeness, timeliness and quality of reporting on the status of such compliance enhances relevance and reliability of the information presented in the financial reports. Issues related to completeness of accounts 3.1 Off budget borrowings through State owned PSUs/Authorities Article 293(3) of the Constitution of India mandates consent of GoI for a State Government’s borrowing if it has any outstanding loans or guarantees from the GoI. Further, the XV FC recommended that the normal net borrowing ceiling (NBC) to the State Governments for 2023-24 to 2025-26 may be fixed at three per cent of GSDP. By routing loans outside budget through various State Government Public Sector Undertaking (SPSUs)/ Corporations/ other Bodies despite the State being responsible for repayment of such loans pose significant risk to fiscal health and transparency in the Government finances. Borrowing Ceilings for a financial year of the State Governments are being now reduced by GoI to extent of Off- Budget Borrowings. By an amendment (February 2014) to KFRA, 2002 the scope of Total Liabilities as defined under Section-2(g) was amplified to include the borrowings by SPSUs and Special Purpose Vehicles (SPVs) and other equivalent instruments where the principal and/or interest are to be serviced out of the State Budget. The State Government has been amending the KFRA from time to time keeping in view the parameters prescribed by successive Finance Commissions and also based on the fiscal situation. In the State, these are disclosed in the Budget Overview and also in the MTFPs. For the year 2024-25, debt stock was targeted as 23.24 per cent of GSDP under MTFP and 25 per cent under FRBM Act. Besides, the GoI had fixed borrowing ceiling of ₹85,858 crore (three per cent of GSDP) for the State during 2024-25. As per the information furnished by the State Government which forms part of the Finance Accounts the outstanding off budget borrowing as on 31 March 2025 was ₹14,154.91 crore which included borrowings of ₹5,437.78 crore borrowed during 2024-25 as detailed in Table 3.1. Table 3.1: Details of off-budget borrowings as on 31 March 2025 as disclosed by the State Government (₹ in crore) Entities borrowed on behalf Total 5,437.78 4,761.07 14,154.91 Source: Information provided by the State Finance Department and Finance Accounts",
+      "rec_text": "GoK should analyze the reasons for the excess expenditure and work on its budget preparation to avoid such future occurrences.",
       "linked_indicators": [
-        "SFAR.MACRO.GSDP",
-        "SFAR.DEBT.OUTSTANDING_TOTAL",
-        "SFAR.DEBT.OFF_BUDGET"
+        "PILLAR:EXPENDITURE"
       ],
       "linked_findings": [],
       "provenance": {

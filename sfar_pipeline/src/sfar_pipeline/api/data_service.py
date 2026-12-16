@@ -77,35 +77,35 @@ _REC_CUES = (
 
 
 def _trim_chapter_bleed(text: str) -> str:
-    """Stop recommendation/conclusion blobs if legacy extraction crossed into next chapter or table blocks."""
+    """Stop recommendation/conclusion blobs cleanly on word boundaries when crossing chapters or tables."""
     s = " ".join((text or "").split()).strip()
-    low = s.lower()
+    low = f" {s.lower()}"
     cut_markers = (
-        "chapter-",
-        "chapter i",
-        "chapter ii",
-        "chapter iii",
-        "chapter iv",
-        "chapter v",
-        "chapter 1",
-        "chapter 2",
-        "chapter 3",
-        "chapter 4",
-        "chapter 5",
-        "appendix ",
-        "3 financial ",
-        "4 quality ",
-        "2 budget",
-        "3.1 ",
-        "4.1 ",
-        "2.1 ",
-        "table ",
+        " chapter-",
+        " chapter i",
+        " chapter ii",
+        " chapter iii",
+        " chapter iv",
+        " chapter v",
+        " chapter 1",
+        " chapter 2",
+        " chapter 3",
+        " chapter 4",
+        " chapter 5",
+        " appendix ",
+        " 3 financial ",
+        " 4 quality ",
+        " 2 budget",
+        " 3.1 ",
+        " 4.1 ",
+        " 2.1 ",
+        " table ",
     )
     earliest = len(s)
     for m in cut_markers:
         idx = low.find(m, 60)
         if 60 <= idx < earliest:
-            earliest = idx
+            earliest = idx - 1  # adjust for leading space in low
     return s[:earliest].strip()
 
 
@@ -172,9 +172,12 @@ def _split_clean_recommendations(r: _ReportIndex, rec: dict[str, Any]) -> list[d
     marked = trimmed.replace("", "\n• ").replace("➢", "\n• ").replace("", "\n• ")
     for marker in (" (i) ", " (ii) ", " (iii) ", " (iv) ", " (v) ", " (vi) ", " i. ", " ii. ", " iii. ", " iv. ", " v. ", " vi. "):
         marked = marked.replace(marker, "\n• ")
-    # Also split inline numbered bullets ' 2. Government/The State...'
+    # Also split inline numbered bullets ' 2. ' or ' 2 Government...'
     for d in (" 2. ", " 3. ", " 4. ", " 5. ", " 6. "):
         marked = marked.replace(d, "\n• ")
+    for d in (" 2 ", " 3 ", " 4 ", " 5 ", " 6 "):
+        for starter in ("Government", "The ", "State ", "An ", "In "):
+            marked = marked.replace(f"{d}{starter}", f"\n• {starter}")
 
     chunks = [c.strip() for c in marked.split("\n• ") if c.strip()]
     out: list[dict[str, Any]] = []
@@ -707,6 +710,11 @@ class SFARDataService:
         for ind_id in ordered_ids:
             node = nodes_by_id[ind_id]
             pid = node.get("parent_id")
+            visited = {ind_id}
+            while pid and pid not in nodes_by_id and pid not in visited:
+                visited.add(pid)
+                cat_parent = self.catalogue.indicators.get(pid)
+                pid = (cat_parent.get("parent_id") or None) if cat_parent else None
             if pid and pid in nodes_by_id and pid != ind_id:
                 parent_node = nodes_by_id[pid]
                 if (
@@ -722,7 +730,386 @@ class SFARDataService:
                 parent_node["children"].append(node)
             else:
                 roots.append(node)
+        for node in nodes_by_id.values():
+            node["children"].sort(key=lambda ch: abs(ch.get("latest_actual") or 0), reverse=True)
+        roots.sort(key=lambda n: (len(n["children"]) == 0, -abs(n.get("latest_actual") or 0)))
         return roots
+
+    def _build_treemap_hierarchy(
+        self,
+        hierarchy_tree: list[dict[str, Any]],
+        title: str,
+    ) -> Optional[dict[str, Any]]:
+        """Build geometric nested containment nodes (INR_crore positive flows) for SVG squarified treemap."""
+        def _convert(node: dict[str, Any], exclude_ids: Optional[set[str]] = None) -> Optional[dict[str, Any]]:
+            val = node.get("latest_actual")
+            if node.get("unit") != "INR_crore" or val is None or float(val) <= 0:
+                return None
+            val_f = float(val)
+            converted_children = []
+            for ch in node.get("children") or []:
+                if exclude_ids and ch.get("indicator_id") in exclude_ids:
+                    continue
+                c = _convert(ch)
+                if c is not None:
+                    converted_children.append(c)
+            child_sum = sum(c["value"] for c in converted_children)
+            if converted_children and child_sum < val_f * 0.985 and (val_f - child_sum) > 1.0:
+                rem = round(val_f - child_sum, 2)
+                converted_children.append(
+                    {
+                        "indicator_id": "",
+                        "label": "Other / Residual Sub-heads",
+                        "value": rem,
+                        "share_of_parent_pct": round((rem / val_f) * 100.0, 1),
+                        "yoy_pct": None,
+                        "source_ref": node.get("source_ref"),
+                        "report_id": node.get("report_id"),
+                        "pdf_page": node.get("pdf_page"),
+                        "is_residual": True,
+                        "children": [],
+                    }
+                )
+            return {
+                "indicator_id": node["indicator_id"],
+                "label": node["canonical_name"],
+                "value": round(max(val_f, child_sum), 2),
+                "reported_value": round(val_f, 2),
+                "share_of_parent_pct": node.get("share_of_parent_pct"),
+                "yoy_pct": node.get("yoy_pct"),
+                "pct_of_gsdp": node.get("pct_of_gsdp"),
+                "source_ref": node.get("source_ref"),
+                "report_id": node.get("report_id"),
+                "pdf_page": node.get("pdf_page"),
+                "is_residual": False,
+                "children": converted_children,
+            }
+
+        sector_ids = {"SFAR.EXP.SECTOR.GENERAL", "SFAR.EXP.SECTOR.SOCIAL", "SFAR.EXP.SECTOR.ECONOMIC"}
+        items: list[dict[str, Any]] = []
+        for root in hierarchy_tree:
+            if root.get("indicator_id") == "SFAR.EXP.TOTAL":
+                raw_kids = root.get("children") or []
+                has_acct = any(k.get("indicator_id") not in sector_ids for k in raw_kids)
+                has_sect = any(k.get("indicator_id") in sector_ids for k in raw_kids)
+                main_conv = _convert(root, exclude_ids=sector_ids if (has_acct and has_sect) else None)
+                if main_conv is not None:
+                    items.append(main_conv)
+                if has_acct and has_sect:
+                    sect_children = [c for ch in raw_kids if ch.get("indicator_id") in sector_ids and (c := _convert(ch)) is not None]
+                    if sect_children:
+                        items.append({
+                            "indicator_id": "SFAR.EXP.TOTAL",
+                            "label": "Functional / Sectoral Expenditure Split",
+                            "value": round(max(float(root.get("latest_actual") or 0), sum(c["value"] for c in sect_children)), 2),
+                            "reported_value": round(float(root.get("latest_actual") or 0), 2),
+                            "share_of_parent_pct": None,
+                            "yoy_pct": root.get("yoy_pct"),
+                            "pct_of_gsdp": root.get("pct_of_gsdp"),
+                            "source_ref": root.get("source_ref"),
+                            "report_id": root.get("report_id"),
+                            "pdf_page": root.get("pdf_page"),
+                            "is_residual": False,
+                            "children": sect_children,
+                        })
+            else:
+                conv = _convert(root)
+                if conv is not None:
+                    items.append(conv)
+        if not items:
+            return None
+        with_children = [it for it in items if it["children"]]
+        top_items = (with_children[:4] if len(with_children) >= 2 else items[:6])
+        return {
+            "title": title,
+            "unit": "INR_crore",
+            "total": round(sum(it["value"] for it in top_items), 2),
+            "items": top_items,
+        }
+
+    def _build_fiscal_waterfall(self, r: _ReportIndex) -> Optional[dict[str, Any]]:
+        """Build SFAR Consolidated Fund fiscal bridge: Non-Debt Receipts minus Expenditures -> Fiscal Balance."""
+        def _obs(iid: str) -> Optional[IndicatorSeries]:
+            o = r.best_indicators.get(iid)
+            return o if (o and o.latest_actual is not None) else None
+
+        rev_rec = _obs("SFAR.REC.REV.TOTAL")
+        rev_exp = _obs("SFAR.EXP.REV.TOTAL")
+        if not rev_rec or not rev_exp:
+            return None
+
+        non_debt_cap = _obs("SFAR.REC.CAP.NON_DEBT")
+        cap_outlay = _obs("SFAR.EXP.CAP.OUTLAY")
+        loans_adv = _obs("SFAR.EXP.LOANS_ADVANCES")
+        fiscal_def = _obs("SFAR.DEF.FISCAL")
+
+        def _ref(o: IndicatorSeries) -> str:
+            return f"{o.table_id_printed or 'SFAR'} • p.{o.printed_page or o.pdf_page}"
+
+        steps: list[dict[str, Any]] = []
+        running = 0.0
+
+        rr_val = float(rev_rec.latest_actual)
+        steps.append({
+            "label": "Revenue Receipts",
+            "short_label": "Rev. Receipts",
+            "kind": "inflow",
+            "delta": round(rr_val, 2),
+            "start": 0.0,
+            "end": round(rr_val, 2),
+            "indicator_id": rev_rec.indicator_id,
+            "source_ref": _ref(rev_rec),
+            "report_id": rev_rec.report_id,
+            "pdf_page": rev_rec.pdf_page,
+        })
+        running = rr_val
+
+        if non_debt_cap and float(non_debt_cap.latest_actual or 0) > 0:
+            ndc_val = float(non_debt_cap.latest_actual)
+            steps.append({
+                "label": "Non-Debt Capital Receipts",
+                "short_label": "Non-Debt Cap.",
+                "kind": "inflow",
+                "delta": round(ndc_val, 2),
+                "start": round(running, 2),
+                "end": round(running + ndc_val, 2),
+                "indicator_id": non_debt_cap.indicator_id,
+                "source_ref": _ref(non_debt_cap),
+                "report_id": non_debt_cap.report_id,
+                "pdf_page": non_debt_cap.pdf_page,
+            })
+            running += ndc_val
+
+        steps.append({
+            "label": "Total Non-Debt Resources",
+            "short_label": "Resources",
+            "kind": "subtotal",
+            "delta": round(running, 2),
+            "start": 0.0,
+            "end": round(running, 2),
+            "indicator_id": rev_rec.indicator_id,
+            "source_ref": _ref(rev_rec),
+            "report_id": rev_rec.report_id,
+            "pdf_page": rev_rec.pdf_page,
+        })
+
+        re_val = abs(float(rev_exp.latest_actual))
+        steps.append({
+            "label": "Revenue Expenditure",
+            "short_label": "Rev. Exp.",
+            "kind": "outflow",
+            "delta": round(-re_val, 2),
+            "start": round(running, 2),
+            "end": round(running - re_val, 2),
+            "indicator_id": rev_exp.indicator_id,
+            "source_ref": _ref(rev_exp),
+            "report_id": rev_exp.report_id,
+            "pdf_page": rev_exp.pdf_page,
+        })
+        running -= re_val
+
+        if cap_outlay and abs(float(cap_outlay.latest_actual or 0)) > 0:
+            co_val = abs(float(cap_outlay.latest_actual))
+            steps.append({
+                "label": "Capital Outlay",
+                "short_label": "Cap. Outlay",
+                "kind": "outflow",
+                "delta": round(-co_val, 2),
+                "start": round(running, 2),
+                "end": round(running - co_val, 2),
+                "indicator_id": cap_outlay.indicator_id,
+                "source_ref": _ref(cap_outlay),
+                "report_id": cap_outlay.report_id,
+                "pdf_page": cap_outlay.pdf_page,
+            })
+            running -= co_val
+
+        if loans_adv and abs(float(loans_adv.latest_actual or 0)) > 0:
+            la_val = abs(float(loans_adv.latest_actual))
+            steps.append({
+                "label": "Loans & Advances (Net)",
+                "short_label": "Loans & Adv.",
+                "kind": "outflow",
+                "delta": round(-la_val, 2),
+                "start": round(running, 2),
+                "end": round(running - la_val, 2),
+                "indicator_id": loans_adv.indicator_id,
+                "source_ref": _ref(loans_adv),
+                "report_id": loans_adv.report_id,
+                "pdf_page": loans_adv.pdf_page,
+            })
+            running -= la_val
+
+        reported_fd = (-abs(float(fiscal_def.latest_actual)) if fiscal_def else round(running, 2))
+        net_val = round(running, 2)
+        steps.append({
+            "label": "Fiscal Balance (Deficit)" if net_val < 0 else "Fiscal Balance (Surplus)",
+            "short_label": "Fiscal Balance",
+            "kind": "deficit" if net_val < 0 else "subtotal",
+            "delta": net_val,
+            "start": 0.0,
+            "end": net_val,
+            "reported_deficit": round(abs(reported_fd), 2),
+            "indicator_id": (fiscal_def.indicator_id if fiscal_def else ""),
+            "source_ref": (_ref(fiscal_def) if fiscal_def else _ref(rev_exp)),
+            "report_id": (fiscal_def.report_id if fiscal_def else r.report_id),
+            "pdf_page": (fiscal_def.pdf_page if fiscal_def else rev_exp.pdf_page),
+        })
+
+        return {
+            "title": f"{r.state_name}: Consolidated Fund Fiscal Bridge ({r.financial_year})",
+            "subtitle": "Step-by-step accounting flow from Non-Debt Receipts through Expenditures to Net Fiscal Balance",
+            "unit": "INR_crore",
+            "steps": steps,
+        }
+
+    def _build_yoy_histogram(
+        self,
+        reps: list[_ReportIndex],
+        pillar_filter: Optional[str] = None,
+        title: str = "Distribution of Annual Indicator Growth (% YoY)",
+    ) -> Optional[dict[str, Any]]:
+        """Frequency histogram across all multi-year YoY Actual transitions in INR Crore series."""
+        edges = [
+            ("< -5%", -999.0, -5.0),
+            ("-5 to 0%", -5.0, 0.0),
+            ("0 to 5%", 0.0, 5.0),
+            ("5 to 10%", 5.0, 10.0),
+            ("10 to 15%", 10.0, 15.0),
+            ("15 to 25%", 15.0, 25.0),
+            ("> 25%", 25.0, 999.0),
+        ]
+        buckets: list[list[dict[str, Any]]] = [[] for _ in edges]
+        all_pcts: list[float] = []
+
+        for r in reps:
+            for iid, obs in r.best_indicators.items():
+                if pillar_filter and obs.pillar != pillar_filter:
+                    continue
+                if obs.unit != "INR_crore":
+                    continue
+                actual_pts = sorted(
+                    (s for s in obs.series if s["stage"] == "Actuals" and s["value"] is not None),
+                    key=lambda s: s["fy"],
+                )
+                for idx in range(1, len(actual_pts)):
+                    prev_v = float(actual_pts[idx - 1]["value"])
+                    curr_v = float(actual_pts[idx]["value"])
+                    if abs(prev_v) < 1e-6:
+                        continue
+                    pct = ((curr_v - prev_v) / abs(prev_v)) * 100.0
+                    if pct < -95.0 or pct > 200.0:
+                        continue
+                    all_pcts.append(pct)
+                    sample = {
+                        "indicator_id": iid,
+                        "canonical_name": obs.canonical_name,
+                        "state_code": obs.state_code,
+                        "fy": actual_pts[idx]["fy"],
+                        "pct": round(pct, 1),
+                    }
+                    for b_i, (_, lo, hi) in enumerate(edges):
+                        if (pct < hi and pct >= lo) or (b_i == len(edges) - 1 and pct >= lo):
+                            buckets[b_i].append(sample)
+                            break
+
+        total = len(all_pcts)
+        if total < 4:
+            return None
+        sorted_vals = sorted(all_pcts)
+        mid = total // 2
+        median_v = sorted_vals[mid] if total % 2 == 1 else (sorted_vals[mid - 1] + sorted_vals[mid]) / 2.0
+        mean_v = sum(all_pcts) / total
+
+        bins = []
+        for (lbl, lo, hi), items in zip(edges, buckets):
+            items_sorted = sorted(items, key=lambda x: abs(x["pct"]), reverse=True)
+            bins.append({
+                "label": lbl,
+                "min": lo,
+                "max": hi,
+                "count": len(items),
+                "share_pct": round((len(items) / total) * 100.0, 1),
+                "samples": items_sorted[:4],
+            })
+        return {
+            "title": title,
+            "subtitle": f"Frequency across {total} multi-year actual transitions (Median {median_v:+.1f}%, Mean {mean_v:+.1f}%)",
+            "unit": "count",
+            "x_unit": "percent",
+            "total_observations": total,
+            "mean_value": round(mean_v, 1),
+            "median_value": round(median_v, 1),
+            "bins": bins,
+        }
+
+    def _build_be_realisation_histogram(
+        self,
+        reps: list[_ReportIndex],
+        pillar_filter: Optional[str] = None,
+        title: str = "Budget Realisation Frequency (Actual as % of BE)",
+    ) -> Optional[dict[str, Any]]:
+        """Frequency histogram of Actuals/Budget Estimate realisation ratios (CAG audit compliance signal)."""
+        edges = [
+            ("< 75%", 0.0, 75.0),
+            ("75–90%", 75.0, 90.0),
+            ("90–100%", 90.0, 100.0),
+            ("100–110%", 100.0, 110.0),
+            ("> 110%", 110.0, 999.0),
+        ]
+        buckets: list[list[dict[str, Any]]] = [[] for _ in edges]
+        all_ratios: list[float] = []
+        for r in reps:
+            for iid, obs in r.best_indicators.items():
+                if pillar_filter and obs.pillar != pillar_filter:
+                    continue
+                if obs.unit != "INR_crore" or obs.pct_of_be is None:
+                    continue
+                ratio = float(obs.pct_of_be)
+                if ratio <= 0 or ratio > 250:
+                    continue
+                all_ratios.append(ratio)
+                sample = {
+                    "indicator_id": iid,
+                    "canonical_name": obs.canonical_name,
+                    "state_code": obs.state_code,
+                    "fy": r.financial_year,
+                    "pct": round(ratio, 1),
+                }
+                for b_i, (_, lo, hi) in enumerate(edges):
+                    if (lo <= ratio < hi) or (b_i == len(edges) - 1 and ratio >= lo):
+                        buckets[b_i].append(sample)
+                        break
+
+        total = len(all_ratios)
+        if total < 4:
+            return None
+        sorted_vals = sorted(all_ratios)
+        mid = total // 2
+        median_v = sorted_vals[mid] if total % 2 == 1 else (sorted_vals[mid - 1] + sorted_vals[mid]) / 2.0
+        mean_v = sum(all_ratios) / total
+
+        return {
+            "title": title,
+            "subtitle": f"Spread across {total} budgeted heads — bars below 90% signal savings; above 100% signal excess expenditure",
+            "unit": "count",
+            "x_unit": "percent",
+            "total_observations": total,
+            "mean_value": round(mean_v, 1),
+            "median_value": round(median_v, 1),
+            "target_ref": 100.0,
+            "bins": [
+                {
+                    "label": lbl,
+                    "min": lo,
+                    "max": hi,
+                    "count": len(items),
+                    "share_pct": round((len(items) / total) * 100.0, 1),
+                    "samples": sorted(items, key=lambda x: abs(x["pct"] - 100.0), reverse=True)[:4],
+                }
+                for (lbl, lo, hi), items in zip(edges, buckets)
+            ],
+        }
 
     def get_overview(
         self,
@@ -1202,6 +1589,38 @@ class SFARDataService:
 
         economy_profile = self._extract_state_economy_profile(reps[0]) if len(reps) == 1 else None
         hierarchy_tree = self._build_hierarchy_tree(reps)
+        treemap_hierarchy = self._build_treemap_hierarchy(
+            hierarchy_tree,
+            title=(
+                f"{reps[0].state_name}: Nested Fiscal Architecture ({reps[0].financial_year})"
+                if len(reps) == 1
+                else f"Consolidated Multi-State Fiscal Architecture ({selected_fy})"
+            ),
+        )
+        if len(reps) == 1:
+            wf = self._build_fiscal_waterfall(reps[0])
+            if wf:
+                charts_payload["fiscal_waterfall"] = wf
+        yoy_hist = self._build_yoy_histogram(
+            reps,
+            title=(
+                f"{reps[0].state_name}: YoY Growth Distribution Histogram"
+                if len(reps) == 1
+                else "All States: YoY Indicator Growth Histogram"
+            ),
+        )
+        if yoy_hist:
+            charts_payload["yoy_growth_histogram"] = yoy_hist
+        be_hist = self._build_be_realisation_histogram(
+            reps,
+            title=(
+                f"{reps[0].state_name}: Budget Realisation Frequency (Actual vs BE)"
+                if len(reps) == 1
+                else "All States: Budget Realisation Frequency (Actual vs BE)"
+            ),
+        )
+        if be_hist:
+            charts_payload["be_realisation_histogram"] = be_hist
         conclusions = _extract_conclusions(reps)
 
         return {
@@ -1222,6 +1641,7 @@ class SFARDataService:
             ),
             "economy_profile": economy_profile,
             "hierarchy_tree": hierarchy_tree,
+            "treemap_hierarchy": treemap_hierarchy,
             "conclusions": conclusions,
             "selected_fy": selected_fy,
             "map_states": map_states,
@@ -1580,10 +2000,31 @@ class SFARDataService:
                 recs_out.extend(_split_clean_recommendations(r, rec))
         recs_out.sort(key=lambda item: (0 if item.get("rec_source") == "chapter_end" else 1, -len(item.get("linked_indicators") or [])))
 
+        pillar_tree = self._build_hierarchy_tree(reps, pillar_filter=pillar_upper)
+        yoy_hist = self._build_yoy_histogram(
+            reps,
+            pillar_filter=pillar_upper,
+            title=f"{p_def['label']}: YoY Growth Distribution Histogram",
+        )
+        if yoy_hist:
+            pillar_charts["yoy_growth_histogram"] = yoy_hist
+        be_hist = self._build_be_realisation_histogram(
+            reps,
+            pillar_filter=pillar_upper,
+            title=f"{p_def['label']}: Budget Realisation Frequency (Actual vs BE)",
+        )
+        if be_hist:
+            pillar_charts["be_realisation_histogram"] = be_hist
+        pillar_treemap = self._build_treemap_hierarchy(
+            pillar_tree,
+            title=f"{p_def['label']}: Nested Parent–Child Composition",
+        )
+
         return {
             "pillar": p_def,
             "indicators": indicators_out,
-            "hierarchy_tree": self._build_hierarchy_tree(reps, pillar_filter=pillar_upper),
+            "hierarchy_tree": pillar_tree,
+            "treemap_hierarchy": pillar_treemap,
             "unmatched_catalogue": unmatched_catalogue,
             "pillar_charts": pillar_charts,
             "tables": tables_out,
@@ -1650,12 +2091,11 @@ class SFARDataService:
             for f in r.bundle.get("findings", [])
             if indicator_id in f.get("linked_indicators", [])
         ]
-        related_recs = [
-            {"report_id": r.report_id, "state_code": r.state_code, "state_name": r.state_name, "financial_year": r.financial_year, **rec}
-            for r in selected_reps
-            for rec in r.bundle.get("recommendations", [])
-            if indicator_id in rec.get("linked_indicators", [])
-        ]
+        related_recs = []
+        for r in selected_reps:
+            for rec in r.bundle.get("recommendations", []):
+                if indicator_id in rec.get("linked_indicators", []):
+                    related_recs.extend(_split_clean_recommendations(r, rec))
 
         return {
             "catalogue": cat_row,

@@ -701,6 +701,11 @@ kbd {
   }
 }
 
+.chart-card {
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
 .chart-card h3 {
   margin: 0 0 2px;
   font-size: 0.88rem;
@@ -716,6 +721,14 @@ kbd {
 .chart-svg-wrap {
   position: relative;
   inline-size: 100%;
+  overflow: hidden;
+}
+
+.chart-svg-wrap svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
 }
 
 .chart-legend {
@@ -1259,71 +1272,253 @@ dialog.drawer-dialog .dialog-shell {
   font-size: 0.74rem;
 }
 
-/* Hierarchical Top-to-Leaf Fiscal Breakdown Tree */
-.fiscal-tree {
+/* Accessible Floating Interactive Chart Tooltip */
+.chart-tooltip {
+  position: fixed;
+  z-index: 95;
+  background: #111111;
+  color: #ffffff;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.28);
+  font-size: 0.75rem;
+  line-height: 1.38;
+  max-inline-size: 295px;
+  pointer-events: none;
+}
+
+.chart-tooltip-title {
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.chart-tooltip-val {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #fb923c;
+}
+
+.chart-tooltip-meta {
+  font-size: 0.7rem;
+  color: #e4e4e7;
+  margin-top: 3px;
+}
+
+.chart-tooltip-extra {
+  font-size: 0.67rem;
+  color: #a1a1aa;
+  margin-top: 3px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 3px;
+}
+
+.tm-clickable {
+  cursor: pointer;
+  transition: opacity 110ms ease, filter 110ms ease;
+}
+
+.tm-clickable:hover,
+.tm-clickable:focus-visible {
+  opacity: 0.9;
+  filter: brightness(0.95);
+  outline: 2px solid #111111;
+}
+
+/* Integrated Parent–Child Containment Breakdown (No <details> lists) */
+.contain-stack {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+
+.contain-parent {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.contain-parent-hdr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #111111;
+  color: #ffffff;
+  padding: 10px 14px;
+}
+
+.contain-parent-hdr .hdr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-.tree-node {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+.contain-parent-hdr .hdr-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fb923c;
+  font-variant-numeric: tabular-nums;
 }
 
-.tree-row {
-  display: grid;
-  grid-template-columns: minmax(210px, 1.8fr) minmax(110px, 0.8fr) minmax(110px, 0.8fr) auto;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border-block-end: 1px solid var(--border);
+.contain-parent-hdr .hdr-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
-.tree-row:last-child {
-  border-block-end: none;
-}
-
-.tree-row.is-root {
-  background: var(--surface-alt);
-}
-
-.tree-row:hover {
-  background: var(--surface-hover);
-}
-
-.tree-children {
-  padding-inline-start: 18px;
-  border-inline-start: 2px solid var(--accent-border);
-  margin-inline-start: 14px;
-  margin-block: 4px;
-}
-
-.tree-node details > summary {
-  list-style: none;
+.contain-parent-hdr .hdr-btn {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.tree-node details > summary::-webkit-details-marker {
-  display: none;
+.contain-parent-hdr .hdr-btn:hover {
+  background: var(--accent-hover);
 }
 
-.tree-toggle-caret {
-  display: inline-block;
-  inline-size: 14px;
-  font-size: 0.72rem;
-  color: var(--accent);
-  transition: transform 120ms ease;
+.contain-parent-hdr .hdr-pdf-btn {
+  background: transparent;
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  cursor: pointer;
 }
 
-.tree-node details[open] > summary .tree-toggle-caret {
-  transform: rotate(90deg);
+.contain-parent-hdr .hdr-pdf-btn:hover {
+  color: #ffffff;
+  border-color: #ffffff;
 }
 
-@media (max-width: 760px) {
-  .tree-row {
-    grid-template-columns: 1fr auto;
-  }
+.contain-ribbon-wrap {
+  padding: 9px 14px 6px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.contain-ribbon-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.69rem;
+  font-weight: 650;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+
+.contain-ribbon {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  gap: 1.5px;
+}
+
+.contain-ribbon-seg {
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 110ms ease;
+}
+
+.contain-ribbon-seg:hover {
+  opacity: 0.82;
+}
+
+.contain-body {
+  padding: 12px 14px;
+  background: var(--surface-alt);
+}
+
+.contain-children-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.contain-child-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  transition: border-color 110ms ease;
+}
+
+.contain-child-card:hover {
+  border-color: var(--ink);
+}
+
+.contain-child-card.is-residual {
+  border-left-color: #9ca3af;
+  border-style: dashed;
+  background: #fafafa;
+}
+
+.contain-child-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.contain-child-title {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.contain-child-val {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.contain-grandkids {
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contain-grandkid-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.71rem;
+}
+
+.contain-standalone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
 }

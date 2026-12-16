@@ -10,7 +10,7 @@
     "pdf_track": "track_2_digital_untagged"
   },
   "profile": {
-    "pdf_path": "c:\\Desktop\\encoder-decoder\\sfar_v2\\validation_reports\\SFAR_Assam_2024_25.pdf",
+    "pdf_path": "..\\sfar_v2\\validation_reports\\SFAR_Assam_2024_25.pdf",
     "pdf_sha256": "7966a06125d70abc7bbafe4a83fe4283f8adb1a2f82b0a681c357ae5678bf356",
     "pdf_version": "1.7",
     "total_pages": 217,
@@ -1910,7 +1910,7 @@
       "Para 3.2.4 references missing Paragraph 7.1",
       "Para 3.14.2 references missing Paragraph 8.4"
     ],
-    "unmapped_alias_count": 369
+    "unmapped_alias_count": 366
   },
   "tables": [
     {
@@ -3706,10 +3706,37 @@
       "validation_errors": [],
       "canonical_mappings": [
         {
+          "row_idx": 0,
+          "raw_label": "GDP of India (₹ in crore)",
+          "indicator_id": "SFAR.MACRO.INDIA_GDP",
+          "canonical_name": "India National GDP (Current Prices)",
+          "pillar": "OVERVIEW",
+          "confidence": 0.95,
+          "match_method": "flashtext"
+        },
+        {
           "row_idx": 2,
           "raw_label": "GSDP of Assam (₹ in crore)",
           "indicator_id": "SFAR.MACRO.GSDP",
           "canonical_name": "Gross State Domestic Product (GSDP)",
+          "pillar": "OVERVIEW",
+          "confidence": 0.95,
+          "match_method": "flashtext"
+        },
+        {
+          "row_idx": 3,
+          "raw_label": "PCI of India (in ₹)",
+          "indicator_id": "SFAR.MACRO.INDIA_PCI",
+          "canonical_name": "All-India Per Capita Income",
+          "pillar": "OVERVIEW",
+          "confidence": 0.95,
+          "match_method": "flashtext"
+        },
+        {
+          "row_idx": 4,
+          "raw_label": "PCI of Assam (in ₹)",
+          "indicator_id": "SFAR.MACRO.PCI",
+          "canonical_name": "Per Capita Income (State)",
           "pillar": "OVERVIEW",
           "confidence": 0.95,
           "match_method": "flashtext"
@@ -200955,9 +200982,9 @@
         {
           "row_idx": 5,
           "raw_label": "State Share",
-          "indicator_id": "SFAR.REC.REV.UNION_SHARE",
-          "canonical_name": "State Share in Union Taxes and Duties",
-          "pillar": "RECEIPTS",
+          "indicator_id": "SFAR.MACRO.GSDP_SHARE_INDIA_PCT",
+          "canonical_name": "State Share in India's GDP (%)",
+          "pillar": "OVERVIEW",
           "confidence": 1.0,
           "match_method": "fuzzy_rapidfuzz"
         },
@@ -254322,7 +254349,10 @@
       "referenced_paragraphs": [],
       "linked_indicators": [
         "SFAR.MACRO.GSDP",
-        "SFAR.MACRO.PCI"
+        "SFAR.MACRO.PCI",
+        "SFAR.MACRO.INDIA_GDP",
+        "SFAR.MACRO.INDIA_PCI",
+        "SFAR.MACRO.GSDP_GROWTH"
       ],
       "provenance": {
         "target_type": "FINDING",
@@ -256403,13 +256433,12 @@
       "section_no": "2.8.1",
       "title": "Advance from Contingency Fund",
       "pillar": "BUDGET_CONTROL",
-      "observation_text": "Advances from the Contingency Fund are to be made only for meeting expenditure of an unforeseen and emergent character, postponement of which, till its authorisation by the Legislature, would be undesirable.\n\nThrough Assam Contingency Fund (Augmentation of Corpus) Ordinance, 2024, notified on 01 January 2025, the State Government increased the corpus of the Contingency Fund from ₹ 2,000 crore to ₹ 6,000 crore, on a temporary basis. During FY 2024-25, it was observed that the State Government made 211 withdrawals amounting to ₹ 6,050.04 crore from the Contingency Fund. Of the total withdrawals, ₹ 691.82 crore (11.44 per cent) was utilised for committed expenditure (salary, wages and pension) of the State Government. Details of 20 schemes (up to Sub Head level) in which an amount of ₹ 100 crore and above were withdrawn as advances from the Contingency Fund are given in Appendix 2.16. Out of those 20 schemes, the final savings were ₹ 100 crore or more in five Sub-Heads as detailed in Table 2.28.\n\nTable 2.28: Details of schemes in which amount was withdrawn as an advance from the\n\nContingency Fund resulted in savings\n\n(₹ in crore)\n\nSavings\n\nAdvance\n\nScheme Name and\n\nOriginal\n\nSupplementary\n\nRe- appropriation\n\nTotal Budget Expenditure\n\n(-)/ Excess\n\nfrom Contingency\n\nHead of Account\n\nBudget\n\nBudget\n\nFund in Non- Government Colleges G: 11 3451-00-091- {1421}-Sub- Divisional Development Schemes\n\n(+)\n\n372.00 352.00 - 724.00 599.32 -124.68 100.00\n\nSource: Contingency Fund Orders and Detailed Appropriation Accounts\n\nDrawal of funds from the Contingency Fund for non-emergent purposes, which ultimately remained unutilised, violates the Constitutional provisions of the Contingency Fund as such withdrawals are meant to meet urgent unforeseen expenditures only.\n\n2.9 Conclusion\n\n Budgetary assumptions of Government of Assam (GoA) continued to be overestimated during 2024-25, as the State Government incurred an expenditure of ₹ 1,45,546.64 crore, against 80 grants and three appropriations of ₹ 1,68,672.70 crore, resulting in overall savings of ₹ 23,126.06 crore during the year. These savings stood at 13.71 per cent of total grants and appropriations made for the year.\n\n These savings may be seen in the context of over estimation of receipts of ₹ 1,57,805.94 crore by the State Government and the estimation on the expenditure side being ₹ 1,68,672.70 crore during the year 2024-25. As against the estimated receipts, the actual receipts were ₹ 1,38,279.92 crore only thereby restricting the total expenditure during the year to ₹ 1,45,546.64 crore. This implied that the savings were notional, as the funds were not actually available for expenditure.\n\n Review of Grant No. 38 – Tribal Affairs (Plain) showed that there was a marked improvement in savings under the grant over the last five years, with savings as\n\na percentage of total budget provision reducing from 78.59 per cent in 2020-21 to 15.03 per cent in 2024-25.\n\n Review of Grant No. 51 – Soil and Water Conservation showed large overall savings, with savings as a percentage of total budget provision ranging from 8.30 per cent to 59.52 per cent during the period 2020-25. During 2024-25, out of the total budget provision of ₹ 274.58 crore, only ₹ 133.29 crore was utilised resulting in overall savings of ₹ 141.29 crore (51.46 per cent of the total budget provision).\n\n2.10 Good Practices\n\n1. Savings as a percentage of total budget provision showed a marked improvement, reducing from 17.95 per cent (₹ 30,516.47 crore) in 2023-24 to 13.71 per cent (₹ 23,126.06 crore) in 2024-25 under 80 Grants and three Appropriations. 2. There was a significant reduction in misclassification of expenditure from Grants-in-Aid as Capital Expenditure, from ₹ 5,658.63 crore in 2023-24 to ₹ 30.96 crore in 2024-25.\n\n2.11 Recommendations\n\ni. State Government may formulate realistic budget based on reliable assumptions of likely resource mobilisation, the assessed needs of the Departments and their capacity to utilise the allocated resources to avoid inflated budgeting without corresponding to the available resources.\n\nii. State Government may institute a formal mechanism to enforce proper implementation and monitoring of budget to ensure that large savings within the grant/ appropriation are controlled, and anticipated savings are identified and surrendered within the specified timeframe.\n\niii. Finance Department may review the Departments having persistent savings for realistic budget allocation and monitoring of expenditure.\n\niv. The State Government may implement measures and strengthen its monitoring to ensure that major policy announcements in the budget are achieved within the stipulated time.\n\nv. State Government may get the expenditure incurred in excess of the budget provision regularised by the State Legislature.\n\nChapter-III: Financial Reporting Practices\n\nThis chapter provides broad based perspective of quality of the State Government Accounts rendered by various authorities of the State Government and status of compliance with prescribed financial rules, procedures and directives.\n\nCompliance with financial rules, procedures and directives as well as the completeness, timeliness and quality of reporting on the status of such compliance enhance relevance and reliability of the information presented in the financial reports.\n\nIssues related to completeness of accounts\n\n3.1 Off-Budget Borrowings through State owned PSUs/ Authorities\n\nArticle 293(3) of the Constitution of India mandates consent of Government of India for a State Government’s borrowing if it has any outstanding loans or guarantees from the Government of India. Further, the XV Finance Commission recommended that the normal net borrowing ceiling (NBC) to the State Governments for 2023-24 to 2025-26 may be fixed at three per cent of GSDP.\n\nBypassing the above stipulated net borrowing ceiling by routing loans outside budget through various State Government Public Sector Undertakings (SPSUs)/ Corporations/ other Bodies despite the State being responsible for repayment of such loans, pose significant risk to fiscal health and transparency in the Government finances. Borrowing ceilings for a financial year of the State are being now reduced by GoI to the extent of Off-Budget Borrowings.\n\nThe Assam State Fiscal Responsibility and Budget Management (FRBM) Act, 2005 outlined that the State Government shall take suitable measures to ensure fiscal stability, sustainability, improve efficiency and transparency in management of the public finances of the State.\n\nFor the year 2024-25, outstanding liability was targeted as 25.23 per cent of GSDP under MTFP and 32 per cent under AFRBM Act. Besides, the GoI had fixed borrowing ceiling of ₹ 18,882 crore (3 per cent of projected GSDP) and additional ₹ 3,147 crore (0.5 per cent of projected GSDP) for power sector reforms.\n\nAs per information furnished by the State Government, as on 31 March 2025, the outstanding Off-Budget Borrowing was ₹ 2,639.20 crore, which included borrowings of ₹ 542.11 crore during 2024-25 as detailed in Table 3.1.\n\nTable 3.1: Details of Off-Budget Borrowings as on 31 March 2025 as disclosed by the State\n\nGovernment\n\n(₹ in crore) Entities borrowed on\n\nHowever, the position differs from the Off-Budget Borrowing position depicted by the Department of Expenditure, Ministry of Finance, in its OM dated 23 June 2025. As per the OM, the Off-Budget Borrowing by Assam SPSE/ SPVs stood at ₹ 1,801.31 crore for 2024-25. During the Entry Conference (September 2025), the Finance Department stated that the matter is under reconciliation with the Ministry of Finance.\n\nThe Finance (Budget) Department stated (June 2025) that the purpose of the borrowing by AIFA was to fund various infrastructure projects across the State. Further, it was stated that the interest on the Off-Budget Borrowing is being incurred from the Sinking Fund of AIFA under the Head of Account: 2075-800-1640-000-32-01-99-SOPD-G.\n\nBesides above, the information accessed from SPSEs of Assam revealed that one SPSE i.e., Assam Plain Tribes Development Corporation Limited took Off-Budget Borrowings of ₹ 18.21 crore from National Scheduled Tribes Finance and Development Corporation during the period from 1992-93 to 2002-03 as term loan and micro credit finance scheme loan under Agriculture & Allied Sector, Industrial Sector and Service Sector – Transport and Service schemes. The outstanding loan of the SPSE as on 31 March 2025 was ₹ 44.58 crore (Principal: ₹ 18.21 crore, Interest: ₹ 26.37 crore).\n\nThese Off-Budget Borrowings represent deferred liabilities of the State and impact long-term debt sustainability. Continued reliance on such borrowings without transparent disclosure may understate the State's true debt position and limit future fiscal flexibility.",
-      "govt_reply_text": "During the Exit Conference held on 19 December 2025, variance in figures relating to off-budget borrowings was acknowledged by the Finance Department. In an official communication, the Department stated that off-budget borrowings as on 31 March 2025 stood at ₹ 2,639.20 crore, including ₹ 542.11 crore raised during 2024-25 from NABARD. Further, it was informed that, now there is no Off-Budget Borrowings in Assam and AIFA borrowings from NABARD has been fully stopped.",
+      "observation_text": "Advances from the Contingency Fund are to be made only for meeting expenditure of an unforeseen and emergent character, postponement of which, till its authorisation by the Legislature, would be undesirable.\n\nThrough Assam Contingency Fund (Augmentation of Corpus) Ordinance, 2024, notified on 01 January 2025, the State Government increased the corpus of the Contingency Fund from ₹ 2,000 crore to ₹ 6,000 crore, on a temporary basis. During FY 2024-25, it was observed that the State Government made 211 withdrawals amounting to ₹ 6,050.04 crore from the Contingency Fund. Of the total withdrawals, ₹ 691.82 crore (11.44 per cent) was utilised for committed expenditure (salary, wages and pension) of the State Government. Details of 20 schemes (up to Sub Head level) in which an amount of ₹ 100 crore and above were withdrawn as advances from the Contingency Fund are given in Appendix 2.16. Out of those 20 schemes, the final savings were ₹ 100 crore or more in five Sub-Heads as detailed in Table 2.28.\n\nTable 2.28: Details of schemes in which amount was withdrawn as an advance from the\n\nContingency Fund resulted in savings\n\n(₹ in crore)\n\nSavings\n\nAdvance\n\nScheme Name and\n\nOriginal\n\nSupplementary\n\nRe- appropriation\n\nTotal Budget Expenditure\n\n(-)/ Excess\n\nfrom Contingency\n\nHead of Account\n\nBudget\n\nBudget\n\nFund in Non- Government Colleges G: 11 3451-00-091- {1421}-Sub- Divisional Development Schemes\n\n(+)\n\n372.00 352.00 - 724.00 599.32 -124.68 100.00\n\nSource: Contingency Fund Orders and Detailed Appropriation Accounts\n\nDrawal of funds from the Contingency Fund for non-emergent purposes, which ultimately remained unutilised, violates the Constitutional provisions of the Contingency Fund as such withdrawals are meant to meet urgent unforeseen expenditures only.\n\n2.9 Conclusion\n\n Budgetary assumptions of Government of Assam (GoA) continued to be overestimated during 2024-25, as the State Government incurred an expenditure of ₹ 1,45,546.64 crore, against 80 grants and three appropriations of ₹ 1,68,672.70 crore, resulting in overall savings of ₹ 23,126.06 crore during the year. These savings stood at 13.71 per cent of total grants and appropriations made for the year.\n\n These savings may be seen in the context of over estimation of receipts of ₹ 1,57,805.94 crore by the State Government and the estimation on the expenditure side being ₹ 1,68,672.70 crore during the year 2024-25. As against the estimated receipts, the actual receipts were ₹ 1,38,279.92 crore only thereby restricting the total expenditure during the year to ₹ 1,45,546.64 crore. This implied that the savings were notional, as the funds were not actually available for expenditure.\n\n Review of Grant No. 38 – Tribal Affairs (Plain) showed that there was a marked improvement in savings under the grant over the last five years, with savings as\n\na percentage of total budget provision reducing from 78.59 per cent in 2020-21 to 15.03 per cent in 2024-25.\n\n Review of Grant No. 51 – Soil and Water Conservation showed large overall savings, with savings as a percentage of total budget provision ranging from 8.30 per cent to 59.52 per cent during the period 2020-25. During 2024-25, out of the total budget provision of ₹ 274.58 crore, only ₹ 133.29 crore was utilised resulting in overall savings of ₹ 141.29 crore (51.46 per cent of the total budget provision).\n\n2.10 Good Practices\n\n1. Savings as a percentage of total budget provision showed a marked improvement, reducing from 17.95 per cent (₹ 30,516.47 crore) in 2023-24 to 13.71 per cent (₹ 23,126.06 crore) in 2024-25 under 80 Grants and three Appropriations. 2. There was a significant reduction in misclassification of expenditure from Grants-in-Aid as Capital Expenditure, from ₹ 5,658.63 crore in 2023-24 to ₹ 30.96 crore in 2024-25.\n\n2.11 Recommendations\n\ni. State Government may formulate realistic budget based on reliable assumptions of likely resource mobilisation, the assessed needs of the Departments and their capacity to utilise the allocated resources to avoid inflated budgeting without corresponding to the available resources.\n\nii. State Government may institute a formal mechanism to enforce proper implementation and monitoring of budget to ensure that large savings within the grant/ appropriation are controlled, and anticipated savings are identified and surrendered within the specified timeframe.\n\niii. Finance Department may review the Departments having persistent savings for realistic budget allocation and monitoring of expenditure.\n\niv. The State Government may implement measures and strengthen its monitoring to ensure that major policy announcements in the budget are achieved within the stipulated time.\n\nv. State Government may get the expenditure incurred in excess of the budget provision regularised by the State Legislature.",
+      "govt_reply_text": null,
       "audit_rejoinder_text": null,
       "is_good_practice": false,
       "referenced_tables": [
-        "2.28",
-        "3.1"
+        "2.28"
       ],
       "referenced_appendices": [
         "2.16"
@@ -256419,9 +256448,7 @@
         "SFAR.EXP.REV.COMMITTED",
         "SFAR.EXP.TOTAL",
         "SFAR.CTRL.GOOD_PRACTICES_COUNT",
-        "SFAR.EXP.CAP.OUTLAY",
-        "SFAR.DEBT.OFF_BUDGET",
-        "SFAR.MACRO.GSDP"
+        "SFAR.EXP.CAP.OUTLAY"
       ],
       "provenance": {
         "target_type": "FINDING",
@@ -256882,17 +256909,15 @@
       "chapter_no": "1",
       "section_no": "1.9",
       "rec_source": "chapter_end",
-      "rec_text": "i. The State Government may make concrete efforts to augment own resources of revenue to bridge the mismatch between revenue receipts and expenditure and reduce its fiscal deficit. ii. The State Government may consider discharging of its interest liabilities on time. iii. State Government may take necessary steps to reduce the Fiscal Deficit and to achieve the targets specified under the AFRBM Act. iv. The Government should formulate and notify well-defined dividend policy, as the quantum of Government’s investment has increased substantially during the last five years. Chapter-II: Budgetary Management This chapter reviews Assam’s budgetary process, revealing significant gaps between budget estimates and actual expenditure, with issues like excess spending, persistent savings, and last-minute fund surrenders. It highlights weaknesses in financial planning, control, and compliance, stressing the need for realistic budgeting and timely fund utilisation. 2.1 Budget Process In compliance with Article 202 of the Constitution of India, in respect of every financial year, a statement of the estimated receipts and expenditure of the State for that year, called “the Annual Financial Statement (Budget)” is to be laid before the State Legislature. The estimates of the expenditure show ‘charged’ and ‘voted’ items29 of expenditure separately and distinguish expenditure on revenue accounts from other expenditure. Legislative authorisation is necessary before incurring any expenditure by the State Government. As per the Assam Budget Manual, the Finance Department is responsible for preparation of the annual budget by obtaining estimates from various departments. The departmental estimates of receipts and expenditure are prepared by Controlling Officers on the advice of the heads of departments and submitted to the Finance Department on prescribed dates. The Finance Department consolidates the estimates and prepares the Detailed Estimates called ‘Demand for Grants’. The State budget majorly comprises the following documents:  Annual Financial Statement  Demand for Grants  FRBM Statements  Medium Term Fiscal Plan  Others Further, to ensure discipline in financial matters and to regulate cash flows and avoid any Ways and Means problem, the State Government has adopted a system of release of funds through “Fixation of Ceiling (FOC)”. As per Paragraph 12.1 of the Assam Budget Manual, the drawal of money after the Budget is passed is regulated by issue of allotment of funds through ‘Ceiling’ to the Secretary of the Administrative Department on the basis of the demand submitted by the Administrative Department to the Finance Department. The Secretaries in turn redistribute the funds to the Heads of Department with intimation to the concerned Treasury Officer. 2.2 Budget projection and gap between expectation and actual Efficient management of tax administration/ other receipts and public expenditure holds the balance for optimum utilisation of resources, strengthen scheme implementation 29 Charged expenditure: Certain categories of expenditure (e.g., salaries of Constitutional authorities, loan repayments, etc.), constitute a charge on the Consolidated Fund of the State and are not subject to vote by the Legislature. Voted expenditure: All other expenditure is voted by the Legislature. and monitoring capacity and achievement of fiscal targets. Persistent savings/ excesses indicate need for improvement in the underlying budgetary processes. Details of total appropriation obtained from State Legislature, actual expenditure and savings are summarised in Table 2.1. Table 2.1: Actual expenditure vis-à-vis budget provision during financial year 2024-25 (₹ in crore) Total (Voted and Charged) 1,43,890.62 24,782.08 1,68,672.70 1,45,546.64 -23,126.06 145.31 0.63 Source: Appropriation Accounts Note: The expenditure shown above are gross figures without taking into account the recoveries adjusted in the accounts as reduction of expenditure under Revenue Heads (₹ 2,172.84 crore) and Capital Heads (₹ 44.12 crore). Trends in the original budget, revised estimates, and actual expenditure for the period 2020-21 to 2024-25 are given in Table 2.2. Table 2.2: Original Budget, Revised Estimates and Actual Expenditure during FYs 2020-21 to 2024-25 (₹ in crore) Particulars 2020-21 2021-22 2022-23 2023-24 2024-25 Original Budget 1,03,761.63 1,07,556.29 1,19,551.06 1,39,755.27 1,43,890.62 Supplementary Budget 18,580.03 28,998.40 36,974.57 30,210.86 24,782.08 Total Budget (TB) 1,22,341.66 1,36,554.69 1,56,525.63 1,69,966.13 1,68,672.70 Revised Estimates (REs) 1,22,341.66 1,36,554.69 1,56,525.63 1,69,966.13 1,68,672.70 Actual Expenditure (AE) 82,888.63 1,07,814.62 1,28,885.83 1,39,449.66 1,45,546.64 Savings (-) /Excess (+) -39,453.03 -28,740.07 -27,639.80 -30,516.47 -23,126.06 Percentage of supplementary to the original provision 17.91 26.96 30.93 21.62 17.22 TB-RE 0.00 0.00 0.00 0.00 0.00 RE-AE 39,453.03 28,740.07 27,639.80 30,516.47 23,126.06 (TB-RE) as % of TB 0.00 0.00 0.00 0.00 0.00 (RE-AE) as % of TB 32.25 21.05 17.66 17.95 13.71 Source: Annual Financial Statements and Appropriation Accounts Table 2.2 shows that supplementary provision of ₹ 24,782.08 crore during 2024-25 constituted 17.22 per cent of the original provision as against 21.62 per cent in the previous year. These savings may be seen in the context of over estimation of receipts of ₹ 1,57,805.94 crore by the State Government and the estimation on the expenditure side being ₹ 1,68,672.70 crore during the year 2024-25. As against the estimated receipts, the actual receipts were ₹ 1,38,279.92 crore only in the Consolidated Fund thereby restricting the total expenditure during the year to ₹ 1,45,546.64 crore under the said Fund. This implied that the savings were notional, as the funds were not actually available for expenditure. Chart 2.1: Trend showing Original Budget, REs and Actuals 200,000 156,525.63 169,966.13 168,672.70 139,755.27 143,890.62 160,000 122,341.66 136,554.69 Amount in crore 103,761.63 107,556.29 119,551.06 128,885.83 139,449.66 145,546.64 120,000 107,814.62 80,000 82,888.63 40,000 0 2020-21 2021-22 2022-23 2023-24 2024-25 Year Original Budget Revised Estimates (REs) Actual Expenditure (AE) From Chart 2.1, it is seen that during the last five-year period, the Actual Expenditure (AE) is consistently lower than the Revised Estimates (REs), and is lower than the Original Budget during the years 2020-21 and 2023-24. As such, the supplementary provisions proved unnecessary during the years 2020-21 and 2023-24, and excessive during the years 2021-22, 2022-23 and 2024-25. The repeated trend of savings over the last five years, alongside unnecessary and excessive supplementary provisions, points to deficiencies in budget planning, unrealistic estimations, and weak expenditure monitoring.",
+      "rec_text": "i. The State Government may make concrete efforts to augment own resources of revenue to bridge the mismatch between revenue receipts and expenditure and reduce its fiscal deficit. ii. The State Government may consider discharging of its interest liabilities on time.",
       "linked_indicators": [
         "SFAR.REC.REV.TOTAL",
-        "SFAR.DEF.FISCAL",
-        "SFAR.EXP.TOTAL"
+        "SFAR.DEF.FISCAL"
       ],
       "linked_findings": [
         "SFAR_AS_2024_25_FND_003",
         "SFAR_AS_2024_25_FND_006",
         "SFAR_AS_2024_25_FND_009",
-        "SFAR_AS_2024_25_FND_015",
         "SFAR_AS_2024_25_FND_016",
         "SFAR_AS_2024_25_FND_017",
         "SFAR_AS_2024_25_FND_018",
@@ -256926,41 +256951,80 @@
     {
       "rec_id": "SFAR_AS_2024_25_REC_002",
       "report_id": "SFAR_AS_2024_25",
-      "chapter_no": "2",
-      "section_no": "2.7.1.4",
-      "rec_source": "inline",
-      "rec_text": "No. Source: Appropriation Accounts and List of Major and Minor Heads of Accounts Thus, the Department should review all classifications of schemes being made under Minor Head 800 – Other Expenditure, and after consultation with the Accountant General (A&E), classify them appropriately as per existing LMMHA, or seek addition of new Minor Heads, to bring transparency in Accounts.",
+      "chapter_no": "1",
+      "section_no": "1.9",
+      "rec_source": "chapter_end",
+      "rec_text": "State Government may take necessary steps to reduce the Fiscal Deficit and to achieve the targets specified under the AFRBM Act.",
       "linked_indicators": [
-        "SFAR.EXP.TOTAL"
+        "SFAR.DEF.FISCAL"
       ],
       "linked_findings": [
-        "SFAR_AS_2024_25_FND_043"
+        "SFAR_AS_2024_25_FND_003",
+        "SFAR_AS_2024_25_FND_016",
+        "SFAR_AS_2024_25_FND_017",
+        "SFAR_AS_2024_25_FND_018",
+        "SFAR_AS_2024_25_FND_022",
+        "SFAR_AS_2024_25_FND_023"
       ],
       "provenance": {
         "target_type": "RECOMMENDATION",
         "target_id": "SFAR_AS_2024_25_REC_002",
-        "chapter_no": "2",
-        "section_no": "2.7.1.4",
+        "chapter_no": "1",
+        "section_no": "1.9",
         "table_or_appendix_id": null,
         "row_label_printed": null,
         "col_label_printed": null,
-        "printed_page": "89",
-        "pdf_page": 111,
+        "printed_page": "59",
+        "pdf_page": 79,
         "bbox": {
-          "x0": 100.88679504394531,
-          "y0": 70.108154296875,
-          "x1": 334.9367980957031,
-          "y1": 86.71614837646484,
+          "x0": 99.98680114746094,
+          "y0": 690.9920654296875,
+          "x1": 223.2567901611328,
+          "y1": 707.6000366210938,
           "page_width": 587.8272094726562,
           "page_height": 831.1644897460938
         },
         "footnotes": [],
         "source_line": null,
-        "citation_text": "SFAR_AS_2024_25, Ch. 2, Para 2.7.1.4 [inline] (p. 89, PDF p. 111)"
+        "citation_text": "SFAR_AS_2024_25, Ch. 1, Para 1.9 (p. 59, PDF p. 79)"
       }
     },
     {
       "rec_id": "SFAR_AS_2024_25_REC_003",
+      "report_id": "SFAR_AS_2024_25",
+      "chapter_no": "1",
+      "section_no": "1.9",
+      "rec_source": "chapter_end",
+      "rec_text": "The Government should formulate and notify well-defined dividend policy, as the quantum of Government’s investment has increased substantially during the last five years.",
+      "linked_indicators": [
+        "PILLAR:OVERVIEW"
+      ],
+      "linked_findings": [],
+      "provenance": {
+        "target_type": "RECOMMENDATION",
+        "target_id": "SFAR_AS_2024_25_REC_003",
+        "chapter_no": "1",
+        "section_no": "1.9",
+        "table_or_appendix_id": null,
+        "row_label_printed": null,
+        "col_label_printed": null,
+        "printed_page": "59",
+        "pdf_page": 79,
+        "bbox": {
+          "x0": 99.98680114746094,
+          "y0": 690.9920654296875,
+          "x1": 223.2567901611328,
+          "y1": 707.6000366210938,
+          "page_width": 587.8272094726562,
+          "page_height": 831.1644897460938
+        },
+        "footnotes": [],
+        "source_line": null,
+        "citation_text": "SFAR_AS_2024_25, Ch. 1, Para 1.9 (p. 59, PDF p. 79)"
+      }
+    },
+    {
+      "rec_id": "SFAR_AS_2024_25_REC_004",
       "report_id": "SFAR_AS_2024_25",
       "chapter_no": "3",
       "section_no": "3.2.1",
@@ -256974,7 +257038,7 @@
       ],
       "provenance": {
         "target_type": "RECOMMENDATION",
-        "target_id": "SFAR_AS_2024_25_REC_003",
+        "target_id": "SFAR_AS_2024_25_REC_004",
         "chapter_no": "3",
         "section_no": "3.2.1",
         "table_or_appendix_id": null,
@@ -256996,7 +257060,7 @@
       }
     },
     {
-      "rec_id": "SFAR_AS_2024_25_REC_004",
+      "rec_id": "SFAR_AS_2024_25_REC_005",
       "report_id": "SFAR_AS_2024_25",
       "chapter_no": "3",
       "section_no": "3.2.3",
@@ -257008,7 +257072,7 @@
       ],
       "provenance": {
         "target_type": "RECOMMENDATION",
-        "target_id": "SFAR_AS_2024_25_REC_004",
+        "target_id": "SFAR_AS_2024_25_REC_005",
         "chapter_no": "3",
         "section_no": "3.2.3",
         "table_or_appendix_id": null,
@@ -257030,56 +257094,12 @@
       }
     },
     {
-      "rec_id": "SFAR_AS_2024_25_REC_005",
-      "report_id": "SFAR_AS_2024_25",
-      "chapter_no": "3",
-      "section_no": "3.2.4",
-      "rec_source": "inline",
-      "rec_text": "of UCs) Source: Office of the Accountant General (A&E), Assam Since non-submission of UCs is fraught with the risk of misutilisation, it is imperative that the State Government should monitor this aspect closely and hold the persons concerned accountable for submission of UCs in a timely manner.",
-      "linked_indicators": [
-        "SFAR.QUAL.OUTSIDE_GOVT_FUNDS",
-        "SFAR.DEF.FISCAL",
-        "SFAR.QUAL.UC_PENDING_AMT",
-        "SFAR.QUAL.MINOR_800_EXP_AMT",
-        "SFAR.EXP.CAP.OUTLAY",
-        "SFAR.REC.REV.TOTAL",
-        "SFAR.QUAL.SUSPENSE_DDR_NET",
-        "SFAR.REC.TOTAL",
-        "SFAR.EXP.REV.TOTAL"
-      ],
-      "linked_findings": [
-        "SFAR_AS_2024_25_FND_055"
-      ],
-      "provenance": {
-        "target_type": "RECOMMENDATION",
-        "target_id": "SFAR_AS_2024_25_REC_005",
-        "chapter_no": "3",
-        "section_no": "3.2.4",
-        "table_or_appendix_id": null,
-        "row_label_printed": null,
-        "col_label_printed": null,
-        "printed_page": "102",
-        "pdf_page": 126,
-        "bbox": {
-          "x0": 78.35240173339844,
-          "y0": 270.69805908203125,
-          "x1": 246.3824005126953,
-          "y1": 287.3060607910156,
-          "page_width": 587.8272094726562,
-          "page_height": 831.1644897460938
-        },
-        "footnotes": [],
-        "source_line": null,
-        "citation_text": "SFAR_AS_2024_25, Ch. 3, Para 3.2.4 [inline] (p. 102, PDF p. 126)"
-      }
-    },
-    {
       "rec_id": "SFAR_AS_2024_25_REC_006",
       "report_id": "SFAR_AS_2024_25",
       "chapter_no": "3",
       "section_no": "3.2.4",
       "rec_source": "inline",
-      "rec_text": "The State Government should continue its efforts for reduction in the number of outstanding UCs, as in the absence of UCs, it cannot be ascertained whether the recipient had utilised the grants for the purposes of which they were given.",
+      "rec_text": "of UCs) Source: Office of the Accountant General (A&E), Assam Since non-submission of UCs is fraught with the risk of misutilisation, it is imperative that the State Government should monitor this aspect closely and hold the persons concerned accountable for submission of UCs in a timely manner.",
       "linked_indicators": [
         "SFAR.QUAL.OUTSIDE_GOVT_FUNDS",
         "SFAR.DEF.FISCAL",
@@ -257123,7 +257143,7 @@
       "chapter_no": "3",
       "section_no": "3.2.4",
       "rec_source": "inline",
-      "rec_text": "8. Table 3.8: Receipts misclassified under Minor Head 800-Other Expenditure during 2024-25 (₹ in crore) Details of head under booking was wrongly classified Amount Nature of expenditure Correct classification 0049-04-118 Interest on Loans to Government Servants Source: List of Major and Minor Head of Accounts and VLC data maintained by the AG (A&E), Assam Thus, it is imperative that the State Government should review all classifications of schemes being made under Minor Head-800 in the light of their depiction in the List of Major and Minor Heads of Account (LMMHA) and after consultation with the Accountant General (A&E), classify them appropriately as per existing LMMHA, or seek addition of new Minor Heads, to bring transparency in Accounts.",
+      "rec_text": "The State Government should continue its efforts for reduction in the number of outstanding UCs, as in the absence of UCs, it cannot be ascertained whether the recipient had utilised the grants for the purposes of which they were given.",
       "linked_indicators": [
         "SFAR.QUAL.OUTSIDE_GOVT_FUNDS",
         "SFAR.DEF.FISCAL",
@@ -257167,9 +257187,17 @@
       "chapter_no": "3",
       "section_no": "3.2.4",
       "rec_source": "inline",
-      "rec_text": "The State Government should make efforts for early clearance of outstanding balances under suspense and remittance heads, through inter-departmental reconciliation and systemic checks to prevent accumulation of suspense transactions that distort true fiscal position.",
+      "rec_text": "8. Table 3.8: Receipts misclassified under Minor Head 800-Other Expenditure during 2024-25 (₹ in crore) Details of head under booking was wrongly classified Amount Nature of expenditure Correct classification 0049-04-118 Interest on Loans to Government Servants Source: List of Major and Minor Head of Accounts and VLC data maintained by the AG (A&E), Assam Thus, it is imperative that the State Government should review all classifications of schemes being made under Minor Head-800 in the light of their depiction in the List of Major and Minor Heads of Account (LMMHA) and after consultation with the Accountant General (A&E), classify them appropriately as per existing LMMHA, or seek addition of new Minor Heads, to bring transparency in Accounts.",
       "linked_indicators": [
-        "SFAR.QUAL.SUSPENSE_DDR_NET"
+        "SFAR.QUAL.OUTSIDE_GOVT_FUNDS",
+        "SFAR.DEF.FISCAL",
+        "SFAR.QUAL.UC_PENDING_AMT",
+        "SFAR.QUAL.MINOR_800_EXP_AMT",
+        "SFAR.EXP.CAP.OUTLAY",
+        "SFAR.REC.REV.TOTAL",
+        "SFAR.QUAL.SUSPENSE_DDR_NET",
+        "SFAR.REC.TOTAL",
+        "SFAR.EXP.REV.TOTAL"
       ],
       "linked_findings": [
         "SFAR_AS_2024_25_FND_055"
@@ -257201,6 +257229,42 @@
       "rec_id": "SFAR_AS_2024_25_REC_009",
       "report_id": "SFAR_AS_2024_25",
       "chapter_no": "3",
+      "section_no": "3.2.4",
+      "rec_source": "inline",
+      "rec_text": "The State Government should make efforts for early clearance of outstanding balances under suspense and remittance heads, through inter-departmental reconciliation and systemic checks to prevent accumulation of suspense transactions that distort true fiscal position.",
+      "linked_indicators": [
+        "SFAR.QUAL.SUSPENSE_DDR_NET"
+      ],
+      "linked_findings": [
+        "SFAR_AS_2024_25_FND_055"
+      ],
+      "provenance": {
+        "target_type": "RECOMMENDATION",
+        "target_id": "SFAR_AS_2024_25_REC_009",
+        "chapter_no": "3",
+        "section_no": "3.2.4",
+        "table_or_appendix_id": null,
+        "row_label_printed": null,
+        "col_label_printed": null,
+        "printed_page": "102",
+        "pdf_page": 126,
+        "bbox": {
+          "x0": 78.35240173339844,
+          "y0": 270.69805908203125,
+          "x1": 246.3824005126953,
+          "y1": 287.3060607910156,
+          "page_width": 587.8272094726562,
+          "page_height": 831.1644897460938
+        },
+        "footnotes": [],
+        "source_line": null,
+        "citation_text": "SFAR_AS_2024_25, Ch. 3, Para 3.2.4 [inline] (p. 102, PDF p. 126)"
+      }
+    },
+    {
+      "rec_id": "SFAR_AS_2024_25_REC_010",
+      "report_id": "SFAR_AS_2024_25",
+      "chapter_no": "3",
       "section_no": "3.15.3",
       "rec_source": "inline",
       "rec_text": "The notification stipulates that the Government should make conscious efforts towards building up the GRF corpus to five per cent of the outstanding guarantees within a span of five years.",
@@ -257210,7 +257274,7 @@
       ],
       "provenance": {
         "target_type": "RECOMMENDATION",
-        "target_id": "SFAR_AS_2024_25_REC_009",
+        "target_id": "SFAR_AS_2024_25_REC_010",
         "chapter_no": "3",
         "section_no": "3.15.3",
         "table_or_appendix_id": null,
@@ -257232,7 +257296,7 @@
       }
     },
     {
-      "rec_id": "SFAR_AS_2024_25_REC_010",
+      "rec_id": "SFAR_AS_2024_25_REC_011",
       "report_id": "SFAR_AS_2024_25",
       "chapter_no": "3",
       "section_no": "3.16.2",
@@ -257248,7 +257312,7 @@
       ],
       "provenance": {
         "target_type": "RECOMMENDATION",
-        "target_id": "SFAR_AS_2024_25_REC_010",
+        "target_id": "SFAR_AS_2024_25_REC_011",
         "chapter_no": "3",
         "section_no": "3.16.2",
         "table_or_appendix_id": null,
