@@ -11,8 +11,8 @@ const store = {
   geojson: null,
   stateCode: "ALL",
   fy: "ALL",
-  activeView: "OVERVIEW", // OVERVIEW | RECEIPTS | EXPENDITURE | DEFICIT_DEBT | BUDGET_CONTROL | ACCOUNT_QUALITY | FINDINGS | EXPLORER
-  mapMetricId: "revenue_receipts",
+  activeView: "OVERVIEW", // OVERVIEW | RECEIPTS | EXPENDITURE | DEFICIT_DEBT | BUDGET_CONTROL | ACCOUNT_QUALITY | FINDINGS
+  mapMetricId: "gsdp",
 };
 
 const stateFilterEl = document.getElementById("state-filter");
@@ -62,10 +62,17 @@ function populateDynamicFilters(meta) {
     fyFilterEl.value = "ALL";
   }
 
+  const lifecycleLabels = {
+    OVERVIEW: "01. Economy & Overview",
+    RECEIPTS: "02. Receipts",
+    EXPENDITURE: "03. Expenditure",
+    DEFICIT_DEBT: "04. Deficit & Debt",
+    BUDGET_CONTROL: "05. Budget Execution",
+    ACCOUNT_QUALITY: "06. Financial Governance",
+  };
   const tabs = [
-    ...meta.pillars.map((p) => ({ id: p.id, label: p.short_label })),
-    { id: "FINDINGS", label: "Audit Findings & Recs" },
-    { id: "EXPLORER", label: "All Tables & PDF Map" },
+    ...meta.pillars.map((p) => ({ id: p.id, label: lifecycleLabels[p.id] || p.short_label })),
+    { id: "FINDINGS", label: "07. Findings & Recs" },
   ];
 
   tablistEl.innerHTML = tabs.map((t) => `
@@ -98,8 +105,167 @@ function populateDynamicFilters(meta) {
 
   if (meta.catalogue_stats) {
     const cs = meta.catalogue_stats;
-    footerStatsEl.textContent = `${cs.reports_ingested} SFAR reports ingested • ${cs.indicators_count} canonical indicators • ${cs.math_rules_count} accounting rules • ${cs.glossary_count} glossary terms`;
+    footerStatsEl.textContent = `${cs.reports_ingested} State Finances Audit Reports • ${cs.indicators_count} standardized fiscal indicators • Direct CAG PDF citations`;
   }
+}
+
+const LIFECYCLE_WHY = {
+  OVERVIEW: {
+    step: "Stage 01",
+    question: "How large is the State's economy, and what share of India's GDP does it generate?",
+    prev: null,
+    next: "RECEIPTS",
+  },
+  RECEIPTS: {
+    step: "Stage 02",
+    question: "Where does the State's money come from—Own Tax/Non-Tax effort vs Central Transfers?",
+    prev: "OVERVIEW",
+    next: "EXPENDITURE",
+  },
+  EXPENDITURE: {
+    step: "Stage 03",
+    question: "Where is the money spent—Committed obligations (Salaries, Pensions, Interest) vs Capital Assets?",
+    prev: "RECEIPTS",
+    next: "DEFICIT_DEBT",
+  },
+  DEFICIT_DEBT: {
+    step: "Stage 04",
+    question: "How large is the borrowing gap (Deficit), and is Public Debt sustainable under FRBM limits?",
+    prev: "EXPENDITURE",
+    next: "BUDGET_CONTROL",
+  },
+  BUDGET_CONTROL: {
+    step: "Stage 05",
+    question: "Was public money spent as voted by the Legislature—or distorted by savings, excess & rush spending?",
+    prev: "DEFICIT_DEBT",
+    next: "ACCOUNT_QUALITY",
+  },
+  ACCOUNT_QUALITY: {
+    step: "Stage 06",
+    question: "Are accounts transparent and reconciled—check pending UCs, AC bills, PD accounts & audit compliance?",
+    prev: "BUDGET_CONTROL",
+    next: "FINDINGS",
+  },
+};
+
+function renderTreeNodeHtml(node, depth = 0) {
+  const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+  const valStr = formatFiscalValue(node.latest_actual, node.unit);
+  const yoyBadge = node.yoy_pct !== null && node.yoy_pct !== undefined
+    ? `<span class="badge ${node.yoy_pct >= 0 ? "badge-verified" : "badge-alert"}">YoY ${formatSignedPct(node.yoy_pct)}</span>`
+    : "";
+  const gsdpBadge = node.pct_of_gsdp !== null && node.pct_of_gsdp !== undefined
+    ? `<span class="badge badge-pillar">${node.pct_of_gsdp}% GSDP</span>`
+    : "";
+  const shareBar = node.share_of_parent_pct !== null && node.share_of_parent_pct !== undefined
+    ? `
+      <div style="min-width:92px">
+        <div class="mono-id">${node.share_of_parent_pct}% of parent</div>
+        <div class="comp-bar-track"><div class="comp-bar-fill" style="width:${Math.min(100, node.share_of_parent_pct)}%; background:var(--accent)"></div></div>
+      </div>
+    `
+    : `<div class="kpi-meta-pills">${gsdpBadge}${yoyBadge}</div>`;
+
+  const rowInner = `
+    <div style="min-width:0">
+      <div style="display:flex; align-items:center; gap:6px">
+        ${hasChildren ? `<span class="tree-toggle-caret" aria-hidden="true">▸</span>` : `<span style="inline-size:14px; display:inline-block; color:var(--ink-muted)">•</span>`}
+        <strong style="font-size:${depth === 0 ? "0.86rem" : "0.81rem"}">${escapeHtml(node.canonical_name)}</strong>
+        <span class="mono-id">L${node.hierarchy_level}</span>
+      </div>
+      <div class="muted-note" style="padding-inline-start:20px; font-size:0.72rem">${escapeHtml(node.plain_english_summary || "")}</div>
+    </div>
+    <div class="num" style="font-weight:800; font-size:${depth === 0 ? "0.96rem" : "0.86rem"}; white-space:nowrap">${valStr}</div>
+    <div>${shareBar}</div>
+    <div style="display:flex; align-items:center; gap:8px; white-space:nowrap">
+      <button type="button" class="chip-btn" data-open-ind="${escapeHtml(node.indicator_id)}">Analysis →</button>
+      ${node.report_id ? `<button type="button" class="link-btn" style="font-size:0.71rem" data-open-pdf="${escapeHtml(node.report_id)}|${node.pdf_page}" data-bbox='${escapeHtml(JSON.stringify(node.bbox || null))}' data-title="${escapeHtml(node.canonical_name)}">${escapeHtml(node.source_ref || `p.${node.pdf_page}`)}</button>` : ""}
+    </div>
+  `;
+
+  if (!hasChildren) {
+    return `<div class="tree-row ${depth === 0 ? "is-root" : ""}">${rowInner}</div>`;
+  }
+
+  return `
+    <div class="tree-node">
+      <details ${depth === 0 ? "open" : ""}>
+        <summary class="tree-row ${depth === 0 ? "is-root" : ""}">${rowInner}</summary>
+        <div class="tree-children">
+          ${node.children.map((ch) => renderTreeNodeHtml(ch, depth + 1)).join("")}
+        </div>
+      </details>
+    </div>
+  `;
+}
+
+function renderHierarchyTreeHtml(roots, emptyMsg = "No hierarchical indicators extracted for this slice.") {
+  if (!roots || !roots.length) {
+    return `<p class="muted-note">${escapeHtml(emptyMsg)}</p>`;
+  }
+  return `<div class="fiscal-tree">${roots.map((n) => renderTreeNodeHtml(n, 0)).join("")}</div>`;
+}
+
+function renderLifecycleStepperHtml(overview) {
+  const kpiMap = new Map((overview.kpi_cards || []).map((k) => [k.indicator_id, k]));
+  const pickVal = (id, fallback) => {
+    const k = kpiMap.get(id);
+    if (!k) return fallback;
+    return k.state_comparisons?.length ? formatFiscalValue(k.primary_value, k.unit) : formatFiscalValue(k.primary_value, k.unit);
+  };
+  const recsTotal = (overview.pillar_summary || []).reduce((a, p) => a + (p.recommendations_count || 0), 0);
+  const fndsTotal = (overview.pillar_summary || []).reduce((a, p) => a + (p.findings_count || 0), 0);
+
+  const steps = [
+    {
+      id: "OVERVIEW",
+      num: "01 Economy",
+      title: "Economic Footprint",
+      val: pickVal("SFAR.MACRO.GSDP", "State GSDP"),
+      why: "Baseline size & growth of the State's economy in India.",
+    },
+    {
+      id: "RECEIPTS",
+      num: "02 Money In",
+      title: "Revenue & Resources",
+      val: pickVal("SFAR.REC.REV.TOTAL", "Receipts"),
+      why: "Own tax collection vs Union tax share & GoI grants.",
+    },
+    {
+      id: "EXPENDITURE",
+      num: "03 Money Out",
+      title: "Spending & Priorities",
+      val: pickVal("SFAR.EXP.TOTAL", "Expenditure"),
+      why: "Salaries, pensions & interest vs capital asset creation.",
+    },
+    {
+      id: "DEFICIT_DEBT",
+      num: "04 Gap & Debt",
+      title: "Deficit & Borrowing",
+      val: pickVal("SFAR.DEF.FISCAL", "Fiscal Deficit"),
+      why: "Borrowing gap against GSDP & FRBM debt limits.",
+    },
+    {
+      id: "FINDINGS",
+      num: "05 Audit Verdict",
+      title: "Audit & Reforms",
+      val: `${recsTotal} Recs • ${fndsTotal} Findings`,
+      why: "What CAG audited, Govt replied & recommended.",
+    },
+  ];
+
+  return `
+    <div class="lifecycle-stepper" role="region" aria-label="State fiscal lifecycle stages">
+      ${steps.map((s) => `
+        <button type="button" class="lifecycle-step ${store.activeView === s.id ? "is-active" : ""}" data-jump-pillar="${escapeHtml(s.id)}">
+          <span class="lifecycle-step-num">${escapeHtml(s.num)} →</span>
+          <span class="lifecycle-step-title">${escapeHtml(s.title)}</span>
+          <span class="lifecycle-step-val">${escapeHtml(s.val)}</span>
+          <span class="lifecycle-step-why">${escapeHtml(s.why)}</span>
+        </button>
+      `).join("")}
+    </div>
+  `;
 }
 
 function formatStatusLabel(status) {
@@ -176,37 +342,79 @@ function renderKpiCardHtml(card) {
 function renderExecutivePanelHtml(overview) {
   if (overview.mode === "single_state" && overview.selected_state) {
     const st = overview.selected_state;
-    const dq = overview.data_quality?.[0] || {};
-    const tocTop = (st.toc || []).slice(0, 8);
+    const ep = overview.economy_profile || {};
+    const gsdpVal = ep.gsdp?.latest_actual;
+    const gsdpGrowth = ep.gsdp_growth?.latest_actual;
+    const indiaGdpGrowth = ep.india_gdp_growth?.latest_actual;
+    const sharePct = ep.share_in_india_gdp_pct?.latest_actual;
+    const statePci = ep.state_pci?.latest_actual;
+    const indiaPci = ep.india_pci?.latest_actual;
+    const demos = ep.demographics || [];
+
     return `
-      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px">
         <div>
           <div class="finding-meta">
+            <span class="badge badge-verified">01 • ROLE IN INDIA'S ECONOMY</span>
             <span class="badge badge-pillar">${escapeHtml(st.state_code)} • FY ${escapeHtml(st.financial_year)}</span>
-            <span class="badge badge-verified">${dq.verified_tables ?? 0} / ${dq.total_tables ?? 0} Tables Verified</span>
-            <span class="badge badge-pillar">${escapeHtml(st.schema_version || "3ch")} layout</span>
+            <span class="badge badge-pillar">${escapeHtml(st.report_number || "CAG SFAR")}</span>
           </div>
-          <h2 style="margin:6px 0 2px; font-size:1.05rem">${escapeHtml(st.state_name)} — State Finances Audit Report</h2>
-          <p class="muted-note" style="margin:0">${escapeHtml(st.report_number || "CAG SFAR")} • ${st.total_pages || "—"} PDF pages • Consensus: ${dq.consensus_rate_pct ?? "—"}%</p>
+          <h2 style="margin:6px 0 3px; font-size:1.08rem">${escapeHtml(st.state_name)} — Economic Standing &amp; Fiscal Context</h2>
+          <p class="muted-note" style="margin:0">
+            ${sharePct !== null && sharePct !== undefined
+              ? `${escapeHtml(st.state_name)} contributes <strong>${sharePct}%</strong> of India's national GDP${statePci && indiaPci ? `, with per-capita income <strong>${ep.pci_multiple}×</strong> the All-India average.` : "."}`
+              : `Macroeconomic GSDP baseline from CAG SFAR (${escapeHtml(st.financial_year)}) before tracing Receipts, Spending, Borrowing, and Audit Recommendations.`}
+          </p>
         </div>
 
-        <div>
-          <h3 style="margin:0 0 8px; font-size:0.88rem; text-transform:uppercase; color:var(--ink-muted)">Report Chapter Structure (Click to Open PDF)</h3>
-          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:8px">
-            ${tocTop.map((t) => `
-              <button type="button" class="search-hit" style="margin:0; padding:8px 10px"
-                      data-open-pdf="${escapeHtml(st.report_id)}|${t.pdf_page || 1}" data-title="${escapeHtml(t.title)}">
-                <span style="font-size:0.8rem"><strong>${escapeHtml(t.section_code || "")}</strong> ${escapeHtml(t.title)}</span>
-                <span class="mono-id">p.${t.pdf_page || 1}</span>
-              </button>
-            `).join("") || `<p class="muted-note">No outline entries available.</p>`}
+        <div class="econ-metrics-grid">
+          <div class="econ-tile">
+            <div class="econ-tile-label">State Economy (GSDP)</div>
+            <div class="econ-tile-val">${formatFiscalValue(gsdpVal, "INR_crore")}</div>
+            <div class="econ-tile-sub">${gsdpGrowth !== null && gsdpGrowth !== undefined ? `Growth: ${formatSignedPct(gsdpGrowth)} YoY` : "Current Prices"}</div>
+          </div>
+
+          <div class="econ-tile">
+            <div class="econ-tile-label">Share in India's GDP</div>
+            <div class="econ-tile-val" style="color:var(--accent-hover)">${sharePct !== null && sharePct !== undefined ? `${sharePct}%` : "—"}</div>
+            <div class="econ-tile-sub">${ep.india_gdp?.latest_actual ? `India GDP: ${formatFiscalValue(ep.india_gdp.latest_actual, "INR_crore")}` : "National GDP share"}</div>
+          </div>
+
+          <div class="econ-tile">
+            <div class="econ-tile-label">Per Capita Income</div>
+            <div class="econ-tile-val">${formatFiscalValue(statePci, "INR")}</div>
+            <div class="econ-tile-sub">${indiaPci ? `India Avg: ${formatFiscalValue(indiaPci, "INR")} (${ep.pci_multiple}×)` : "Annual per person"}</div>
+          </div>
+
+          <div class="econ-tile">
+            <div class="econ-tile-label">Growth vs India Avg</div>
+            <div class="econ-tile-val">${gsdpGrowth !== null && gsdpGrowth !== undefined ? formatSignedPct(gsdpGrowth) : "—"}</div>
+            <div class="econ-tile-sub">${indiaGdpGrowth !== null && indiaGdpGrowth !== undefined ? `India GDP Growth: ${formatSignedPct(indiaGdpGrowth)}` : "Nominal GSDP growth"}</div>
           </div>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:8px; border-top:1px solid var(--border)">
-          <button type="button" class="btn btn-primary" data-open-pdf="${escapeHtml(st.report_id)}|1" data-title="${escapeHtml(st.state_name)} SFAR Cover">Open Source PDF Viewer</button>
-          <a class="btn btn-secondary" href="/api/reports/${encodeURIComponent(st.report_id)}/pdf" target="_blank" rel="noopener">Open Full PDF ↗</a>
-          <button type="button" class="btn btn-secondary" data-reset-all>Compare All Ingested States</button>
+        ${demos.length ? `
+          <div>
+            <div class="econ-tile-label" style="margin-bottom:5px">Socio-Demographic Profile vs All-India Average</div>
+            <div class="demo-grid">
+              ${demos.slice(0, 6).map((d) => `
+                <div class="demo-item">
+                  <div style="font-weight:650; color:var(--ink)">${escapeHtml(d.label)}</div>
+                  <div class="num" style="margin-top:2px">
+                    <strong style="color:var(--accent-hover)">${d.state_value}${escapeHtml(d.unit_hint)}</strong>
+                    ${d.india_value !== null && d.india_value !== undefined ? `<span class="muted-note"> vs India ${d.india_value}${escapeHtml(d.unit_hint)}</span>` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:8px; border-top:1px solid var(--border)">
+          <button type="button" class="btn btn-primary" data-jump-pillar="RECEIPTS">Trace Money In (Receipts) →</button>
+          <button type="button" class="btn btn-secondary" data-jump-pillar="FINDINGS">View Audit Findings &amp; Recs</button>
+          <a class="btn btn-ghost" href="/api/reports/${encodeURIComponent(st.report_id)}/pdf" target="_blank" rel="noopener">Full CAG Report PDF ↗</a>
+          <button type="button" class="btn btn-ghost" data-reset-all>← All States</button>
         </div>
       </div>
     `;
@@ -214,44 +422,44 @@ function renderExecutivePanelHtml(overview) {
 
   const states = overview.map_states || [];
   return `
-    <div class="card" style="display:flex; flex-direction:column; gap:14px">
+    <div class="card" style="display:flex; flex-direction:column; gap:12px">
       <div>
         <div class="finding-meta">
-          <span class="badge badge-pillar">ALL INGESTED STATES (${states.length})</span>
-          <span class="badge badge-verified">SFAR-Only Grounded</span>
+          <span class="badge badge-verified">01 • NATIONAL ECONOMIC CONTEXT</span>
+          <span class="badge badge-pillar">${states.length} States Available</span>
         </div>
-        <h2 style="margin:6px 0 2px; font-size:1.02rem">Multi-State SFAR Comparison Matrix</h2>
+        <h2 style="margin:6px 0 2px; font-size:1.05rem">State Economies &amp; Fiscal Standing Across India</h2>
         <p class="muted-note" style="margin:0">
-          Click any state or map region to filter; click PDF to inspect exact source.
+          Select any state from the map or table below to enter its complete end-to-end fiscal lifecycle, from Economic Footprint to CAG Audit Recommendations.
         </p>
       </div>
 
       ${buildSortableTableHtml({
         id: "overview-states-matrix",
-        caption: "Ingested SFAR states summary",
+        caption: "State economies and fiscal summary",
         columns: [
           { label: "State", sortable: true },
           { label: "FY", sortable: true },
-          { label: "GSDP (₹ Cr)", sortable: true, numeric: true },
+          { label: "Economy (GSDP)", sortable: true, numeric: true },
+          { label: "India GDP %", sortable: true, numeric: true },
           { label: "Rev. Receipts", sortable: true, numeric: true },
           { label: "Fiscal Deficit %", sortable: true, numeric: true },
-          { label: "Verified Tables", sortable: true, numeric: true },
-          { label: "Findings", sortable: true, numeric: true },
+          { label: "Recs / Findings", sortable: true, numeric: true },
         ],
         rowsHtml: states.map((s) => `
           <tr>
             <td>
               <button type="button" class="link-btn" data-select-state="${escapeHtml(s.state_code)}">
-                <strong>${escapeHtml(s.state_name)}</strong> (${escapeHtml(s.state_code)})
+                <strong>${escapeHtml(s.state_name)}</strong> (${escapeHtml(s.state_code)}) →
               </button>
-              <div class="mono-id">${escapeHtml(s.report_number || "")} • <button type="button" class="link-btn" style="font-size:0.72rem" data-open-pdf="${escapeHtml(s.report_id)}|1" data-title="${escapeHtml(s.state_name)} SFAR">PDF</button></div>
+              <div class="mono-id">${escapeHtml(s.report_number || "")}</div>
             </td>
             <td>${escapeHtml(s.financial_year)}</td>
             <td class="num-cell" data-sort-num="${s.metrics?.gsdp ?? ""}">${formatFiscalValue(s.metrics?.gsdp, "INR_crore")}</td>
+            <td class="num-cell" data-sort-num="${s.metrics?.share_in_india_gdp_pct ?? ""}">${s.metrics?.share_in_india_gdp_pct !== null && s.metrics?.share_in_india_gdp_pct !== undefined ? `${s.metrics.share_in_india_gdp_pct}%` : "—"}</td>
             <td class="num-cell" data-sort-num="${s.metrics?.revenue_receipts ?? ""}">${formatFiscalValue(s.metrics?.revenue_receipts, "INR_crore")}</td>
             <td class="num-cell" data-sort-num="${s.metrics?.fiscal_deficit_gsdp_pct ?? ""}">${formatFiscalValue(s.metrics?.fiscal_deficit_gsdp_pct, "percent")}</td>
-            <td class="num-cell" data-sort-num="${s.verified_tables}">${s.verified_tables} / ${s.total_tables}</td>
-            <td class="num-cell" data-sort-num="${s.findings_count}">${s.findings_count}</td>
+            <td class="num-cell" data-sort-num="${s.findings_count}">${s.recommendations_count ?? 0} Recs • ${s.findings_count}</td>
           </tr>
         `).join(""),
       })}
@@ -266,6 +474,9 @@ async function renderOverviewView() {
     return;
   }
 
+  const recsPreview = overview.recent_recommendations || [];
+  const findingsPreview = overview.recent_findings || [];
+
   viewContainer.innerHTML = `
     <div class="hero-grid">
       <div id="india-map-panel" class="card"></div>
@@ -273,40 +484,39 @@ async function renderOverviewView() {
     </div>
 
     <div class="section-header">
-      <h2 class="section-title">Statistical Charts &amp; Fiscal Trends</h2>
+      <div>
+        <h2 class="section-title">State Fiscal Lifecycle — Step-by-Step Flow</h2>
+        <p class="section-subtitle">Follow finances from Economic Base → Money In → Money Out → Deficit &amp; Debt → CAG Audit Verdict</p>
+      </div>
+    </div>
+    ${renderLifecycleStepperHtml(overview)}
+
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Visual Fiscal Analytics (${overview.selected_state ? escapeHtml(overview.selected_state.state_name) : "Cross-State"})</h2>
+        <p class="section-subtitle">Hover data points for exact printed figures; click any legend or bar to inspect trend, formula &amp; audit findings</p>
+      </div>
     </div>
     <div id="overview-charts-grid" class="charts-grid"></div>
 
     <div class="section-header">
-      <h2 class="section-title">Headline Aggregates (${overview.selected_state ? escapeHtml(overview.selected_state.state_name) : "Cross-State"})</h2>
-      <button type="button" class="btn btn-secondary" data-jump-pillar="EXPLORER">All Tables &amp; Ledger →</button>
-    </div>
-    <div class="kpi-grid-wrap">
-      <div class="kpi-grid">
-        ${overview.kpi_cards.map(renderKpiCardHtml).join("")}
+      <div>
+        <h2 class="section-title">Top-to-Leaf Fiscal Breakdown (Level 1 → Sub-Components)</h2>
+        <p class="section-subtitle">Expand any top-level head to trace its exact sub-components and click Analysis for full history &amp; proof</p>
       </div>
     </div>
+    ${renderHierarchyTreeHtml(overview.hierarchy_tree)}
 
     <div class="section-header">
-      <h2 class="section-title">SFAR Pillars</h2>
+      <div>
+        <h2 class="section-title">CAG Audit Recommendations &amp; Key Findings</h2>
+        <p class="section-subtitle">Actionable reforms and irregularities flagged by the Comptroller and Auditor General</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-jump-pillar="FINDINGS">All Recommendations &amp; Findings →</button>
     </div>
-    <div class="pillar-cards-grid">
-      ${overview.pillar_summary.map((p) => `
-        <button type="button" class="pillar-summary-card" data-jump-pillar="${escapeHtml(p.id)}">
-          <div style="display:flex; justify-content:space-between; width:100%; align-items:center">
-            <strong>${escapeHtml(p.label)}</strong>
-            <span class="badge badge-pillar">${p.mapped_indicators_count} KPIs</span>
-          </div>
-          <p class="muted-note" style="margin:0; font-size:0.8rem">${escapeHtml(p.description)}</p>
-          <div class="pillar-stats-row">
-            <span>${p.tables_count} Tables</span>
-            <span>•</span>
-            <span>${p.findings_count} Findings</span>
-            <span>•</span>
-            <span>${p.recommendations_count} Recs</span>
-          </div>
-        </button>
-      `).join("")}
+    <div class="findings-grid">
+      ${recsPreview.slice(0, 3).map(renderRecCardHtml).join("")}
+      ${findingsPreview.slice(0, 3).map(renderFindingCardHtml).join("")}
     </div>
   `;
 
@@ -328,6 +538,33 @@ async function renderOverviewView() {
 
   const chartsGrid = document.getElementById("overview-charts-grid");
   const charts = overview.charts || {};
+  if (charts.economy_growth_benchmark) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderMultiLineChart(slot, {
+      ...charts.economy_growth_benchmark,
+      caption: "Comparing State economic growth rate against India's national GDP growth.",
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
+  if (charts.pci_benchmark) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderMultiLineChart(slot, {
+      ...charts.pci_benchmark,
+      caption: "Per Capita Income trajectory benchmarked against the All-India average.",
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
+  if (charts.state_economy_comparison) {
+    const slot = document.createElement("div");
+    chartsGrid.appendChild(slot);
+    renderHorizontalBarChart(slot, {
+      ...charts.state_economy_comparison,
+      caption: "Gross State Domestic Product (GSDP) scale comparison across states (₹ Crore).",
+      onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
+    });
+  }
   if (charts.fiscal_trajectory) {
     const slot = document.createElement("div");
     chartsGrid.appendChild(slot);
@@ -398,14 +635,14 @@ async function renderOverviewView() {
       onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
     });
   }
-  if (charts.pillar_activity) {
+  if (charts.lifecycle_audit_summary) {
     const slot = document.createElement("div");
     chartsGrid.appendChild(slot);
     renderGroupedBarChart(slot, {
-      title: charts.pillar_activity.title,
-      caption: "Number of extracted tables, CAG findings, and mapped KPIs per pillar.",
-      categories: charts.pillar_activity.categories,
-      series: charts.pillar_activity.series,
+      title: charts.lifecycle_audit_summary.title,
+      caption: "Distribution of CAG Audit Observations & Recommendations across each stage of public finance.",
+      categories: charts.lifecycle_audit_summary.categories,
+      series: charts.lifecycle_audit_summary.series,
       unit: "count",
     });
   }
@@ -420,101 +657,46 @@ async function renderPillarView(pillarId) {
   const data = await api.getPillar(pillarId, store.stateCode, store.fy);
   const p = data.pillar;
   const pc = data.pillar_charts || {};
+  const lc = LIFECYCLE_WHY[pillarId] || { step: "Fiscal Stage", question: p.description, prev: "OVERVIEW", next: "FINDINGS" };
 
   viewContainer.innerHTML = `
-    <div class="card" style="margin-bottom:18px">
-      <div class="finding-meta">
-        <span class="badge badge-pillar">${escapeHtml(p.id)}</span>
-        <span class="badge badge-verified">${data.indicators.length} Canonical Indicators Extracted</span>
-        <span class="badge badge-pillar">${data.tables.length} SFAR Tables</span>
-        <span class="badge badge-pillar">${data.findings.length} Findings • ${data.recommendations.length} Recs</span>
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px">
+        <div>
+          <div class="finding-meta">
+            <span class="badge badge-verified">${escapeHtml(lc.step)}</span>
+            <span class="badge badge-pillar">${data.indicators.length} Indicators</span>
+            <span class="badge badge-pillar">${data.recommendations.length} Recommendations</span>
+            <span class="badge badge-pillar">${data.findings.length} Audit Findings</span>
+          </div>
+          <h1 style="margin:6px 0 3px; font-size:1.12rem">${escapeHtml(p.label)}</h1>
+          <p class="muted-note" style="margin:0">${escapeHtml(lc.question)}</p>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap">
+          ${lc.prev ? `<button type="button" class="btn btn-secondary" data-jump-pillar="${escapeHtml(lc.prev)}">← Previous Stage</button>` : ""}
+          ${lc.next ? `<button type="button" class="btn btn-primary" data-jump-pillar="${escapeHtml(lc.next)}">Next Stage →</button>` : ""}
+        </div>
       </div>
-      <h1 style="margin:6px 0 2px; font-size:1.06rem">${escapeHtml(p.label)}</h1>
-      <p class="muted-note" style="margin:0">${escapeHtml(p.description)}</p>
     </div>
 
     <div class="section-header">
-      <h2 class="section-title">Statistical Charts (${escapeHtml(p.label)})</h2>
+      <h2 class="section-title">Statistical Visuals (${escapeHtml(p.short_label)})</h2>
     </div>
     <div id="pillar-charts-grid" class="charts-grid" style="margin-bottom:14px"></div>
 
     <div class="section-header">
-      <h2 class="section-title">Top-to-Leaf Indicators (${data.indicators.length})</h2>
-    </div>
-    <div class="kpi-grid-wrap">
-      <div class="kpi-grid">
-        ${data.indicators.map((ind) => {
-          const primaryObs = ind.observations[0];
-          const cardObj = {
-            indicator_id: ind.indicator_id,
-            canonical_name: `${"↳ ".repeat(Math.max(0, ind.hierarchy_level - 1))}${ind.canonical_name}`,
-            unit: ind.unit,
-            plain_english_summary: ind.plain_english_summary,
-            primary_value: ind.observations.length === 1 ? primaryObs.latest_actual : null,
-            yoy_pct: ind.observations.length === 1 ? primaryObs.yoy_pct : null,
-            pct_of_gsdp: ind.observations.length === 1 ? primaryObs.pct_of_gsdp : null,
-            pct_of_be: ind.observations.length === 1 ? primaryObs.pct_of_be : null,
-            validation_status: primaryObs?.validation_status || "verified",
-            sparkline: ind.observations.length === 1
-              ? (primaryObs.series || []).filter((s) => s.stage === "Actuals").map((s) => ({ fy: s.fy, value: s.value }))
-              : [],
-            state_comparisons: ind.observations.length > 1
-              ? ind.observations.map((o) => ({
-                  state_code: o.state_code,
-                  report_id: o.report_id,
-                  value: o.latest_actual,
-                  pdf_page: o.pdf_page,
-                  printed_page: o.printed_page,
-                  bbox: o.bbox,
-                }))
-              : [],
-            provenance: primaryObs,
-          };
-          return renderKpiCardHtml(cardObj);
-        }).join("") || `<p class="muted-note">No canonical summary rows matched for this pillar; explore full extracted tables and PDF charts below.</p>`}
+      <div>
+        <h2 class="section-title">Top-to-Leaf Component Breakdown</h2>
+        <p class="section-subtitle">Click any row's Analysis button to inspect formula, trends, audit findings, and exact CAG PDF proof</p>
       </div>
     </div>
-
-    <div class="section-header">
-      <h2 class="section-title">Extracted SFAR Source Tables (${data.tables.length})</h2>
-    </div>
-    <div class="card">
-      ${buildSortableTableHtml({
-        id: "pillar-tables-list",
-        caption: `${p.label} extracted tables`,
-        columns: [
-          { label: "State", sortable: true },
-          { label: "Table ID", sortable: true },
-          { label: "Caption", sortable: true },
-          { label: "Pages", sortable: true },
-          { label: "Unit", sortable: true },
-          { label: "Status", sortable: true },
-          { label: "Rows", sortable: true, numeric: true },
-          { label: "Actions", sortable: false },
-        ],
-        rowsHtml: data.tables.map((t) => `
-          <tr>
-            <td><strong>${escapeHtml(t.state_name)}</strong></td>
-            <td class="mono-id">${escapeHtml(t.table_id_printed || "—")}</td>
-            <td>${escapeHtml(t.caption)}</td>
-            <td class="mono-id">PDF ${(t.pdf_pages || []).join(",")}</td>
-            <td>${escapeHtml(unitLabel(t.unit_as_printed))}</td>
-            <td><span class="badge ${isPassedStatus(t.validation_status) ? "badge-verified" : "badge-quarantined"}">${escapeHtml(formatStatusLabel(t.validation_status))}</span></td>
-            <td class="num-cell" data-sort-num="${t.row_count}">${t.row_count}</td>
-            <td style="white-space:nowrap">
-              <button type="button" class="link-btn" data-open-table="${escapeHtml(t.table_uid)}">Inspect Ledger</button>
-              •
-              <button type="button" class="link-btn" data-open-pdf="${escapeHtml(t.report_id)}|${t.pdf_pages?.[0] || 1}" data-bbox='${escapeHtml(JSON.stringify(t.bbox || null))}' data-title="${escapeHtml(t.caption)}">PDF</button>
-            </td>
-          </tr>
-        `).join(""),
-      })}
-    </div>
+    ${renderHierarchyTreeHtml(data.hierarchy_tree, `No hierarchical indicators available for ${p.label} in current selection.`)}
 
     ${data.recommendations?.length ? `
       <div class="section-header">
         <div>
-          <h2 class="section-title">Audit Recommendations (${data.recommendations.length})</h2>
+          <h2 class="section-title">CAG Recommendations (${data.recommendations.length})</h2>
+          <p class="section-subtitle">Actionable fiscal &amp; governance reforms recommended in this stage</p>
         </div>
       </div>
       <div class="findings-grid">
@@ -523,7 +705,9 @@ async function renderPillarView(pillarId) {
     ` : ""}
 
     <div class="section-header">
-      <h2 class="section-title">CAG Audit Findings (${data.findings.length})</h2>
+      <div>
+        <h2 class="section-title">Audit Findings &amp; Government Replies (${data.findings.length})</h2>
+      </div>
     </div>
     <div class="findings-grid">
       ${data.findings.map(renderFindingCardHtml).join("") || `<p class="muted-note">No findings categorized under ${escapeHtml(p.label)}.</p>`}
@@ -567,7 +751,7 @@ async function renderPillarView(pillarId) {
     chartWrap.appendChild(slot);
     renderHorizontalBarChart(slot, {
       ...pc.ratio_comparison,
-      caption: "Percentage & ratio indicators extracted directly from SFAR tables.",
+      caption: "Key fiscal ratios & shares (%) benchmarked directly from SFAR data.",
       onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
     });
   }
@@ -586,29 +770,28 @@ async function renderPillarView(pillarId) {
       onSelectIndicator: (iid) => dialogs.openIndicatorDrawer(iid),
     });
   }
-  if (pc.coverage_breakdown?.categories?.length) {
+  if (pc.audit_verdict_chart?.categories?.length) {
     const slot = document.createElement("div");
     chartWrap.appendChild(slot);
-    renderGroupedBarChart(slot, {
-      ...pc.coverage_breakdown,
-      caption: "Extracted tables machine-checked vs quarantined for audit review by report chapter.",
+    renderHorizontalBarChart(slot, {
+      ...pc.audit_verdict_chart,
+      caption: "Where CAG raised audit observations vs noted fiscal good practices.",
     });
   }
 
-  const tblEl = viewContainer.querySelector("#pillar-tables-list");
-  if (tblEl) attachTableSort(tblEl);
   wireCommonInteractiveTriggers(viewContainer);
 }
 
 function renderRecCardHtml(rec) {
   const pdfPage = rec.provenance?.pdf_page || 1;
+  const sourceBadge = rec.rec_source === "chapter_end" ? "Chapter Recommendation" : "Audit Recommendation";
   return `
     <article class="card finding-card">
       <div class="finding-meta">
         <span class="badge badge-pillar">${escapeHtml(rec.state_name)} • Ch.${escapeHtml(rec.chapter_no)}</span>
-        <span class="badge ${rec.rec_source === "chapter_end" ? "badge-verified" : "badge-mixed"}">${escapeHtml(rec.rec_source)}</span>
+        <span class="badge ${rec.rec_source === "chapter_end" ? "badge-verified" : "badge-alert"}">${sourceBadge}</span>
       </div>
-      <p style="margin:0; font-size:0.86rem">${escapeHtml(rec.rec_text)}</p>
+      <p style="margin:0; font-size:0.86rem; line-height:1.45">${escapeHtml(rec.rec_text)}</p>
       <div class="chip-row">
         ${(rec.linked_indicators || []).map((iid) => `<button type="button" class="chip-btn" data-open-ind="${escapeHtml(iid)}">${escapeHtml(iid.replace("SFAR.", ""))}</button>`).join("")}
         ${rec.report_id ? `<button type="button" class="chip-btn" data-open-pdf="${escapeHtml(rec.report_id)}|${pdfPage}" data-bbox='${escapeHtml(JSON.stringify(rec.provenance?.bbox || null))}' data-title="Recommendation Ch.${escapeHtml(rec.chapter_no)}">Open PDF p.${pdfPage}</button>` : ""}
@@ -652,8 +835,9 @@ async function renderFindingsView() {
   viewContainer.innerHTML = `
     <div class="card" style="margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center">
       <div>
-        <h1 style="margin:0; font-size:1.3rem">CAG Audit Findings &amp; Recommendations</h1>
-        <p class="muted-note" style="margin:2px 0 0">${fRes.count} Audit Findings &amp; ${rRes.count} Recommendations extracted from selected SFAR report(s).</p>
+        <span class="badge badge-verified">Stage 07 • Audit Verdict</span>
+        <h1 style="margin:4px 0 0; font-size:1.15rem">CAG Audit Findings &amp; Formal Recommendations</h1>
+        <p class="muted-note" style="margin:2px 0 0">${rRes.count} Recommendations &amp; ${fRes.count} Audit Observations across the selected state report(s).</p>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
         <search><input id="findings-local-filter" type="search" placeholder="Filter findings text…" style="padding:7px 12px; border:1px solid var(--border-strong); border-radius:8px; background:var(--surface-alt); color:var(--ink)" /></search>
@@ -733,167 +917,6 @@ async function renderFindingsView() {
   wireCommonInteractiveTriggers(viewContainer);
 }
 
-async function renderExplorerView() {
-  const exp = await api.getExplorer(store.stateCode, store.fy);
-
-  viewContainer.innerHTML = `
-    <div class="card" style="margin-bottom:12px">
-      <div class="finding-meta">
-        <span class="badge badge-pillar">${exp.reports.length} Report(s)</span>
-        <span class="badge badge-verified">${exp.tables.length} Tables</span>
-        <span class="badge badge-pillar">${exp.math_rules.length} Math Rules</span>
-      </div>
-      <h1 style="margin:6px 0 2px; font-size:1.06rem">All SFAR Tables &amp; PDF Provenance</h1>
-    </div>
-
-    <div class="section-header">
-      <h2 class="section-title">Verification &amp; KPI Coverage Visual</h2>
-    </div>
-    <div id="explorer-charts-grid" class="charts-grid" style="margin-bottom:14px"></div>
-
-    <div class="section-header">
-      <h2 class="section-title">Extraction Quality Scorecard</h2>
-    </div>
-    <div class="kpi-grid" style="margin-bottom:14px">
-      ${exp.reports.map((rep) => `
-        <article class="card">
-          <div class="finding-meta">
-            <span class="badge badge-pillar">${escapeHtml(rep.state_code)} • FY ${escapeHtml(rep.financial_year)}</span>
-            <span class="badge badge-verified">${rep.validation_summary?.consensus_rate_pct ?? 0}% Consensus</span>
-          </div>
-          <h3 style="margin:6px 0 3px; font-size:0.92rem">${escapeHtml(rep.state_name)} (${escapeHtml(rep.report_number || rep.report_id)})</h3>
-          <div class="mono-id">
-            Verified: ${rep.validation_summary?.verified_tables ?? 0} / ${rep.validation_summary?.total_tables ?? 0}
-            • Math Pass: ${rep.validation_summary?.math_pass_rate_pct ?? 0}%
-            • KPIs: ${rep.mapped_indicators_count}
-          </div>
-          <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap">
-            <button type="button" class="btn btn-primary" data-open-pdf="${escapeHtml(rep.report_id)}|1" data-title="${escapeHtml(rep.state_name)} SFAR">Browse PDF</button>
-            <a class="btn btn-secondary" href="/api/reports/${encodeURIComponent(rep.report_id)}/pdf" target="_blank" rel="noopener">Open Full PDF ↗</a>
-          </div>
-        </article>
-      `).join("")}
-    </div>
-
-    <div class="section-header">
-      <h2 class="section-title">Extracted Tables (${exp.tables.length})</h2>
-      <search>
-        <input id="explorer-table-filter" type="search" placeholder="Filter by table ID, caption, or chapter…" style="padding:6px 10px; min-width:240px; border:1px solid var(--border-strong); border-radius:6px; background:var(--surface-alt); color:var(--ink)" />
-      </search>
-    </div>
-    <div id="explorer-tables-wrap" class="card" style="margin-bottom:14px"></div>
-
-    ${exp.crosswalk?.length ? `
-      <div class="section-header">
-        <h2 class="section-title">3-Chapter (Modern) ↔ 5-Chapter (Legacy) Structural Crosswalk</h2>
-      </div>
-      <div class="card">
-        ${buildSortableTableHtml({
-          id: "explorer-crosswalk-table",
-          caption: "3-Chapter vs 5-Chapter SFAR crosswalk",
-          columns: [
-            { label: "Topic / Pillar", sortable: true },
-            { label: "3-Chapter Layout", sortable: true },
-            { label: "5-Chapter Legacy", sortable: true },
-          ],
-          rowsHtml: exp.crosswalk.map((cw) => `
-            <tr>
-              <td><strong>${escapeHtml(cw.topic || cw.pillar || cw[Object.keys(cw)[0]])}</strong></td>
-              <td>${escapeHtml(cw.modern_3ch_section || cw[Object.keys(cw)[1]] || "—")}</td>
-              <td>${escapeHtml(cw.legacy_5ch_section || cw[Object.keys(cw)[2]] || "—")}</td>
-            </tr>
-          `).join(""),
-        })}
-      </div>
-    ` : ""}
-  `;
-
-  const wrap = document.getElementById("explorer-tables-wrap");
-  const filterInput = document.getElementById("explorer-table-filter");
-
-  const renderTbls = (q = "") => {
-    const low = q.trim().toLowerCase();
-    const list = low
-      ? exp.tables.filter((t) =>
-          `${t.state_name} ${t.table_id_printed || ""} ${t.caption} ${t.pillar} ch.${t.chapter_no || ""}`.toLowerCase().includes(low)
-        )
-      : exp.tables;
-
-    wrap.innerHTML = buildSortableTableHtml({
-      id: "explorer-all-tables-grid",
-      caption: "All extracted SFAR tables",
-      columns: [
-        { label: "State", sortable: true },
-        { label: "Pillar", sortable: true },
-        { label: "Ch.", sortable: true },
-        { label: "Table ID", sortable: true },
-        { label: "Caption", sortable: true },
-        { label: "PDF Page", sortable: true },
-        { label: "Status", sortable: true },
-        { label: "Rows", sortable: true, numeric: true },
-        { label: "Open", sortable: false },
-      ],
-      rowsHtml: list.map((t) => `
-        <tr>
-          <td><strong>${escapeHtml(t.state_code)}</strong></td>
-          <td><span class="badge badge-pillar">${escapeHtml(t.pillar)}</span></td>
-          <td>${escapeHtml(t.chapter_no || "App")}</td>
-          <td class="mono-id">${escapeHtml(t.table_id_printed || "—")}</td>
-          <td>${escapeHtml(t.caption)}</td>
-          <td class="mono-id">p.${(t.pdf_pages || [1])[0]}</td>
-          <td><span class="badge ${t.validation_status === "verified" ? "badge-verified" : "badge-quarantined"}">${escapeHtml(t.validation_status)}</span></td>
-          <td class="num-cell" data-sort-num="${t.row_count}">${t.row_count}</td>
-          <td style="white-space:nowrap">
-            <button type="button" class="link-btn" data-open-table="${escapeHtml(t.table_uid)}">Ledger</button>
-            •
-            <button type="button" class="link-btn" data-open-pdf="${escapeHtml(t.report_id)}|${t.pdf_pages?.[0] || 1}" data-bbox='${escapeHtml(JSON.stringify(t.bbox || null))}' data-title="${escapeHtml(t.caption)}">PDF</button>
-          </td>
-        </tr>
-      `).join(""),
-    });
-
-    const tbl = wrap.querySelector("#explorer-all-tables-grid");
-    if (tbl) attachTableSort(tbl);
-    wireCommonInteractiveTriggers(wrap);
-  };
-
-  const expCharts = document.getElementById("explorer-charts-grid");
-  if (exp.reports.length) {
-    const s1 = document.createElement("div");
-    expCharts.appendChild(s1);
-    renderGroupedBarChart(s1, {
-      title: "Table Extraction & Verification Volume by State",
-      caption: "Machine-checked vs quarantined tables extracted from SFAR PDFs.",
-      categories: exp.reports.map((rep) => `${rep.state_code} (${rep.financial_year})`),
-      series: [
-        { indicator_id: "", label: "Machine Checked", values: exp.reports.map((rep) => rep.validation_summary?.verified_tables ?? 0) },
-        { indicator_id: "", label: "Quarantined", values: exp.reports.map((rep) => (rep.validation_summary?.total_tables ?? 0) - (rep.validation_summary?.verified_tables ?? 0)) },
-        { indicator_id: "", label: "Mapped KPIs", values: exp.reports.map((rep) => rep.mapped_indicators_count ?? 0) },
-      ],
-      unit: "count",
-    });
-
-    const s2 = document.createElement("div");
-    expCharts.appendChild(s2);
-    renderHorizontalBarChart(s2, {
-      title: "Parser Consensus & Math Pass Rates (%)",
-      caption: "Dual-parser structural agreement & arithmetic verification scores.",
-      categories: exp.reports.map((rep) => rep.state_name),
-      series: [
-        { indicator_id: "", label: "Spatial Consensus %", values: exp.reports.map((rep) => rep.validation_summary?.consensus_rate_pct ?? 0) },
-        { indicator_id: "", label: "Math Rule Pass %", values: exp.reports.map((rep) => rep.validation_summary?.math_pass_rate_pct ?? 0) },
-      ],
-      unit: "percent",
-    });
-  }
-
-  renderTbls("");
-  filterInput.addEventListener("input", () => renderTbls(filterInput.value));
-  const cwTbl = viewContainer.querySelector("#explorer-crosswalk-table");
-  if (cwTbl) attachTableSort(cwTbl);
-  wireCommonInteractiveTriggers(viewContainer);
-}
-
 function wireCommonInteractiveTriggers(rootEl) {
   rootEl.querySelectorAll("[data-open-ind]").forEach((btn) => {
     btn.addEventListener("click", () => dialogs.openIndicatorDrawer(btn.dataset.openInd));
@@ -936,8 +959,6 @@ async function renderCurrentView() {
       await renderOverviewView();
     } else if (store.activeView === "FINDINGS") {
       await renderFindingsView();
-    } else if (store.activeView === "EXPLORER") {
-      await renderExplorerView();
     } else {
       await renderPillarView(store.activeView);
     }

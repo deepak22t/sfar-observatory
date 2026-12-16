@@ -78,7 +78,7 @@ def parse_fy_token(text: str) -> Optional[str]:
     """Extract canonical 'YYYY-YY' FY string from a token/cell without regex."""
     norm = text.replace("–", "-").replace("—", "-").strip()
     for part in norm.split():
-        clean = part.strip(".,;:()[]{}")
+        clean = part.strip(".,;:()[]{}+*$#@")
         if len(clean) == 7 and clean[4] == "-" and clean[:4].isdigit() and clean[5:].isdigit():
             y1 = int(clean[:4])
             y2 = int(clean[5:])
@@ -511,9 +511,20 @@ def reconstruct_table(
                     merged_label = f"{merged_label} {nxt_line}".strip()
                 i += 1
 
-        # Also clean common single-char PDF split on 'E Pxpenditure...'
+        # Also clean common single-char PDF split artifacts ('E Pxpenditure', 'G DP', 'G SDP', 'G SVA', 'P er capita')
         if merged_label.startswith("E Pxpenditure"):
             merged_label = "Expenditure" + merged_label[len("E Pxpenditure"):]
+        for broken, fixed in (
+            ("G DP", "GDP"),
+            ("G VA", "GVA"),
+            ("G SDP", "GSDP"),
+            ("G SVA", "GSVA"),
+            ("P er capita", "Per capita"),
+            ("G y rowth", "Growth"),
+            ("G p rowth", "Growth"),
+        ):
+            if broken in merged_label:
+                merged_label = merged_label.replace(broken, fixed)
 
         # Track section subheader if row has zero numeric values
         if not numeric_cells and merged_label:
@@ -647,6 +658,14 @@ def extract_indicator_observations(
             if not match:
                 continue
             ind_id = match["indicator_id"]
+            row_low = row["label"].lower()
+            if ind_id in {"SFAR.MACRO.GSDP_GROWTH", "SFAR.MACRO.INDIA_GDP_GROWTH"}:
+                if "gsdp" not in row_low and "gsva" not in row_low and "gdp" not in row_low and "gsdp" not in caption_low and "gdp" not in caption_low:
+                    continue
+            if ind_id == "SFAR.MACRO.GSDP_SHARE_INDIA_PCT" and "gsdp" not in row_low and "gdp" not in row_low:
+                continue
+            if ind_id in {"SFAR.MACRO.PCI", "SFAR.MACRO.INDIA_PCI"} and "capita" not in row_low and "pci" not in row_low:
+                continue
             ind_meta = catalogue.indicators.get(ind_id, {})
             canonical_unit = ind_meta.get("unit", "INR_crore")
             if skip_inr_only and canonical_unit == "INR_crore":
@@ -870,7 +889,113 @@ def extract_indicator_observations(
     if gsdp_obs and gsdp_obs.latest_actual and gsdp_obs.latest_actual > 0:
         gsdp_val = gsdp_obs.latest_actual
         for ind_id, obs in best_by_indicator.items():
-            if ind_id != "SFAR.MACRO.GSDP" and obs.pct_of_gsdp is None and obs.unit == "INR_crore" and obs.latest_actual is not None:
+            if ind_id not in {"SFAR.MACRO.GSDP", "SFAR.MACRO.INDIA_GDP"} and obs.pct_of_gsdp is None and obs.unit == "INR_crore" and obs.latest_actual is not None:
                 obs.pct_of_gsdp = round((obs.latest_actual / gsdp_val) * 100.0, 2)
+
+    # Helper to derive YoY % growth series when only the level indicator (e.g. GSDP or India GDP) was extracted
+    def _derive_yoy_growth(source_id: str, target_id: str) -> None:
+        if target_id in best_by_indicator or source_id not in best_by_indicator:
+            return
+        src = best_by_indicator[source_id]
+        pts = sorted([s for s in src.series if s["stage"] == "Actuals"], key=lambda x: x["fy"])
+        if len(pts) < 2:
+            return
+        g_series = []
+        for idx in range(1, len(pts)):
+            prev_v, cur_v = pts[idx - 1]["value"], pts[idx]["value"]
+            if prev_v and prev_v > 0:
+                g_series.append({
+                    "fy": pts[idx]["fy"],
+                    "stage": "Actuals",
+                    "value": round(((cur_v - prev_v) / prev_v) * 100.0, 2),
+                    "col_label": pts[idx]["fy"],
+                    "bbox": src.bbox,
+                })
+        if not g_series:
+            return
+        cat_row = catalogue.indicators.get(target_id, {})
+        best_by_indicator[target_id] = IndicatorObservation(
+            report_id=src.report_id,
+            state_code=src.state_code,
+            state_or_ut=src.state_or_ut,
+            financial_year=src.financial_year,
+            indicator_id=target_id,
+            canonical_name=cat_row.get("canonical_name", target_id),
+            pillar=cat_row.get("pillar", "OVERVIEW"),
+            unit="percent",
+            unit_as_printed="percent",
+            raw_label=f"Derived YoY from {src.raw_label}",
+            match_method="derived_yoy",
+            confidence=0.95,
+            validation_status=src.validation_status,
+            table_uid=src.table_uid,
+            table_id_printed=src.table_id_printed,
+            caption=src.caption,
+            chapter_no=src.chapter_no,
+            section_no=src.section_no,
+            pdf_page=src.pdf_page,
+            printed_page=src.printed_page,
+            bbox=src.bbox,
+            source_line=src.source_line,
+            footnotes=src.footnotes,
+            series=g_series,
+            latest_actual=g_series[-1]["value"],
+            prev_actual=g_series[-2]["value"] if len(g_series) >= 2 else None,
+            score=src.score - 1.0,
+        )
+
+    _derive_yoy_growth("SFAR.MACRO.GSDP", "SFAR.MACRO.GSDP_GROWTH")
+    _derive_yoy_growth("SFAR.MACRO.INDIA_GDP", "SFAR.MACRO.INDIA_GDP_GROWTH")
+
+    # Derive State Share in India's GDP (%) = GSDP / India GDP * 100
+    india_obs = best_by_indicator.get("SFAR.MACRO.INDIA_GDP")
+    if gsdp_obs and india_obs and "SFAR.MACRO.GSDP_SHARE_INDIA_PCT" not in best_by_indicator:
+        g_map = {s["fy"]: s["value"] for s in gsdp_obs.series if s["stage"] == "Actuals"}
+        i_map = {s["fy"]: s["value"] for s in india_obs.series if s["stage"] == "Actuals"}
+        common_fys = sorted(set(g_map.keys()) & set(i_map.keys()))
+        share_series = [
+            {
+                "fy": fy_k,
+                "stage": "Actuals",
+                "value": round((g_map[fy_k] / i_map[fy_k]) * 100.0, 2),
+                "col_label": fy_k,
+                "bbox": gsdp_obs.bbox,
+            }
+            for fy_k in common_fys
+            if i_map[fy_k] and i_map[fy_k] > 0
+        ]
+        if share_series or (gsdp_obs.latest_actual and india_obs.latest_actual and india_obs.latest_actual > 0):
+            latest_share = share_series[-1]["value"] if share_series else round((gsdp_obs.latest_actual / india_obs.latest_actual) * 100.0, 2)
+            prev_share = share_series[-2]["value"] if len(share_series) >= 2 else None
+            cat_row = catalogue.indicators.get("SFAR.MACRO.GSDP_SHARE_INDIA_PCT", {})
+            best_by_indicator["SFAR.MACRO.GSDP_SHARE_INDIA_PCT"] = IndicatorObservation(
+                report_id=gsdp_obs.report_id,
+                state_code=gsdp_obs.state_code,
+                state_or_ut=gsdp_obs.state_or_ut,
+                financial_year=gsdp_obs.financial_year,
+                indicator_id="SFAR.MACRO.GSDP_SHARE_INDIA_PCT",
+                canonical_name=cat_row.get("canonical_name", "State Share in India's GDP (%)"),
+                pillar="OVERVIEW",
+                unit="percent",
+                unit_as_printed="percent",
+                raw_label="GSDP / India GDP",
+                match_method="derived_ratio",
+                confidence=0.98,
+                validation_status=gsdp_obs.validation_status,
+                table_uid=india_obs.table_uid,
+                table_id_printed=india_obs.table_id_printed,
+                caption=india_obs.caption,
+                chapter_no=india_obs.chapter_no,
+                section_no=india_obs.section_no,
+                pdf_page=india_obs.pdf_page,
+                printed_page=india_obs.printed_page,
+                bbox=india_obs.bbox,
+                source_line=india_obs.source_line,
+                footnotes=india_obs.footnotes,
+                series=share_series,
+                latest_actual=latest_share,
+                prev_actual=prev_share,
+                score=india_obs.score - 0.5,
+            )
 
     return best_by_indicator, all_provenances

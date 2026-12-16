@@ -1091,3 +1091,184 @@ dialog.drawer-dialog .dialog-shell {
   border-radius: var(--radius-sm);
   font-size: 0.73rem;
 }
+
+/* Fiscal Lifecycle Flow Stepper */
+.lifecycle-stepper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-block: 14px;
+}
+
+.lifecycle-step {
+  position: relative;
+  text-align: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: inherit;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.lifecycle-step:hover {
+  border-color: var(--ink);
+  border-top-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.lifecycle-step.is-active {
+  border-top-color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.lifecycle-step-num {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-hover);
+}
+
+.lifecycle-step-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lifecycle-step-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.lifecycle-step-why {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+/* State Economic Profile & Demographic Grid */
+.econ-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.econ-tile {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+}
+
+.econ-tile-label {
+  font-size: 0.69rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.econ-tile-val {
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.econ-tile-sub {
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 6px;
+}
+
+.demo-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-size: 0.74rem;
+}
+
+/* Hierarchical Top-to-Leaf Fiscal Breakdown Tree */
+.fiscal-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tree-node {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.tree-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.8fr) minmax(110px, 0.8fr) minmax(110px, 0.8fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-block-end: 1px solid var(--border);
+}
+
+.tree-row:last-child {
+  border-block-end: none;
+}
+
+.tree-row.is-root {
+  background: var(--surface-alt);
+}
+
+.tree-row:hover {
+  background: var(--surface-hover);
+}
+
+.tree-children {
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--accent-border);
+  margin-inline-start: 14px;
+  margin-block: 4px;
+}
+
+.tree-node details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.tree-node details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tree-toggle-caret {
+  display: inline-block;
+  inline-size: 14px;
+  font-size: 0.72rem;
+  color: var(--accent);
+  transition: transform 120ms ease;
+}
+
+.tree-node details[open] > summary .tree-toggle-caret {
+  transform: rotate(90deg);
+}
+
+@media (max-width: 760px) {
+  .tree-row {
+    grid-template-columns: 1fr auto;
+  }
+}

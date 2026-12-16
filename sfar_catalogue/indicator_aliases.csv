@@ -1,9 +1,24 @@
 alias_text,normalized_alias,indicator_id,source_context,match_type,verified
 Gross State Domestic Product,gross state domestic product,SFAR.MACRO.GSDP,Standard SFAR Ch.1,exact,true
 GSDP at current prices,gsdp at current prices,SFAR.MACRO.GSDP,Table 1.2 / 15FC,exact,true
+GSDP of Karnataka,gsdp of karnataka,SFAR.MACRO.GSDP,KA Table 1.2,exact,true
+GSDP of Assam,gsdp of assam,SFAR.MACRO.GSDP,AS Ch.1 Table 1.2,exact,true
+GSDP of Maharashtra,gsdp of maharashtra,SFAR.MACRO.GSDP,MH Table 1.1,exact,true
+GSDP of Andhra Pradesh,gsdp of andhra pradesh,SFAR.MACRO.GSDP,AP SFAR,exact,true
+GSDP of Jharkhand,gsdp of jharkhand,SFAR.MACRO.GSDP,JH SFAR,exact,true
+GDP of India,gdp of india,SFAR.MACRO.INDIA_GDP,KA / AS Table 1.2,exact,true
+GDP (2011-12 Series),gdp 2011 12 series,SFAR.MACRO.INDIA_GDP,MH Table 1.1,exact,true
+Growth rate of GSDP,growth rate of gsdp,SFAR.MACRO.GSDP_GROWTH,MH / JH Table 1.1,exact,true
+Rate of growth of GSDP,rate of growth of gsdp,SFAR.MACRO.GSDP_GROWTH,AP Table 2.13,exact,true
+Growth rate of GDP,growth rate of gdp,SFAR.MACRO.INDIA_GDP_GROWTH,MH Table 1.1,exact,true
 GSDP,gsdp,SFAR.MACRO.GSDP,Abbreviation,exact,true
 Per Capita Income,per capita income,SFAR.MACRO.PCI,Chart 1.2,exact,true
 Per Capita GSDP,per capita gsdp,SFAR.MACRO.PCI,State variations,semantic_alias,true
+PCI of Karnataka,pci of karnataka,SFAR.MACRO.PCI,KA Table 1.2,exact,true
+PCI of Assam,pci of assam,SFAR.MACRO.PCI,AS Ch.1 Table 1.2,exact,true
+PCI of India,pci of india,SFAR.MACRO.INDIA_PCI,KA / AS Table 1.2,exact,true
+Per capita GDP (in ₹) MAHARASHTRA,per capita gdp in maharashtra,SFAR.MACRO.INDIA_PCI,MH Table 1.1,exact,true
+Per capita GDP,per capita gdp,SFAR.MACRO.INDIA_PCI,MH Table 1.1,exact,true
 Total Receipts,total receipts,SFAR.REC.TOTAL,Snapshot of Finances,exact,true
 Consolidated Fund Receipts,consolidated fund receipts,SFAR.REC.TOTAL,App 1.2,exact,true
 Revenue Receipts,revenue receipts,SFAR.REC.REV.TOTAL,Table 1.3 / Table 1.5 / PFI,exact,true

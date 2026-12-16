@@ -4,11 +4,11 @@ import { escapeHtml, formatFiscalValue } from "./api.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const METRIC_OPTIONS = [
+  { id: "gsdp", label: "Economy (GSDP)", unit: "INR_crore" },
   { id: "revenue_receipts", label: "Revenue Receipts", unit: "INR_crore" },
   { id: "total_expenditure", label: "Total Expenditure", unit: "INR_crore" },
   { id: "fiscal_deficit_gsdp_pct", label: "Fiscal Deficit (% GSDP)", unit: "percent" },
-  { id: "gsdp", label: "GSDP", unit: "INR_crore" },
-  { id: "verified_tables", label: "Verified Tables", unit: "count" },
+  { id: "share_in_india_gdp_pct", label: "India GDP Share (%)", unit: "percent" },
 ];
 
 function computeProjection(geojson) {
@@ -188,10 +188,10 @@ export function renderIndiaMap(container, {
             ${escapeHtml(stateData.report_number || "CAG SFAR")} • FY ${escapeHtml(stateData.financial_year)}
           </div>
           <div style="display:grid; grid-template-columns:1fr auto; gap:3px 10px; font-size:0.76rem">
+            <span>Economy (GSDP)</span><strong class="num">${formatFiscalValue(stateData.metrics?.gsdp, "INR_crore")}</strong>
             <span>Revenue Receipts</span><strong class="num">${formatFiscalValue(stateData.metrics?.revenue_receipts, "INR_crore")}</strong>
             <span>Fiscal Deficit</span><strong class="num">${formatFiscalValue(stateData.metrics?.fiscal_deficit_gsdp_pct, "percent")} GSDP</strong>
-            <span>Verified Tables</span><strong class="num">${stateData.verified_tables} / ${stateData.total_tables}</strong>
-            <span>Audit Findings</span><strong class="num">${stateData.findings_count}</strong>
+            <span>Audit Verdict</span><strong class="num">${stateData.recommendations_count ?? 0} Recs • ${stateData.findings_count} Findings</strong>
           </div>
           <div style="margin-top:6px; color:var(--accent); font-size:0.73rem; font-weight:600">
             ${isSelected ? "Click again to view All States" : "Click to inspect state report →"}

@@ -57,6 +57,36 @@ _PILLAR_KEYWORD_HINTS: dict[str, tuple[str, ...]] = {
 }
 
 
+def _clean_rec_text(raw_text: str) -> Optional[str]:
+    """Strip PDF list/heading clutter and drop non-recommendation boilerplate fragments."""
+    s = " ".join((raw_text or "").split()).strip()
+    if not s or s.lower().startswith("no. source:") or "list of major and minor heads" in s.lower()[:90]:
+        return None
+    # Remove leading bullet numbers/roman numerals like '1. ', 'i. ', '3.5.6 Title ', 'No. 3.5.7 '
+    for _ in range(3):
+        parts = s.split(" ", 1)
+        if len(parts) < 2:
+            break
+        head = parts[0].strip("().:-")
+        if head.lower() in {"no", "recommendation", "recommendations"} or head.lower() in {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii"} or (len(head) <= 7 and all(ch.isdigit() or ch == "." for ch in head)):
+            s = parts[1].strip()
+        else:
+            break
+    if len(s) < 28:
+        return None
+    return s
+
+
+def _parse_float_simple(text: str) -> Optional[float]:
+    clean = (text or "").replace(",", "").replace("%", "").replace("₹", "").strip()
+    if not clean:
+        return None
+    try:
+        return float(clean)
+    except ValueError:
+        return None
+
+
 def _infer_pillar_from_text(text: str, default_pillar: str = "OVERVIEW") -> str:
     low = text.lower()
     for pillar, kws in _PILLAR_KEYWORD_HINTS.items():
@@ -353,6 +383,158 @@ class SFARDataService:
                 )
         return derived[:12]
 
+    def _extract_state_economy_profile(self, r: _ReportIndex) -> dict[str, Any]:
+        """Build state economic contribution to India's economy + Ch.1 demographic profile."""
+        bi = r.best_indicators
+        gsdp = bi.get("SFAR.MACRO.GSDP")
+        india_gdp = bi.get("SFAR.MACRO.INDIA_GDP")
+        share_pct = bi.get("SFAR.MACRO.GSDP_SHARE_INDIA_PCT")
+        gsdp_g = bi.get("SFAR.MACRO.GSDP_GROWTH")
+        india_g = bi.get("SFAR.MACRO.INDIA_GDP_GROWTH")
+        pci = bi.get("SFAR.MACRO.PCI")
+        india_pci = bi.get("SFAR.MACRO.INDIA_PCI")
+        gsva = bi.get("SFAR.MACRO.GSVA_TOTAL")
+
+        pci_mult = None
+        if pci and india_pci and pci.latest_actual and india_pci.latest_actual and india_pci.latest_actual > 0:
+            pci_mult = round(pci.latest_actual / india_pci.latest_actual, 2)
+
+        # Extract State vs All-India socio-demographic indicators from Table 1.1 / Appendix 1.1
+        demographics: list[dict[str, Any]] = []
+        seen_demo: set[str] = set()
+        demo_keys = (
+            ("urban population", "Urban Population", "%"),
+            ("literacy", "Literacy Rate", "%"),
+            ("poverty line", "Below Poverty / MPI Poverty", "%"),
+            ("infant mortality", "Infant Mortality Rate", "/1,000 births"),
+            ("life expectancy", "Life Expectancy at Birth", "yrs"),
+            ("sex ratio", "Sex Ratio", "/1,000 males"),
+            ("population density", "Population Density", "per sq.km"),
+        )
+        for tbl in r.reconstructed_tables:
+            cap_low = tbl.caption.lower()
+            if "demographic" not in cap_low and (tbl.table_id_printed or "").lower() != "appendix 1.1":
+                continue
+            for row in tbl.rows:
+                lbl_low = row["label"].lower()
+                for substr, display_lbl, unit_hint in demo_keys:
+                    if substr in lbl_low and display_lbl not in seen_demo:
+                        vals = [v for _, v in sorted(row["numeric_by_col"].items())]
+                        if not vals:
+                            continue
+                        seen_demo.add(display_lbl)
+                        demographics.append(
+                            {
+                                "label": display_lbl,
+                                "state_value": vals[0],
+                                "india_value": vals[1] if len(vals) >= 2 else None,
+                                "unit_hint": unit_hint,
+                                "table_uid": tbl.table_uid,
+                                "pdf_page": tbl.pdf_pages[0] if tbl.pdf_pages else 1,
+                            }
+                        )
+
+        return {
+            "state_code": r.state_code,
+            "state_name": r.state_name,
+            "financial_year": r.financial_year,
+            "gsdp": _obs_to_dict(gsdp, include_series=False) if gsdp else None,
+            "india_gdp": _obs_to_dict(india_gdp, include_series=False) if india_gdp else None,
+            "share_in_india_gdp_pct": _obs_to_dict(share_pct, include_series=False) if share_pct else None,
+            "gsdp_growth": _obs_to_dict(gsdp_g, include_series=False) if gsdp_g else None,
+            "india_gdp_growth": _obs_to_dict(india_g, include_series=False) if india_g else None,
+            "state_pci": _obs_to_dict(pci, include_series=False) if pci else None,
+            "india_pci": _obs_to_dict(india_pci, include_series=False) if india_pci else None,
+            "pci_multiple": pci_mult,
+            "gsva": _obs_to_dict(gsva, include_series=False) if gsva else None,
+            "demographics": demographics,
+        }
+
+    def _build_hierarchy_tree(
+        self,
+        reps: list[_ReportIndex],
+        pillar_filter: Optional[str] = None,
+    ) -> list[dict[str, Any]]:
+        """Build Level 1 -> Level 2 -> Level 3+ nested fiscal hierarchy directly from canonical taxonomy."""
+        nodes_by_id: dict[str, dict[str, Any]] = {}
+        ordered_ids: list[str] = []
+
+        for ind_id, cat_row in self.catalogue.indicators.items():
+            if pillar_filter and cat_row["pillar"] != pillar_filter:
+                continue
+            obs_list = [r.best_indicators[ind_id] for r in reps if ind_id in r.best_indicators]
+            if not obs_list:
+                continue
+            primary = obs_list[0]
+            if len(reps) > 1 and cat_row["unit"] == "INR_crore":
+                vals = [o.latest_actual for o in obs_list if o.latest_actual is not None]
+                display_val = round(sum(vals), 2) if vals else None
+            elif len(reps) > 1 and cat_row["unit"] == "percent":
+                vals = [o.latest_actual for o in obs_list if o.latest_actual is not None]
+                display_val = round(sum(vals) / len(vals), 2) if vals else None
+            else:
+                display_val = primary.latest_actual
+
+            src_ref = f"{primary.table_id_printed or 'SFAR'} • p.{primary.printed_page or primary.pdf_page}"
+            nodes_by_id[ind_id] = {
+                "indicator_id": ind_id,
+                "canonical_name": cat_row["canonical_name"],
+                "pillar": cat_row["pillar"],
+                "parent_id": cat_row.get("parent_id") or None,
+                "hierarchy_level": int(cat_row.get("hierarchy_level") or 1),
+                "unit": cat_row["unit"],
+                "plain_english_summary": cat_row["plain_english_summary"],
+                "latest_actual": display_val,
+                "yoy_pct": primary.yoy_pct if len(reps) == 1 else None,
+                "pct_of_gsdp": primary.pct_of_gsdp if len(reps) == 1 else None,
+                "latest_be": primary.latest_be if len(reps) == 1 else None,
+                "pct_of_be": primary.pct_of_be if len(reps) == 1 else None,
+                "share_of_parent_pct": None,
+                "source_ref": src_ref,
+                "report_id": primary.report_id,
+                "pdf_page": primary.pdf_page,
+                "table_uid": primary.table_uid,
+                "bbox": primary.bbox,
+                "state_comparisons": (
+                    [
+                        {
+                            "state_code": o.state_code,
+                            "state_or_ut": o.state_or_ut,
+                            "value": o.latest_actual,
+                            "pct_of_gsdp": o.pct_of_gsdp,
+                            "report_id": o.report_id,
+                            "pdf_page": o.pdf_page,
+                        }
+                        for o in sorted(obs_list, key=lambda x: abs(x.latest_actual or 0), reverse=True)
+                    ]
+                    if len(reps) > 1
+                    else []
+                ),
+                "children": [],
+            }
+            ordered_ids.append(ind_id)
+
+        roots: list[dict[str, Any]] = []
+        for ind_id in ordered_ids:
+            node = nodes_by_id[ind_id]
+            pid = node.get("parent_id")
+            if pid and pid in nodes_by_id and pid != ind_id:
+                parent_node = nodes_by_id[pid]
+                if (
+                    parent_node["unit"] == "INR_crore"
+                    and node["unit"] == "INR_crore"
+                    and parent_node["latest_actual"] not in (None, 0)
+                    and node["latest_actual"] is not None
+                ):
+                    node["share_of_parent_pct"] = round(
+                        min(100.0, (abs(node["latest_actual"]) / abs(parent_node["latest_actual"])) * 100.0),
+                        1,
+                    )
+                parent_node["children"].append(node)
+            else:
+                roots.append(node)
+        return roots
+
     def get_overview(
         self,
         state_code: Optional[str] = None,
@@ -389,6 +571,9 @@ class SFARDataService:
         for r in all_latest_reps:
             val_sum = r.bundle.get("validation_summary", {})
             gsdp = r.best_indicators.get("SFAR.MACRO.GSDP")
+            gsdp_g = r.best_indicators.get("SFAR.MACRO.GSDP_GROWTH")
+            share_gdp = r.best_indicators.get("SFAR.MACRO.GSDP_SHARE_INDIA_PCT")
+            pci = r.best_indicators.get("SFAR.MACRO.PCI")
             rr = r.best_indicators.get("SFAR.REC.REV.TOTAL")
             te = r.best_indicators.get("SFAR.EXP.TOTAL")
             fd = r.best_indicators.get("SFAR.DEF.FISCAL")
@@ -408,16 +593,20 @@ class SFARDataService:
                     "total_tables": val_sum.get("total_tables", 0),
                     "consensus_rate_pct": val_sum.get("consensus_rate_pct", 0.0),
                     "findings_count": len(r.bundle.get("findings", [])),
-                    "recommendations_count": len(r.bundle.get("recommendations", [])),
+                    "recommendations_count": len([rec for rec in r.bundle.get("recommendations", []) if _clean_rec_text(rec.get("rec_text", ""))]),
                     "charts_count": len(r.bundle.get("charts", [])),
                     "metrics": {
                         "gsdp": gsdp.latest_actual if gsdp else None,
+                        "gsdp_growth_pct": gsdp_g.latest_actual if gsdp_g else None,
+                        "share_in_india_gdp_pct": share_gdp.latest_actual if share_gdp else None,
+                        "state_pci": pci.latest_actual if pci else None,
                         "revenue_receipts": rr.latest_actual if rr else None,
                         "total_expenditure": te.latest_actual if te else None,
                         "capital_outlay": capex.latest_actual if capex else None,
                         "fiscal_deficit": fd.latest_actual if fd else None,
                         "fiscal_deficit_gsdp_pct": fd.pct_of_gsdp if fd else None,
                         "outstanding_debt": debt.latest_actual if debt else None,
+                        "debt_gsdp_pct": debt.pct_of_gsdp if debt else None,
                     },
                 }
             )
@@ -588,7 +777,77 @@ class SFARDataService:
                         },
                     ],
                 }
+            # Role in India's Economy: State GSDP Growth vs National GDP Growth + Per Capita benchmark
+            gsdp_g = r.best_indicators.get("SFAR.MACRO.GSDP_GROWTH")
+            gdp_g = r.best_indicators.get("SFAR.MACRO.INDIA_GDP_GROWTH")
+            if gsdp_g or gdp_g:
+                g_fys = sorted({
+                    s["fy"]
+                    for obs_x in (gsdp_g, gdp_g)
+                    if obs_x
+                    for s in obs_x.series
+                    if s["stage"] == "Actuals"
+                })
+                if len(g_fys) >= 2:
+                    charts_payload["economy_growth_benchmark"] = {
+                        "title": f"{r.state_name} GSDP Growth vs India GDP Growth (% YoY)",
+                        "unit": "percent",
+                        "labels": g_fys,
+                        "series": [
+                            {
+                                "indicator_id": obs_x.indicator_id,
+                                "label": obs_x.canonical_name,
+                                "values": [
+                                    next((s["value"] for s in obs_x.series if s["fy"] == f_y and s["stage"] == "Actuals"), None)
+                                    for f_y in g_fys
+                                ],
+                            }
+                            for obs_x in (gsdp_g, gdp_g)
+                            if obs_x
+                        ],
+                    }
+            state_pci = r.best_indicators.get("SFAR.MACRO.PCI")
+            india_pci = r.best_indicators.get("SFAR.MACRO.INDIA_PCI")
+            if state_pci and state_pci.series:
+                pci_fys = sorted({s["fy"] for s in state_pci.series if s["stage"] == "Actuals"})
+                if pci_fys:
+                    pci_series = [
+                        {
+                            "indicator_id": "SFAR.MACRO.PCI",
+                            "label": f"{r.state_name} Per Capita Income (₹)",
+                            "values": [next((s["value"] for s in state_pci.series if s["fy"] == f_y and s["stage"] == "Actuals"), None) for f_y in pci_fys],
+                        }
+                    ]
+                    if india_pci and india_pci.series:
+                        pci_series.append(
+                            {
+                                "indicator_id": "SFAR.MACRO.INDIA_PCI",
+                                "label": "All-India Per Capita Income (₹)",
+                                "values": [next((s["value"] for s in india_pci.series if s["fy"] == f_y and s["stage"] == "Actuals"), None) for f_y in pci_fys],
+                            }
+                        )
+                    charts_payload["pci_benchmark"] = {
+                        "title": f"{r.state_name}: Per Capita Income vs All-India Benchmark (₹)",
+                        "unit": "INR",
+                        "labels": pci_fys,
+                        "series": pci_series,
+                    }
         else:
+            charts_payload["state_economy_comparison"] = {
+                "title": f"State Economies Size (GSDP in ₹ Crore — {selected_fy})",
+                "unit": "INR_crore",
+                "categories": [r.state_name for r in sorted(reps, key=lambda x: (x.best_indicators.get("SFAR.MACRO.GSDP").latest_actual if x.best_indicators.get("SFAR.MACRO.GSDP") else 0), reverse=True)],
+                "series": [
+                    {
+                        "indicator_id": "SFAR.MACRO.GSDP",
+                        "label": "Gross State Domestic Product (GSDP)",
+                        "values": [
+                            r.best_indicators["SFAR.MACRO.GSDP"].latest_actual if "SFAR.MACRO.GSDP" in r.best_indicators else None
+                            for r in sorted(reps, key=lambda x: (x.best_indicators.get("SFAR.MACRO.GSDP").latest_actual if x.best_indicators.get("SFAR.MACRO.GSDP") else 0), reverse=True)
+                        ],
+                    }
+                ],
+            }
             comp_ids = ["SFAR.REC.REV.TOTAL", "SFAR.EXP.REV.TOTAL", "SFAR.EXP.CAP.OUTLAY", "SFAR.DEF.FISCAL"]
             charts_payload["state_comparison"] = {
                 "title": f"Cross-State Fiscal Aggregates Comparison ({selected_fy})",
@@ -705,26 +964,21 @@ class SFARDataService:
                 }
             )
 
-        # Cross-pillar activity chart (guarantees clear statistical visualization in both ALL & single-state Overview)
-        charts_payload["pillar_activity"] = {
-            "title": "SFAR Audit & Data Coverage by Fiscal Pillar",
+        # Lifecycle audit activity chart (Findings & Actionable Recommendations across Lifecycle Stages)
+        charts_payload["lifecycle_audit_summary"] = {
+            "title": "Audit Findings & Recommendations Across Fiscal Lifecycle",
             "unit": "count",
             "categories": [p["short_label"] for p in pillar_summary],
             "series": [
                 {
                     "indicator_id": "",
-                    "label": "Extracted Tables",
-                    "values": [p["tables_count"] for p in pillar_summary],
-                },
-                {
-                    "indicator_id": "",
-                    "label": "Audit Findings",
+                    "label": "CAG Audit Findings",
                     "values": [p["findings_count"] for p in pillar_summary],
                 },
                 {
                     "indicator_id": "",
-                    "label": "Mapped KPIs",
-                    "values": [p["mapped_indicators_count"] for p in pillar_summary],
+                    "label": "Formal Recommendations",
+                    "values": [p["recommendations_count"] for p in pillar_summary],
                 },
             ],
         }
@@ -735,7 +989,7 @@ class SFARDataService:
             for ch in r.bundle.get("charts", [])[:6]
         ]
 
-        # Findings & Recs preview + Data quality scorecard
+        # Findings & Cleaned Recommendations + Data quality scorecard
         all_findings = []
         all_recs = []
         data_quality = []
@@ -754,7 +1008,21 @@ class SFARDataService:
             for f in r.bundle.get("findings", []):
                 all_findings.append(self._enrich_finding(r, f))
             for rec in r.bundle.get("recommendations", []):
-                all_recs.append({"report_id": r.report_id, "state_code": r.state_code, "state_name": r.state_name, "financial_year": r.financial_year, **rec})
+                cleaned_txt = _clean_rec_text(rec.get("rec_text", ""))
+                if not cleaned_txt:
+                    continue
+                all_recs.append({
+                    "report_id": r.report_id,
+                    "state_code": r.state_code,
+                    "state_name": r.state_name,
+                    "financial_year": r.financial_year,
+                    **rec,
+                    "rec_text": cleaned_txt,
+                })
+        all_recs.sort(key=lambda item: (0 if item.get("rec_source") == "chapter_end" else 1, -len(item.get("linked_indicators") or [])))
+
+        economy_profile = self._extract_state_economy_profile(reps[0]) if len(reps) == 1 else None
+        hierarchy_tree = self._build_hierarchy_tree(reps)
 
         return {
             "mode": "all_states" if is_all or len(reps) > 1 else "single_state",
@@ -772,6 +1040,8 @@ class SFARDataService:
                     "toc": self._clean_toc_entries(reps[0]),
                 }
             ),
+            "economy_profile": economy_profile,
+            "hierarchy_tree": hierarchy_tree,
             "selected_fy": selected_fy,
             "map_states": map_states,
             "kpi_cards": kpi_cards,
@@ -1062,36 +1332,48 @@ class SFARDataService:
                         }
                     )
 
-        # Pillar Verification & Findings Summary bar chart (always non-empty if tables/findings exist!)
-        if tables_out or [f for r in reps for f in r.bundle.get("findings", []) if f.get("pillar") == pillar_upper]:
-            ch_labels = sorted({f"Ch. {t.get('chapter_no') or 'App'}" for t in tables_out})
-            if not ch_labels:
-                ch_labels = ["Report"]
-            pillar_charts["coverage_breakdown"] = {
-                "title": f"{p_def['label']}: Extracted Tables Verification by Chapter",
+        # Audit Verdict Breakdown by Chapter/State for this Fiscal Lifecycle Stage
+        pillar_findings = [f for r in reps for f in r.bundle.get("findings", []) if f.get("pillar") == pillar_upper]
+        if pillar_findings:
+            group_keys = sorted({f"{r.state_name}" if len(reps) > 1 else f"Sec. {f.get('section_no') or f.get('chapter_no') or 'Audit'}" for r in reps for f in r.bundle.get("findings", []) if f.get("pillar") == pillar_upper})[:10]
+            pillar_charts["audit_verdict_chart"] = {
+                "title": f"{p_def['label']}: Audit Observations & Good Practices",
                 "unit": "count",
-                "categories": ch_labels,
+                "categories": group_keys,
                 "series": [
                     {
                         "indicator_id": "",
-                        "label": "Machine Checked",
+                        "label": "Audit Findings",
                         "values": [
-                            sum(1 for t in tables_out if f"Ch. {t.get('chapter_no') or 'App'}" == cl and t["validation_status"] in {"verified", "human_verified", "needs_review"})
-                            for cl in ch_labels
+                            sum(
+                                1
+                                for r in reps
+                                for f in r.bundle.get("findings", [])
+                                if f.get("pillar") == pillar_upper
+                                and (r.state_name if len(reps) > 1 else f"Sec. {f.get('section_no') or f.get('chapter_no') or 'Audit'}") == gk
+                            )
+                            for gk in group_keys
                         ],
                     },
                     {
                         "indicator_id": "",
-                        "label": "Quarantined Tables",
+                        "label": "Good Practices",
                         "values": [
-                            sum(1 for t in tables_out if f"Ch. {t.get('chapter_no') or 'App'}" == cl and t["validation_status"] not in {"verified", "human_verified", "needs_review"})
-                            for cl in ch_labels
+                            sum(
+                                1
+                                for r in reps
+                                for f in r.bundle.get("findings", [])
+                                if f.get("pillar") == pillar_upper
+                                and f.get("is_good_practice")
+                                and (r.state_name if len(reps) > 1 else f"Sec. {f.get('section_no') or f.get('chapter_no') or 'Audit'}") == gk
+                            )
+                            for gk in group_keys
                         ],
                     },
                 ],
             }
 
-        # PDF Charts & Findings & Recommendations in this pillar (ALWAYS attach report_id!)
+        # PDF Charts & Findings & Cleaned Recommendations in this pillar
         pdf_charts_out = [
             {"report_id": r.report_id, "state_code": r.state_code, "state_name": r.state_name, "financial_year": r.financial_year, **ch}
             for r in reps
@@ -1106,17 +1388,31 @@ class SFARDataService:
             if f.get("pillar") == pillar_upper
         ]
 
-        recs_out = [
-            {"report_id": r.report_id, "state_code": r.state_code, "state_name": r.state_name, "financial_year": r.financial_year, **rec}
-            for r in reps
-            for rec in r.bundle.get("recommendations", [])
-            if any(self.catalogue.indicators.get(iid, {}).get("pillar") == pillar_upper for iid in rec.get("linked_indicators", []))
-            or (pillar_upper == "OVERVIEW" and not rec.get("linked_indicators"))
-        ]
+        recs_out = []
+        for r in reps:
+            for rec in r.bundle.get("recommendations", []):
+                if not (
+                    any(self.catalogue.indicators.get(iid, {}).get("pillar") == pillar_upper for iid in rec.get("linked_indicators", []))
+                    or (pillar_upper == "OVERVIEW" and not rec.get("linked_indicators"))
+                ):
+                    continue
+                cleaned_txt = _clean_rec_text(rec.get("rec_text", ""))
+                if not cleaned_txt:
+                    continue
+                recs_out.append({
+                    "report_id": r.report_id,
+                    "state_code": r.state_code,
+                    "state_name": r.state_name,
+                    "financial_year": r.financial_year,
+                    **rec,
+                    "rec_text": cleaned_txt,
+                })
+        recs_out.sort(key=lambda item: (0 if item.get("rec_source") == "chapter_end" else 1, -len(item.get("linked_indicators") or [])))
 
         return {
             "pillar": p_def,
             "indicators": indicators_out,
+            "hierarchy_tree": self._build_hierarchy_tree(reps, pillar_filter=pillar_upper),
             "unmatched_catalogue": unmatched_catalogue,
             "pillar_charts": pillar_charts,
             "tables": tables_out,
@@ -1311,7 +1607,10 @@ class SFARDataService:
                     }
                     if p_up not in linked_pillars:
                         continue
-                if q_low and q_low not in rec.get("rec_text", "").lower():
+                cleaned_txt = _clean_rec_text(rec.get("rec_text", ""))
+                if not cleaned_txt:
+                    continue
+                if q_low and q_low not in cleaned_txt.lower():
                     continue
                 out.append(
                     {
@@ -1321,8 +1620,10 @@ class SFARDataService:
                         "financial_year": r.financial_year,
                         "report_number": r.metadata.get("report_number"),
                         **rec,
+                        "rec_text": cleaned_txt,
                     }
                 )
+        out.sort(key=lambda item: (0 if item.get("rec_source") == "chapter_end" else 1, -len(item.get("linked_indicators") or [])))
         return out
 
     def get_explorer_data(
