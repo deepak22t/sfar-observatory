@@ -199,6 +199,19 @@ function renderHierarchyTreeHtml(roots, emptyMsg = "No hierarchical indicators e
   return `<div class="fiscal-tree">${roots.map((n) => renderTreeNodeHtml(n, 0)).join("")}</div>`;
 }
 
+const PILLAR_DISPLAY_NAMES = {
+  OVERVIEW: "Overview",
+  RECEIPTS: "Receipts",
+  EXPENDITURE: "Expenditure",
+  DEFICIT_DEBT: "Deficit & Debt",
+  BUDGET_CONTROL: "Budget Management",
+  ACCOUNT_QUALITY: "Quality of Accounts",
+};
+
+function formatPillarName(pillar) {
+  return PILLAR_DISPLAY_NAMES[pillar] || pillar || "Overview";
+}
+
 function formatIndicatorName(iid) {
   if (!iid) return "";
   if (iid.startsWith("PILLAR:")) {
@@ -233,8 +246,8 @@ function renderConclusionCardHtml(c) {
   return `
     <article class="card finding-card">
       <div class="finding-meta">
-        <span class="badge badge-verified">${escapeHtml(c.state_name)} • Ch.${escapeHtml(c.chapter_no)} Conclusion</span>
-        <span class="badge badge-pillar">${escapeHtml(c.pillar)}</span>
+        <span class="badge badge-verified">${escapeHtml(c.state_name)} • Para ${escapeHtml(c.section_no || c.chapter_no)}</span>
+        <span class="badge badge-pillar">${escapeHtml(formatPillarName(c.pillar))}</span>
       </div>
       <ul style="margin:2px 0; padding-inline-start:18px; font-size:0.83rem; line-height:1.42; color:var(--ink)">
         ${(c.summary_points || []).map((pt) => `<li style="margin-bottom:4px">${escapeHtml(pt)}</li>`).join("")}
@@ -244,7 +257,7 @@ function renderConclusionCardHtml(c) {
         reportId: c.report_id,
         pdfPage,
         bbox: c.provenance?.bbox,
-        pdfTitle: `Chapter ${c.chapter_no} Conclusion`,
+        pdfTitle: `Para ${c.section_no || c.chapter_no} Conclusion`,
       })}
     </article>
   `;
@@ -485,8 +498,8 @@ async function renderOverviewView() {
     ${conclusionsPreview.length ? `
       <div class="section-header">
         <div>
-          <h2 class="section-title">Chapter Audit Conclusions</h2>
-          <p class="section-subtitle">Key takeaways concluded by CAG across SFAR chapters</p>
+          <h2 class="section-title">Audit Conclusions</h2>
+          <p class="section-subtitle">Summary conclusions from the SFAR report</p>
         </div>
         <button type="button" class="btn btn-secondary" data-jump-pillar="FINDINGS">All Conclusions &amp; Recs →</button>
       </div>
@@ -497,8 +510,8 @@ async function renderOverviewView() {
 
     <div class="section-header">
       <div>
-        <h2 class="section-title">Key Audit Recommendations &amp; Observations</h2>
-        <p class="section-subtitle">Specific actionable recommendations and audit findings from CAG SFAR</p>
+        <h2 class="section-title">Recommendations &amp; Audit Observations</h2>
+        <p class="section-subtitle">Key CAG recommendations and observations from the SFAR report</p>
       </div>
       <button type="button" class="btn btn-primary" data-jump-pillar="FINDINGS">All Conclusions &amp; Recs →</button>
     </div>
@@ -683,8 +696,8 @@ async function renderPillarView(pillarId) {
     ${data.conclusions?.length ? `
       <div class="section-header">
         <div>
-          <h2 class="section-title">Chapter Conclusion</h2>
-          <p class="section-subtitle">Overall CAG audit conclusion for this section</p>
+          <h2 class="section-title">Conclusion</h2>
+          <p class="section-subtitle">CAG audit conclusion for this section</p>
         </div>
       </div>
       <div class="findings-grid">
@@ -695,8 +708,8 @@ async function renderPillarView(pillarId) {
     ${data.recommendations?.length ? `
       <div class="section-header">
         <div>
-          <h2 class="section-title">Audit Recommendations (${data.recommendations.length})</h2>
-          <p class="section-subtitle">Specific actionable recommendations from the Audit Report</p>
+          <h2 class="section-title">Recommendations (${data.recommendations.length})</h2>
+          <p class="section-subtitle">CAG recommendations from this section</p>
         </div>
       </div>
       <div class="findings-grid">
@@ -784,12 +797,14 @@ async function renderPillarView(pillarId) {
 
 function renderRecCardHtml(rec) {
   const pdfPage = rec.provenance?.pdf_page || 1;
-  const sourceBadge = rec.rec_source === "chapter_end" ? "Chapter Recommendation" : "Audit Recommendation";
+  const refTag = rec.section_no && !String(rec.section_no).endsWith(".end")
+    ? `Para ${rec.section_no}`
+    : `Ch. ${rec.chapter_no}`;
   return `
     <article class="card finding-card">
       <div class="finding-meta">
-        <span class="badge badge-pillar">${escapeHtml(rec.state_name)} • Ch.${escapeHtml(rec.chapter_no)}</span>
-        <span class="badge ${rec.rec_source === "chapter_end" ? "badge-verified" : "badge-alert"}">${sourceBadge}</span>
+        <span class="badge badge-pillar">${escapeHtml(rec.state_name)} • ${escapeHtml(refTag)}</span>
+        <span class="badge badge-verified">Recommendation</span>
       </div>
       <p style="margin:0; font-size:0.85rem; line-height:1.45">${escapeHtml(rec.rec_text)}</p>
       ${renderCardFootLinksHtml({
@@ -797,7 +812,7 @@ function renderRecCardHtml(rec) {
         reportId: rec.report_id,
         pdfPage,
         bbox: rec.provenance?.bbox,
-        pdfTitle: `Recommendation Ch.${rec.chapter_no}`,
+        pdfTitle: `${rec.state_name} ${refTag} Recommendation`,
       })}
     </article>
   `;
@@ -809,7 +824,7 @@ function renderFindingCardHtml(f) {
     <article class="card finding-card">
       <div class="finding-meta">
         <span class="badge badge-pillar">${escapeHtml(f.state_name)} • §${escapeHtml(f.section_no || f.chapter_no)}</span>
-        <span class="badge badge-pillar">${escapeHtml(f.pillar)}</span>
+        <span class="badge badge-pillar">${escapeHtml(formatPillarName(f.pillar))}</span>
         ${f.is_good_practice ? `<span class="badge badge-good">Good Practice</span>` : ""}
       </div>
       <h3 class="finding-title">${escapeHtml(f.title)}</h3>
@@ -837,9 +852,9 @@ async function renderFindingsView() {
   viewContainer.innerHTML = `
     <div class="card" style="margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center">
       <div>
-        <span class="badge badge-verified">CAG Audit Conclusions &amp; Recommendations</span>
-        <h1 style="margin:4px 0 0; font-size:1.15rem">Audit Conclusions, Recommendations &amp; Findings</h1>
-        <p class="muted-note" style="margin:2px 0 0">${conclusions.length} Chapter Conclusions • ${rRes.count} Specific Recommendations • ${fRes.count} Audit Observations.</p>
+        <span class="badge badge-verified">Audit Report Takeaways</span>
+        <h1 style="margin:4px 0 0; font-size:1.15rem">Conclusions, Recommendations &amp; Audit Observations</h1>
+        <p class="muted-note" style="margin:2px 0 0">${conclusions.length} Conclusions • ${rRes.count} Recommendations • ${fRes.count} Audit Observations.</p>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
         <search><input id="findings-local-filter" type="search" placeholder="Filter findings text…" style="padding:7px 12px; border:1px solid var(--border-strong); border-radius:8px; background:var(--surface-alt); color:var(--ink)" /></search>
@@ -854,8 +869,8 @@ async function renderFindingsView() {
     ${conclusions.length ? `
       <div class="section-header">
         <div>
-          <h2 class="section-title">Chapter Audit Conclusions (${conclusions.length})</h2>
-          <p class="section-subtitle">Summary conclusions reached at the end of each SFAR audit chapter</p>
+          <h2 class="section-title">Conclusions (${conclusions.length})</h2>
+          <p class="section-subtitle">Summary conclusions printed in the SFAR report</p>
         </div>
       </div>
       <div class="findings-grid" style="margin-bottom:20px">
@@ -865,8 +880,8 @@ async function renderFindingsView() {
 
     <div class="section-header">
       <div>
-        <h2 class="section-title">Specific Audit Recommendations (${rRes.count})</h2>
-        <p class="section-subtitle">Actionable individual recommendations extracted cleanly without full-chapter clutter</p>
+        <h2 class="section-title">Recommendations (${rRes.count})</h2>
+        <p class="section-subtitle">Actionable recommendations addressed to the State Government</p>
       </div>
     </div>
     <div class="findings-grid" style="margin-bottom:24px">
@@ -874,7 +889,7 @@ async function renderFindingsView() {
     </div>
 
     <div class="section-header">
-      <h2 class="section-title">Detailed Audit Observations (<span id="findings-visible-count">${fRes.count}</span>)</h2>
+      <h2 class="section-title">Audit Observations (<span id="findings-visible-count">${fRes.count}</span>)</h2>
     </div>
     <div id="findings-cards-grid" class="findings-grid">
       ${fRes.items.map(renderFindingCardHtml).join("")}
@@ -892,9 +907,9 @@ async function renderFindingsView() {
     const slot1 = document.createElement("div");
     fCharts.appendChild(slot1);
     renderHorizontalBarChart(slot1, {
-      title: "Audit Findings by Fiscal Pillar",
-      caption: "Distribution of extracted CAG SFAR audit observations & good practices.",
-      categories: pillars,
+      title: "Audit Observations by Section",
+      caption: "Distribution of CAG SFAR audit observations and good practices.",
+      categories: pillars.map(formatPillarName),
       series: [
         { indicator_id: "", label: "Total Findings", values: pillars.map((p) => fRes.items.filter((f) => (f.pillar || "OVERVIEW") === p).length) },
         { indicator_id: "", label: "Good Practices", values: pillars.map((p) => fRes.items.filter((f) => (f.pillar || "OVERVIEW") === p && f.is_good_practice).length) },
