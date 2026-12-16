@@ -1,127 +1,217 @@
 raw_label,normalized_label,table_id,chapter_no,pdf_page
-Rural Population (per cent),rural population per cent,Table 1.1,1,26
-Urban Population (per cent),urban population per cent,Table 1.1,1,26
+"Rural Population (per cent) (Census of India, 2011)",rural population per cent censu of india 2011,Table 1.1,1,26
+"Urban Population (per cent) (Census of India, 2011)",urban population per cent censu of india 2011,Table 1.1,1,26
 Population density (persons per sq. km),population density person per sq km,Table 1.1,1,26
-"Sex Ratio per 1,000 Males",sex ratio per 1 000 male,Table 1.1,1,26
+"Sex Ratio per 1,000 Males (Census of India, 2011)",sex ratio per 1 000 male censu of india 2011,Table 1.1,1,26
 "Infant Mortality Rate per 1,000 Live births",infant mortality rate per 1 000 live birth,Table 1.1,1,26
-Maternal Mortality Rate per lakh women in the age,maternal mortality rate per lakh women in the age,Table 1.1,1,26
+Maternal Mortality Rate per lakh women in the age group of 15-49,maternal mortality rate per lakh women in the age group of 15 49,Table 1.1,1,26
 Life Expectancy at Birth (In years),life expectancy at birth in year,Table 1.1,1,26
 Population below Poverty Line (per cent),population below poverty line per cent,Table 1.1,1,26
-Literacy Rate (In per cent),literacy rate in per cent,Table 1.1,1,26
-1.,1,Table 1.3,1,30
-(i),i,Table 1.3,1,30
-(ii),ii,Table 1.3,1,30
-2.,2,Table 1.3,1,30
-3.,3,Table 1.3,1,30
-4.,4,Table 1.3,1,30
-5.,5,Table 1.3,1,30
-6.,6,Table 1.3,1,30
-8.,8,Table 1.3,1,30
-9.,9,Table 1.3,1,30
-11.,11,Table 1.3,1,30
-12.,12,Table 1.3,1,30
-13.,13,Table 1.3,1,30
-14.,14,Table 1.3,1,30
-15.,15,Table 1.3,1,30
-17.,17,Table 1.3,1,30
-B,b,Table 1.4,1,32
-A,a,Table 1.4,1,32
-C,c,Table 1.4,1,32
-E,e,Table 1.4,1,32
-01,01,Table 1.6(a),,39
+"Literacy Rate (In per cent) (Periodic Labour force survey, 2023-24)",literacy rate in per cent periodic labour force survey 2023 24,Table 1.1,1,26
+GDP of India (₹ in crore),gdp of india in crore,Table 1.2,1,27
+PCI of India (in ₹),pci of india in,Table 1.2,1,27
+PCI of Karnataka (in ₹),pci of karnataka in,Table 1.2,1,27
+Other Receipts,other receipt,Table 1.3,1,30
+Borrowings and other liabilities*,borrowing and other liability,Table 1.3,1,30
+Advances from GoI*,advance from goi,Table 1.4,1,32
+Contingency Fund Public Account,contingency fund public account,Table 1.4,1,32
+"Provident Funds,",provident fund,Table 1.4,1,32
+Vehicle Tax,vehicle tax,Table 1.6,,35
+Dividends and Profits,dividend and profit,Table 1.7,,39
+User charges,user charge,Table 1.7,,39
 C a T,c a t,Table 1.8,,41
 In G S (I,in g s i,Table 1.8,,41
-C T,c t,Table 1.8,,41
 T In th C T,t in th c t,,,42
-U D,u d,,,42
-O,o,,,42
+ther Taxes,ther taxe,,,42
 G C S S,g c s s,Table 1.9,,43
 F C G,f c g,Table 1.9,,43
 O G S T L,o g s t l,Table 1.9,,43
-G P,g p,Table 1.9,,43
-N,n,Table 1.9,,43
+on-Plan Grant,on plan grant,Table 1.9,,43
+Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA),mahatma gandhi national rural employment guarantee act mgnrega,Table 1.10,,44
+Samagra Shiksha,samagra shiksha,Table 1.10,,44
+"Flexible Pool for RCH & Health System Strengthening, National Health Programme and national urban health Mission",flexible pool for rch health system strengthening national health programme and national urban health mission,Table 1.10,,44
+Urban Rejuvenation Mission-500 Cities,urban rejuvenation mission 500 city,Table 1.10,,44
+Pradhan Mantri Poshan Shakti Nirman,pradhan mantri poshan shakti nirman,Table 1.10,,44
+Pradhana Mantri Awas Yojane -Grameen,pradhana mantri awas yojane grameen,Table 1.10,,44
+Saksham Anganwadi and Poshan2.0,saksham anganwadi and poshan2 0,Table 1.10,,44
+(i) Grants to PRIs,i grant to pris,Table 1.11,,44
+(a) Performance/Tied Grants,a performance tied grant,Table 1.11,,44
+(b) Untied Grants,b untied grant,Table 1.11,,44
+(ii) Grants to ULBs,ii grant to ulbs,,,45
+(a) Million Plus Cities (Performance/Tied Grant),a million plus city performance tied grant,,,45
 (b) Non-Million Plus Cities (General Basic/Untied Grant),b non million plus city general basic untied grant,,,45
+(iii) Grant for Health Sector,iii grant for health sector,,,45
+State Disaster Response Fund (SDRF),state disaster response fund sdrf,,,45
+State Disaster Mitigation Fund (SDMF),state disaster mitigation fund sdmf,,,45
+Expansion and Modernisation of Fire Servies in the State (Grants From NDRF),expansion and modernisation of fire servy in the state grant from ndrf,,,45
+Internal Debt*,internal debt,Table 1.12,1,45
+Loans and Advances from GoI,loan and advance from goi,,,46
+"18,80,033",18 80 033,Table 1.13,1,47
+"1,53,883",1 53 883,Table 1.13,1,47
+"8,780",8 780,Table 1.13,1,47
+"31,180",31 180,Table 1.13,1,47
 /Surplus(+) as,surplu as,Table 1.13,1,47
+Appropriation to Contingency Fund,appropriation to contingency fund,Table 1.14,1,47
+"31,790",31 790,Table 1.15,,49
+"51,621",51 621,Table 1.15,,49
+"48,254",48 254,Table 1.15,,49
+"6,076",6 076,Table 1.15,,49
+98.49,98 49,Table 1.16,1,50
 RE as percentage of TE,re as percentage of te,Table 1.16,1,50
-G S,g s,Table 1.17,1,50
-S S,s s,Table 1.17,1,50
-E S,e s,Table 1.17,1,50
-G A C,g a c,Table 1.17,1,50
-S,s,Table 1.18,,51
-E P,e p,Table 1.18,,51
+G S eneral ervices,g s eneral ervice,Table 1.17,1,50
+S S ocial ervices,s s ocial ervice,Table 1.17,1,50
+E S conomic ervices,e s conomic ervice,Table 1.17,1,50
+G A C rants-in-aid s nd ontribution,g a c rant in aid s nd ontribution,Table 1.17,1,50
 C E p R E,c e p r e,,,52
+Energy,energy,Table 1.19,,53
+Co-operation,co operation,Table 1.19,,53
+Transport,transport,Table 1.19,,53
+Housing,housing,Table 1.19,,53
+Gruha,gruha,Table 1.20,,54
 Gruha Jyothi,gruha jyothi,Table 1.20,,54
 Anna Bhagya,anna bhagya,Table 1.20,,54
 Shakti,shakti,Table 1.20,,54
 Yuva Nidhi,yuva nidhi,Table 1.20,,54
-M M,m m,Table 1.21,,56
-G C m a,g c m a,Table 1.21,,56
-Z P,z p,Table 1.21,,56
-G C,g c,Table 1.21,,56
-T,t,Table 1.21,,56
-E ( U,e u,Table 1.21,,56
-D,d,Table 1.21,,56
-T o,t o,Table 1.21,,56
-R,r,Table 1.21,,56
-A R,a r,Table 1.21,,56
+M M unicipal Corporations and unicipalities,m m unicipal corporation and unicipality,Table 1.21,,56
+G C m a IA for creation of apital assets to unicipal Corporations nd Municipalities,g c m a ia for creation of apital asset to unicipal corporation nd municipality,Table 1.21,,56
+Z P illa parishads and other anchayati Raj Institutions,z p illa parishad and other anchayati raj institution,Table 1.21,,56
+G C IA for creation of apital assets to PRIs,g c ia for creation of apital asset to pris,Table 1.21,,56
+T otal (A) ( B) Others,t otal a b other,Table 1.21,,56
+"E ( U ducational Institutions Aided Schools, Colleges, niversities,etc.)",e u ducational institution aided school college niversity etc,Table 1.21,,56
+D evelopment Authorities,d evelopment authority,Table 1.21,,56
+O ther Institutions,o ther institution,Table 1.21,,56
+T otal (B),t otal b,Table 1.21,,56
+T otal (A+B),t otal a b,Table 1.21,,56
+T o otal GIA for creation f Capital assets,t o otal gia for creation f capital asset,Table 1.21,,56
+A R ssistance as percentage of evenue Expenditure,a r ssistance as percentage of evenue expenditure,Table 1.21,,56
+"13,216",13 216,Table 1.23,,61
 Amount advanced during the year,amount advanced during the year,Table 1.23,,61
-Amount recovered during the year,amount recovered during the year,Table 1.23,,61
-Interest received,interest received,Table 1.23,,61
-Advances given by the,advance given by the,Table 1.23,,61
+Amount recovered during the year Closing Balance of the loans,amount recovered during the year closing balance of the loan,Table 1.23,,61
+"13,813",13 813,Table 1.23,,61
+Interest received Interest rate on Loans and,interest received interest rate on loan and,Table 1.23,,61
+Advances given by the Government Average rate of interest on,advance given by the government average rate of interest on,Table 1.23,,61
 Government Borrowings,government borrowing,Table 1.23,,61
 interest received and interest paid,interest received and interest paid,Table 1.23,,61
+not bearing interest (a) Deposits,not bearing interest a deposit,Table 1.24,1,62
+(b) Other Accounts,b other account,Table 1.24,1,62
+"(a) Money Orders,",a money order,Table 1.24,1,62
+(b) InterGovernmental Adjustment Account,b intergovernmental adjustment account,Table 1.24,1,62
 Deposits with Reserve Bank of India,deposit with reserve bank of india,Table 1.26,1,65
 Investments held in the Cash Balance Investment Account,investment held in the cash balance investment account,Table 1.26,1,65
 Remittances in Transit – Local,remittance in transit local,Table 1.26,1,65
 "Cash with departmental officers viz., Forest and Public Works",cash with departmental officer viz forest and public work,Table 1.26,1,65
+4.11,4 11,Table 1.26,1,65
 Investment of earmarked funds,investment of earmarked fund,Table 1.26,1,65
 Interest realised,interest realised,Table 1.26,1,65
-Internal Debt,internal debt,Table 1.28,1,68
-Loans from GoI,loan from goi,Table 1.28,1,68
-", Provident Funds,",provident fund,Table 1.28,1,68
+2017-18,2017 18,Table 1.27,,66
+2018-19,2018 19,Table 1.27,,66
+2019-20,2019 20,Table 1.27,,66
+2020-21,2020 21,Table 1.27,,66
+2021-22,2021 22,Table 1.27,,66
+2022-23,2022 23,Table 1.27,,66
+2023-24,2023 24,Table 1.27,,66
+2024-25,2024 25,Table 1.27,,66
+"1,83,322",1 83 322,Table 1.28,1,68
+Loans from GoI Public Account,loan from goi public account,Table 1.28,1,68
+"53,076",53 076,Table 1.28,1,68
+", Provident Funds, etc.",provident fund etc,Table 1.28,1,68
+(-)0.08,0 08,Table 1.28,1,68
+"10,371",10 371,Table 1.28,1,68
+"20,147",20 147,Table 1.28,1,68
+"7,699",7 699,Table 1.28,1,68
+19.50,19 50,Table 1.28,1,68
+Sl.No.,sl no,Table 1.30,1,72
 Ratio of total,ratio of total,Table 1.31,1,73
-16,16,Table 1.32,1,77
-g,g,Table 1.32,1,77
+interest on Overall,interest on overall,Table 1.32,1,77
+Primary Balance (PB),primary balance pb,Table 1.32,1,77
+RoI11 and effective rate of interest on Overall Debt,roi11 and effective rate of interest on overall debt,Table 1.32,1,77
+Liquidity Management,liquidity management,Table 1.32,1,77
+(use of financial accommodation instruments available with RBI) (in number of occasions) Debt Stabilisation,use of financial accommodation instrument available with rbi in number of occasion debt stabilisation,Table 1.32,1,77
+(Quantum spread12 + Primary balance),quantum spread12 primary balance,Table 1.32,1,77
+Effective Rate of interest Real effective rate of,effective rate of interest real effective rate of,Table 1.32,1,77
+interest (Effective rate of interest-Inflation),interest effective rate of interest inflation,Table 1.32,1,77
+Differential (Real rowth-Realeffective g rate of interest),differential real rowth realeffective g rate of interest,Table 1.32,1,77
+Maximum amount of guarantees during the year,maximum amount of guarantee during the year,Table 1.33,1,79
+Outstanding guarantees at the end of the year,outstanding guarantee at the end of the year,Table 1.33,1,79
 Up to 2014-,up to 2014,Table 1.36,,82
-2017-18,2017 18,Table 1.36,,82
-2018-19,2018 19,Table 1.36,,82
-2019-20,2019 20,Table 1.36,,82
-2020-21,2020 21,Table 1.36,,82
-2021-22,2021 22,Table 1.36,,82
-2022-23,2022 23,Table 1.36,,82
-2023-24,2023 24,Table 1.36,,82
-2024-25,2024 25,Table 1.36,,82
 Voted,voted,Table 2.1,,89
 Charged,charged,Table 2.1,,89
 A C a,a c a,Table 2.1,,89
+Original Budget,original budget,Table 2.2,,89
+Revised Estimate (RE),revised estimate re,Table 2.2,,89
+Actual Expenditure (AE ),actual expenditure ae,Table 2.2,,89
+Percentage of supplementary to the original provision,percentage of supplementary to the original provision,Table 2.2,,89
+Percentage of overall saving/excess to the overall provision,percentage of overall saving excess to the overall provision,Table 2.2,,89
+TB-RE,tb re,Table 2.2,,89
+RE-AE,re ae,Table 2.2,,89
 (TB-RE) as % of TB,tb re as of tb,Table 2.2,,89
+(RE-AE) as % of TB,re ae as of tb,Table 2.2,,89
+State Schemes,state scheme,Table 2.3,2,90
+Central Share for CSS,central share for css,Table 2.3,2,90
+State Share for CSS,state share for css,Table 2.3,2,90
+Externally Aided Projects,externally aided project,Table 2.3,2,90
 Revenue (Voted),revenue voted,Table 2.4,,92
 Capital (Voted),capital voted,Table 2.4,,92
 Revenue (Charged),revenue charged,Table 2.4,,92
 Capital (Charged),capital charged,Table 2.4,,92
-19,19,Table 2.6,2,94
-24,24,Table 2.6,2,94
-26,26,Table 2.14,,100
+Urban Development and Housing (Capital - Voted),urban development and housing capital voted,Table 2.7,,95
+Energy (Revenue - Voted),energy revenue voted,Table 2.7,,95
+3 - Finance (Revenue - Charged),3 finance revenue charged,Table 2.11,2,98
+91-1 2 7 217-80-,91 1 2 7 217 80,Table 2.12,2,98
+97-04,97 04,Table 2.12,2,98
 Last Quarter of the year (Jan to Mar-2025),last quarter of the year jan to mar 2025,Table 2.15,2,101
+Last month of the year (Mar-25),last month of the year mar 25,Table 2.15,2,101
+Last day of the year (31st March 2025),last day of the year 31st march 2025,Table 2.15,2,101
+VLC figures,vlc figure,Table 2.16,,105
+SNA PFMS report,sna pfms report,Table 2.16,,105
+Difference amount,difference amount,Table 2.16,,105
+Karnataka State Kadugolla Development Corporation Ltd under Vishwakarma Abhivruddhi Nigama,karnataka state kadugolla development corporation ltd under vishwakarma abhivruddhi nigama,Table 2.23,,110
+Karnataka VeerashaivaLingayath Development Corporation Limited,karnataka veerashaivalingayath development corporation limited,Table 2.23,,110
+Karnataka Maratha Communities Development Corporation Limited under Vividha Samudayagala Abhivridhi,karnataka maratha community development corporation limited under vividha samudayagala abhivridhi,Table 2.23,,110
+Karnataka Vokkaliga Community Development Corporation Limited,karnataka vokkaliga community development corporation limited,Table 2.23,,110
 Krishna Bhagya Jala Nigam Ltd.,krishna bhagya jala nigam ltd,Table 3.1,,117
 Karnataka Neeravari Nigama Ltd.,karnataka neeravari nigama ltd,Table 3.1,,117
+Karnataka Road Development Corporation Ltd.,karnataka road development corporation ltd,Table 3.1,,117
 Cauvery Neeravari Nigama Ltd.,cauvery neeravari nigama ltd,Table 3.1,,117
+Rajiv Gandhi Rural Housing Corporation Ltd.,rajiv gandhi rural housing corporation ltd,Table 3.1,,117
 Vishveshwaraya Jala Nigam Ltd.,vishveshwaraya jala nigam ltd,Table 3.1,,117
-109,109,Table 3.11,,125
-110,110,Table 3.11,,125
-112,112,Table 3.11,,125
-123,123,Table 3.11,,125
-H,h,Table 3.15,,130
-L,l,Table 3.15,,130
-P,p,Table 3.15,,130
-K D,k d,Table 3.15,,130
+Karnataka Skill Development Corporation.,karnataka skill development corporation,Table 3.1,,117
+Power Company of Karnataka,power company of karnataka,Table 3.1,,117
+Defined Contribution Pension Scheme for Government employees,defined contribution pension scheme for government employee,Table 3.2,3,117
+Claims outstanding at the beginning of the year,claim outstanding at the beginning of the year,Table 3.3,3,119
+Claims received during the year,claim received during the year,Table 3.3,3,119
+Refunds made during the year,refund made during the year,Table 3.3,3,119
+Balance outstanding at the end of year,balance outstanding at the end of year,Table 3.3,3,119
+Prior to 2021-22,prior to 2021 22,Table 3.4,,120
+2024-25 outstanding up to 31 March 2025,2024 25 outstanding up to 31 march 2025,Table 3.4,,120
+Up to 2023-24,up to 2023 24,Table 3.5,3,121
+8793,8793,Table 3.11,,125
+2024-25 Expenditure,2024 25 expenditure,Table 3.12,3,127
+ublic Works,ublic work,Table 3.15,,130
+ollegiate Educati,ollegiate educati,Table 3.15,,130
 K H D C,k h d c,Table 3.15,,130
 K D C,k d c,Table 3.15,,130
-K,k,Table 3.15,,130
+ESCOM,escom,Table 3.15,,130
+PTCL,ptcl,Table 3.15,,130
 A M s,a m s,Table 3.15,,130
-F,f,Table 3.15,,130
-H w,h w,Table 3.15,,130
-0-5,0 5,Table 3.16,,131
+isheries,ishery,Table 3.15,,130
+evenue,evenue,Table 3.15,,130
+5-10,5 10,Table 3.16,,131
+10-15,10 15,Table 3.16,,131
+Taxes on Agricultural Income,taxe on agricultural income,Appendix 1.1,,136
+Taxes on Goods and Passengers,taxe on good and passenger,Appendix 1.1,,136
+Loans and Advances from Government of India,loan and advance from government of india,Appendix 1.1,,136
+7. Contingency Fund Receipts,7 contingency fund receipt,Appendix 1.1,,136
+8. Public Account Receipts,8 public account receipt,,,137
+12. Disbursements of Loans and Advances,12 disbursement of loan and advance,,,137
+14. Repayment of Public Debt,14 repayment of public debt,,,137
+15. Appropriation to Contingency Fund,15 appropriation to contingency fund,,,137
+16. Total disbursement out of Consolidated Fund (13+14+15),16 total disbursement out of consolidated fund 13 14 15,,,137
+18. Public Account disbursements,18 public account disbursement,,,138
+19.Total disbursement by the State (16+17+18),19 total disbursement by the state 16 17 18,,,138
+24. Financial Assistance to local bodies etc.,24 financial assistance to local body etc,,,138
+29. Outstanding guarantees (year-end) (including interest),29 outstanding guarantee year end including interest,,,138
+30. Maximum amount guaranteed (year-end),30 maximum amount guaranteed year end,,,138
 "2,33,342.93",2 33 342 93,Appendix 1.2,,140
 "1,63,505.04",1 63 505 04,Appendix 1.2,,140
 "13,117.41",13 117 41,Appendix 1.2,,140
@@ -130,6 +220,7 @@ H w,h w,Table 3.15,,130
 "9,865.95",9 865 95,Appendix 1.2,,140
 "3,768.63",3 768 63,Appendix 1.2,,140
 "1,893.27",1 893 27,Appendix 1.2,,140
+II Revenue Deficit carried over to Sec.-B,ii revenue deficit carried over to sec b,,,141
 "83,942.63",83 942 63,,,141
 35.99,35 99,,,141
 306.11,306 11,,,141
@@ -183,13 +274,68 @@ H w,h w,Table 3.15,,130
 "9,271.57",9 271 57,,,145
 "(-)6,314.54",6 314 54,,,145
 (-)17.91,17 91,,,145
-18,18,Appendix 2.1,,147
-20,20,Appendix 2.1,,147
-21,21,Appendix 2.1,,147
-22,22,Appendix 2.1,,147
-23,23,Appendix 2.2,,148
-25,25,Appendix 2.2,,148
-27,27,Appendix 2.2,,148
-28,28,Appendix 2.2,,148
-29,29,Appendix 2.2,,148
-35,35,,,166
+01 - Agriculture and Horticulture,01 agriculture and horticulture,Appendix 2.1,,147
+02 - Animal Husbandry and Fisheries,02 animal husbandry and fishery,Appendix 2.1,,147
+03 - Finance,03 finance,Appendix 2.1,,147
+04 - Department of Personnel and Administrative,04 department of personnel and administrative,Appendix 2.1,,147
+05 - Home and Transport,05 home and transport,Appendix 2.1,,147
+06 - Infrastructure Development,06 infrastructure development,Appendix 2.1,,147
+07 - Rural Development and Panchayat Raj,07 rural development and panchayat raj,Appendix 2.1,,147
+"08 - Forest, Ecology and Environment",08 forest ecology and environment,Appendix 2.1,,147
+09 - Co-operation,09 co operation,Appendix 2.1,,147
+10 - Social Welfare,10 social welfare,Appendix 2.1,,147
+11 - Women and Child Development,11 women and child development,Appendix 2.1,,147
+14 - Revenue,14 revenue,Appendix 2.1,,147
+17 - Education,17 education,Appendix 2.1,,147
+19 - Urban Development and Housing,19 urban development and housing,Appendix 2.1,,147
+20 - Public Works,20 public work,Appendix 2.1,,147
+21 - Irrigation,21 irrigation,Appendix 2.1,,147
+22 - Health and Family Welfare,22 health and family welfare,Appendix 2.1,,147
+23 - Labour and Skill Development,23 labour and skill development,Appendix 2.1,,147
+24 - Energy,24 energy,Appendix 2.1,,147
+27 - Law,27 law,Appendix 2.1,,147
+28 - Parliamentary Affairs and Legislation,28 parliamentary affair and legislation,Appendix 2.1,,147
+Agriculture and Horticulture,agriculture and horticulture,Appendix 2.2,,148
+Animal Husbandry and Fisheries,animal husbandry and fishery,Appendix 2.2,,148
+Department of Personnel and Administrative Reforms,department of personnel and administrative reform,Appendix 2.2,,148
+Home and Transport,home and transport,Appendix 2.2,,148
+Infrastructure Development,infrastructure development,Appendix 2.2,,148
+Rural Development and Panchayat Raj,rural development and panchayat raj,Appendix 2.2,,148
+"Forest, Ecology and Environment",forest ecology and environment,Appendix 2.2,,148
+Social Welfare,social welfare,Appendix 2.2,,148
+Women and Child Development,women and child development,Appendix 2.2,,148
+"Information, Tourism and Youth Services",information tourism and youth service,Appendix 2.2,,148
+Food and Civil Supplies,food and civil supply,Appendix 2.2,,148
+Information Technology,information technology,Appendix 2.2,,148
+Education,education,Appendix 2.2,,148
+Commerce and Industries,commerce and industry,Appendix 2.2,,148
+Urban Development and Housing,urban development and housing,Appendix 2.2,,148
+Public Works,public work,Appendix 2.2,,148
+Irrigation,irrigation,Appendix 2.2,,148
+Health and Family Welfare,health and family welfare,Appendix 2.2,,148
+Labour and Skill Development,labour and skill development,Appendix 2.2,,148
+Kannada and Culture,kannada and culture,Appendix 2.2,,148
+"Planning, Statistics, Science and Technology",planning statistic science and technology,Appendix 2.2,,148
+Parliamentary Affairs and Legislation,parliamentary affair and legislation,Appendix 2.2,,148
+1 - Agriculture and Horticulture,1 agriculture and horticulture,Appendix 2.5,,152
+2 - Animal Husbandry and Fisheries,2 animal husbandry and fishery,Appendix 2.5,,152
+"12 - Information, Tourism and Youth Services",12 information tourism and youth service,Appendix 2.6,,153
+04 - Department of Personnel and Administrative Reforms,04 department of personnel and administrative reform,Appendix 2.6,,153
+11 Grant No. 17 - Education,11 grant no 17 education,Appendix 2.7,,154
+01 - Agriculture and Horticulture (2202),01 agriculture and horticulture 2202,Appendix 2.8,,156
+07 - Rural Development and Panchayat Raj (2515),07 rural development and panchayat raj 2515,Appendix 2.8,,156
+"08 - Forest, Ecology and Environment (2406)",08 forest ecology and environment 2406,Appendix 2.8,,156
+10 - Social Welfare (2225),10 social welfare 2225,Appendix 2.8,,156
+13 - Food and Civil Supplies (2408),13 food and civil supply 2408,Appendix 2.8,,156
+"14 - Revenue (2053, 2245)",14 revenue 2053 2245,Appendix 2.8,,156
+17 - Education (2202),17 education 2202,Appendix 2.8,,156
+"19 - Urban Development and Housing (2216, 3604)",19 urban development and housing 2216 3604,Appendix 2.8,,156
+20 - Public Works (2059),20 public work 2059,Appendix 2.8,,156
+22 - Health and Family Welfare (2210),22 health and family welfare 2210,Appendix 2.8,,156
+29 - Debt Servicing (2049),29 debt servicing 2049,Appendix 2.8,,156
+07 - Rural Development and,07 rural development and,Appendix 2.8,,156
+Panchayat Raj (4215),panchayat raj 4215,Appendix 2.8,,156
+19 - Urban Development and Housing (4217),19 urban development and housing 4217,Appendix 2.8,,156
+15 - Information Technology,15 information technology,Appendix 2.11,,160
+18 - Commerce and Industries,18 commerce and industry,Appendix 2.11,,160
+"26 - Planning, Statistics, Science and Technology",26 planning statistic science and technology,Appendix 2.11,,160

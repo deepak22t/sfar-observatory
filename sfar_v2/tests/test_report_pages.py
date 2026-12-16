@@ -109,7 +109,13 @@ def test_legacy_and_new_report_tables_keep_their_printed_columns(
         pages_to_extract={pdf_page},
     )
     table = next(table for table in tables if table.table_id_printed == "Table 1.2")
-    row = next(row for row in table.rows if row[0].text_as_printed == row_label)
+    label_idx = next(
+        (i, row)
+        for row in table.rows
+        for i, c in enumerate(row[:2])
+        if c.text_as_printed == row_label
+    )
+    col_i, row = label_idx
 
     assert len(table.headers) == expected_columns
-    assert [cell.text_as_printed for cell in row[1:] if cell.text_as_printed] == expected_values
+    assert [cell.text_as_printed for cell in row[col_i + 1 :] if cell.text_as_printed] == expected_values

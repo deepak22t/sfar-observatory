@@ -103,7 +103,7 @@ def validate_and_summarize(
     config: PipelineConfig,
 ) -> ValidationSummary:
     """Apply consensus + math gates to every table and verify cross-references."""
-    verified = 0
+    machine_passed = 0
     quarantined = 0
     consensus_ok_count = 0
     math_ok_count = 0
@@ -121,8 +121,8 @@ def validate_and_summarize(
             math_ok_count += 1
 
         if tab.consensus_passed and not math_errs:
-            tab.validation_status = ValidationStatus.VERIFIED
-            verified += 1
+            tab.validation_status = ValidationStatus.NEEDS_REVIEW
+            machine_passed += 1
         else:
             tab.validation_status = ValidationStatus.QUARANTINED
             quarantined += 1
@@ -143,7 +143,9 @@ def validate_and_summarize(
     return ValidationSummary(
         report_id=report_id,
         total_tables=total,
-        verified_tables=verified,
+        machine_check_passed_tables=machine_passed,
+        review_required_tables=total,
+        verified_tables=0,
         quarantined_tables=quarantined,
         consensus_rate_pct=round((consensus_ok_count / total) * 100.0, 2) if total else 100.0,
         math_pass_rate_pct=round((math_ok_count / total) * 100.0, 2) if total else 100.0,

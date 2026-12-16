@@ -1,0 +1,319 @@
+[
+  {
+    "table_uid": "SFAR_JH_2021_22_T002",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 25)",
+    "pdf_pages": [
+      25
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T005",
+    "table_id_printed": "Table 1.4",
+    "caption": "Table 1.4: Summarised position of Assets and Liabilities",
+    "pdf_pages": [
+      29
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (51 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Per cent increase': sum(leaves)=336.65 vs printed_total=14.25",
+      "Vertical roll-up mismatch in 'Per cent increase': sum(leaves)=40.10 vs printed_total=14.25"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T006",
+    "table_id_printed": "Table 1.5",
+    "caption": "Table 1.5: Compliance with the provisions of the State MTFP under the FRBM Act",
+    "pdf_pages": [
+      30
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 3, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T010",
+    "table_id_printed": "Table 1.9",
+    "caption": "Table 1.9: Components of outstanding liabilities as on 31 March 2023",
+    "pdf_pages": [
+      33
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (16 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Amount': sum(leaves)=236896.44 vs printed_total=118448.22"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T017",
+    "table_id_printed": "Table 3.7",
+    "caption": "Table 3.7: Summarised position of expenditure vis-à-vis budget",
+    "pdf_pages": [
+      93
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (45 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Original Grant/ Appropriation': sum(leaves)=202202.00 vs printed_total=101101.00",
+      "Vertical roll-up mismatch in 'Supplementary Grant/ Appropriation': sum(leaves)=33033.44 vs printed_total=16516.72",
+      "Vertical roll-up mismatch in 'Total': sum(leaves)=235235.44 vs printed_total=117617.72",
+      "Vertical roll-up mismatch in 'Expenditure': sum(leaves)=185967.04 vs printed_total=92983.52",
+      "Vertical roll-up mismatch in 'Net Savings': sum(leaves)=49268.40 vs printed_total=24634.20"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T023",
+    "table_id_printed": "Table 3.13",
+    "caption": "Table 3.13: Delay/non-submission of budget estimates by the field offices",
+    "pdf_pages": [
+      98
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=17 rows vs pdfplumber=16 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T029",
+    "table_id_printed": "Table 3.19",
+    "caption": "Table 3.19: Non-utilisation of funds under test-checked schemes",
+    "pdf_pages": [
+      103
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (60 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Balances as on 01.04.22 20.58 (C) 11.64 (S)': sum(leaves)=26.40 vs printed_total=58.62",
+      "Vertical roll-up mismatch in 'Balance as on 31.03.23 20.58 (C) 11.64 (S)': sum(leaves)=524.42 vs printed_total=556.64"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T036",
+    "table_id_printed": "Table 3.26",
+    "caption": "Table 3.26: Surrender of entire budget provision",
+    "pdf_pages": [
+      108
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T050",
+    "table_id_printed": "Table 4.13",
+    "caption": "Table 4.13: Significant receipts booked under Minor Head 800 – ‘Other",
+    "pdf_pages": [
+      126
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (68 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Per cent of total receipts': sum(leaves)=1235.00 vs printed_total=99.00"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T053",
+    "table_id_printed": "Table 4.16",
+    "caption": "Table 4.16: Compliance to Accounting Standards",
+    "pdf_pages": [
+      129
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T055",
+    "table_id_printed": "Table 5.1",
+    "caption": "Table 5.1: Details of turnover of SPSEs vis-a-vis GSDP of Jharkhand",
+    "pdf_pages": [
+      136
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (16 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=81.25 vs printed_total=6219.92"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T060",
+    "table_id_printed": "Table 5.5",
+    "caption": "Table 5.5: Interest coverage ratio of SPSEs",
+    "pdf_pages": [
+      140
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=7 rows vs pdfplumber=7 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T062",
+    "table_id_printed": "Table 5.7",
+    "caption": "Table 5.7: Return on Capital Employed",
+    "pdf_pages": [
+      141
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (30 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'EBIT (₹ in crore)': sum(leaves)=-15468.96 vs printed_total=-7734.48",
+      "Vertical roll-up mismatch in 'Capital Employed (₹ in crore)': sum(leaves)=62350.04 vs printed_total=31175.02",
+      "Vertical roll-up mismatch in 'RoCE (in per cent)': sum(leaves)=-129.25 vs printed_total=-24.81"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T071",
+    "table_id_printed": "Appendix 1.1",
+    "caption": "Appendix 1.1: Part B",
+    "pdf_pages": [
+      154
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T073",
+    "table_id_printed": "Appendix 2.2",
+    "caption": "Appendix 2.2",
+    "pdf_pages": [
+      158,
+      159,
+      160
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (224 numeric cells, overlap=1.00); same-region consensus (190 numeric cells, overlap=1.00); same-region consensus (83 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2018-19': sum(leaves)=1472980.36 vs printed_total=111.89",
+      "Vertical roll-up mismatch in '2019-20': sum(leaves)=1550177.31 vs printed_total=113.84",
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=1521325.85 vs printed_total=126.64",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=1740886.47 vs printed_total=105.59",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=1915802.67 vs printed_total=105.81"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T075",
+    "table_id_printed": "Appendix 3.1",
+    "caption": "Appendix 3.1",
+    "pdf_pages": [
+      162,
+      163
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (154 numeric cells, overlap=1.00); same-region consensus (77 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Expenditure': sum(leaves)=56569.54 vs printed_total=65569.54"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T078",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 166)",
+    "pdf_pages": [
+      166
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (108 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Original': sum(leaves)=34417.98 vs printed_total=82459.84",
+      "Vertical roll-up mismatch in 'Suppl.': sum(leaves)=6476.00 vs printed_total=13706.09",
+      "Vertical roll-up mismatch in 'Actual Expenditure': sum(leaves)=33065.83 vs printed_total=73256.53",
+      "Vertical roll-up mismatch in 'Savings': sum(leaves)=2914.12 vs printed_total=22909.40"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T082",
+    "table_id_printed": "Appendix 3.7",
+    "caption": "Appendix 3.7",
+    "pdf_pages": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 43, column 1; text mismatch at row 54, column 1; same-region consensus (60 numeric cells, overlap=1.00); text mismatch at row 52, column 1; text mismatch at row 44, column 1; same-region consensus (49 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Approved outlay 10.20 4.70 1.50': sum(leaves)=6900.48 vs printed_total=6950.13"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T084",
+    "table_id_printed": "Appendix 3.9",
+    "caption": "Appendix 3.9",
+    "pdf_pages": [
+      177
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (98 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Original': sum(leaves)=294.22 vs printed_total=296.22"
+    ]
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T088",
+    "table_id_printed": "Appendix 3.13",
+    "caption": "Appendix 3.13",
+    "pdf_pages": [
+      181
+    ],
+    "consensus_passed": false,
+    "consensus_note": "numeric mismatch at row 3, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T099",
+    "table_id_printed": "Appendix 4.2",
+    "caption": "Appendix 4.2",
+    "pdf_pages": [
+      192,
+      193
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 2; numeric mismatch at row 29, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T102",
+    "table_id_printed": "Appendix 4.4",
+    "caption": "Appendix 4.4",
+    "pdf_pages": [
+      196,
+      197
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 45, column 2; text mismatch at row 44, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T104",
+    "table_id_printed": "Appendix 4.5",
+    "caption": "Appendix 4.5",
+    "pdf_pages": [
+      199,
+      200
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus; no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_JH_2021_22_T108",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 204)",
+    "pdf_pages": [
+      204,
+      205,
+      206,
+      207
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus; no numeric evidence for consensus; no numeric evidence for consensus; no numeric evidence for consensus",
+    "validation_errors": []
+  }
+]

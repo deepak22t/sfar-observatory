@@ -55,6 +55,19 @@ def _clean_cell_text(val: object) -> str:
     return " ".join(str(val).replace("\r", " ").split())
 
 
+def _is_serial_token(txt: str) -> bool:
+    s = txt.strip("().[] ")
+    if not s:
+        return True
+    if s.isdigit() and len(s) <= 3:
+        return True
+    if len(s) <= 4 and all(ch in "ivxlcdmIVXLCDM" for ch in s):
+        return True
+    if len(s) == 1 and s.isalpha():
+        return True
+    return False
+
+
 def _is_total_row_label(label: str) -> bool:
     norm = normalize_label(label)
     return norm.startswith("total") or norm.startswith("grand total") or norm.startswith("sub total") or norm.startswith("net ")
@@ -159,26 +172,44 @@ def _stitch_wrapped_label_rows(
     stitched_pages: list[list[int]] = []
 
     for row, row_boxes, row_pages in zip(rows, boxes, source_pages):
-        label = row[0].strip() if row else ""
-        has_values = any(value.strip() for value in row[1:])
+        label_col = 0
+        if row and len(row) > 1 and _is_serial_token(row[0]) and row[1].strip():
+            label_col = 1
+        label = row[label_col].strip() if label_col < len(row) else ""
+        has_values = any(
+            value.strip()
+            for c_idx, value in enumerate(row)
+            if c_idx != label_col and not (c_idx == 0 and _is_serial_token(value))
+        )
         words = label.split()
-        looks_wrapped = label and (len(words) <= 2 or label[0].islower())
+        looks_wrapped = bool(label) and (len(words) <= 5 or label[0].islower())
+        is_subheader = any(
+            k in label.lower()
+            for k in ("growth", "rate of growth", "year-on-year", "buoyancy", "per cent", "percentage")
+        )
         if (
             stitched_rows
             and looks_wrapped
             and not has_values
-            and any(value.strip() for value in stitched_rows[-1][1:])
+            and not is_subheader
+            and label_col < len(stitched_rows[-1])
+            and stitched_rows[-1][label_col].strip()
+            and any(
+                value.strip()
+                for c_idx, value in enumerate(stitched_rows[-1])
+                if c_idx != label_col and not (c_idx == 0 and _is_serial_token(value))
+            )
         ):
-            previous = stitched_rows[-1][0].rstrip()
+            previous = stitched_rows[-1][label_col].rstrip()
             if previous.endswith("-"):
-                stitched_rows[-1][0] = previous[:-1] + label.lstrip()
+                stitched_rows[-1][label_col] = previous[:-1] + label.lstrip()
             else:
-                stitched_rows[-1][0] = f"{previous} {label}".strip()
+                stitched_rows[-1][label_col] = f"{previous} {label}".strip()
 
-            old_box = stitched_boxes[-1][0] if stitched_boxes[-1] else None
-            new_box = row_boxes[0] if row_boxes else None
+            old_box = stitched_boxes[-1][label_col] if label_col < len(stitched_boxes[-1]) else None
+            new_box = row_boxes[label_col] if label_col < len(row_boxes) else None
             if old_box and new_box:
-                stitched_boxes[-1][0] = BBox(
+                stitched_boxes[-1][label_col] = BBox(
                     x0=min(old_box.x0, new_box.x0),
                     y0=min(old_box.y0, new_box.y0),
                     x1=max(old_box.x1, new_box.x1),
@@ -562,10 +593,11 @@ def extract_and_stitch_tables(
         # Canonical indicator resolution for each row label
         mappings: list[dict[str, object]] = []
         for r_i, row in enumerate(cells):
-            label = row[0].text_as_printed
-            if not label or _is_total_row_label(label):
+            c0 = row[0].text_as_printed.strip() if row else ""
+            label = c0 if (c0 and not _is_serial_token(c0)) else (row[1].text_as_printed.strip() if len(row) > 1 else c0)
+            if not label or len(label) < 4 or _is_serial_token(label) or _is_total_row_label(label):
                 continue
-            match = catalogue.resolve_label(label, fuzzy_threshold=config.fuzzy_match_threshold)
+            match = catalogue.resolve_label(label, fuzzy_threshold=max(config.fuzzy_match_threshold, 90.0))
             if match:
                 mappings.append(
                     {

@@ -1,0 +1,2287 @@
+[
+  {
+    "table_uid": "SFAR_MH_2023_24_T001",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 27)",
+    "pdf_pages": [
+      27
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T002",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 32)",
+    "pdf_pages": [
+      32
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T003",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 34)",
+    "pdf_pages": [
+      34
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 6",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T004",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 35)",
+    "pdf_pages": [
+      35
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 6",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T005",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 36)",
+    "pdf_pages": [
+      36
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T006",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 38)",
+    "pdf_pages": [
+      38
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=15 rows vs pdfplumber=30 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T007",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 39)",
+    "pdf_pages": [
+      39
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T008",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 39)",
+    "pdf_pages": [
+      39
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 8",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T009",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 43)",
+    "pdf_pages": [
+      43
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 6",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T010",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 44)",
+    "pdf_pages": [
+      44
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T011",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 45)",
+    "pdf_pages": [
+      45
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T012",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 49)",
+    "pdf_pages": [
+      49
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 4, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T013",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 49)",
+    "pdf_pages": [
+      49
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T014",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 50)",
+    "pdf_pages": [
+      50
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T015",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 53)",
+    "pdf_pages": [
+      53
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T016",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 56)",
+    "pdf_pages": [
+      56
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 9",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T017",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 57)",
+    "pdf_pages": [
+      57
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 4",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T018",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 58)",
+    "pdf_pages": [
+      58
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 4",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T019",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 58)",
+    "pdf_pages": [
+      58
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T020",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 59)",
+    "pdf_pages": [
+      59
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T021",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 59)",
+    "pdf_pages": [
+      59
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 2, column 18",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T022",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 61)",
+    "pdf_pages": [
+      61
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T023",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 61)",
+    "pdf_pages": [
+      61
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T024",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 62)",
+    "pdf_pages": [
+      62
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T025",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 62)",
+    "pdf_pages": [
+      62
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T026",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 64)",
+    "pdf_pages": [
+      64
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 7",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T027",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 65)",
+    "pdf_pages": [
+      65
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 7",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T028",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 66)",
+    "pdf_pages": [
+      66
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T029",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 67)",
+    "pdf_pages": [
+      67
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T030",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 68)",
+    "pdf_pages": [
+      68
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T031",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 69)",
+    "pdf_pages": [
+      69
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T032",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 71)",
+    "pdf_pages": [
+      71
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T033",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 72)",
+    "pdf_pages": [
+      72
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T034",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 73)",
+    "pdf_pages": [
+      73
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T035",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 74)",
+    "pdf_pages": [
+      74
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T036",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 76)",
+    "pdf_pages": [
+      76
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T037",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 77)",
+    "pdf_pages": [
+      77
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 2, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T038",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 78)",
+    "pdf_pages": [
+      78
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 2, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T039",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 79)",
+    "pdf_pages": [
+      79
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T040",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 80)",
+    "pdf_pages": [
+      80
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T041",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 81)",
+    "pdf_pages": [
+      81
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T042",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 82)",
+    "pdf_pages": [
+      82
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T043",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 82)",
+    "pdf_pages": [
+      82
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T044",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 83)",
+    "pdf_pages": [
+      83
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T045",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 83)",
+    "pdf_pages": [
+      83
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 14",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T046",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 85)",
+    "pdf_pages": [
+      85
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T047",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 88)",
+    "pdf_pages": [
+      88
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T048",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 88)",
+    "pdf_pages": [
+      88
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T049",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 94)",
+    "pdf_pages": [
+      94
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T050",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 96)",
+    "pdf_pages": [
+      96
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T051",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 97)",
+    "pdf_pages": [
+      97
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T052",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 97)",
+    "pdf_pages": [
+      97
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 3, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T053",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 98)",
+    "pdf_pages": [
+      98
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=10 rows vs pdfplumber=13 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T054",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 99)",
+    "pdf_pages": [
+      99
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T055",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 100)",
+    "pdf_pages": [
+      100
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T056",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 101)",
+    "pdf_pages": [
+      101
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 3, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T057",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 102)",
+    "pdf_pages": [
+      102
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 2, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T058",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 103)",
+    "pdf_pages": [
+      103
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 2, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T059",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 104)",
+    "pdf_pages": [
+      104
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no matching table region (overlap=0.46)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T060",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 107)",
+    "pdf_pages": [
+      107
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no matching table region (overlap=0.39)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T061",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 108)",
+    "pdf_pages": [
+      108
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T062",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 109)",
+    "pdf_pages": [
+      109
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T063",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 110)",
+    "pdf_pages": [
+      110
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T064",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 111)",
+    "pdf_pages": [
+      111
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T065",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 112)",
+    "pdf_pages": [
+      112
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T066",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 112)",
+    "pdf_pages": [
+      112
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T067",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 113)",
+    "pdf_pages": [
+      113
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T068",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 115)",
+    "pdf_pages": [
+      115
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 4",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T069",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 116)",
+    "pdf_pages": [
+      116
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 4",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T070",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 124)",
+    "pdf_pages": [
+      124
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=5 rows vs pdfplumber=5 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T071",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 125)",
+    "pdf_pages": [
+      125
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T072",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 126)",
+    "pdf_pages": [
+      126
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=11 rows vs pdfplumber=10 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T073",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 126)",
+    "pdf_pages": [
+      126
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no matching table region (overlap=0.50)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T074",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 128)",
+    "pdf_pages": [
+      128
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=19 rows vs pdfplumber=18 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T075",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 129)",
+    "pdf_pages": [
+      129
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 4",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T076",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 130)",
+    "pdf_pages": [
+      130
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 4",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T077",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 133)",
+    "pdf_pages": [
+      133
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T078",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 134)",
+    "pdf_pages": [
+      134
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 11",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T079",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 135)",
+    "pdf_pages": [
+      135
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T080",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 136)",
+    "pdf_pages": [
+      136
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T081",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 137)",
+    "pdf_pages": [
+      137
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=6 rows vs pdfplumber=5 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T082",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 138)",
+    "pdf_pages": [
+      138
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=16 rows vs pdfplumber=15 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T083",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 139)",
+    "pdf_pages": [
+      139
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 5, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T084",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 140)",
+    "pdf_pages": [
+      140
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T085",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 141)",
+    "pdf_pages": [
+      141
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T086",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 142)",
+    "pdf_pages": [
+      142
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T087",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 145)",
+    "pdf_pages": [
+      145
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T088",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 146)",
+    "pdf_pages": [
+      146
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 8",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T089",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 146)",
+    "pdf_pages": [
+      146
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 8",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T090",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 147)",
+    "pdf_pages": [
+      147
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T091",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 147)",
+    "pdf_pages": [
+      147
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 7",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T092",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 148)",
+    "pdf_pages": [
+      148
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T093",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 148)",
+    "pdf_pages": [
+      148
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no matching table region (overlap=0.19)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T094",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 149)",
+    "pdf_pages": [
+      149
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T095",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 155)",
+    "pdf_pages": [
+      155
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 7",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T096",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 156)",
+    "pdf_pages": [
+      156
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T097",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 156)",
+    "pdf_pages": [
+      156
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T098",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 157)",
+    "pdf_pages": [
+      157
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T099",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 158)",
+    "pdf_pages": [
+      158
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T100",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 159)",
+    "pdf_pages": [
+      159
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no matching table region (overlap=0.27)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T101",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 161)",
+    "pdf_pages": [
+      161
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T102",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 162)",
+    "pdf_pages": [
+      162
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T103",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 163)",
+    "pdf_pages": [
+      163
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T104",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 163)",
+    "pdf_pages": [
+      163
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T105",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 164)",
+    "pdf_pages": [
+      164
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T106",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 165)",
+    "pdf_pages": [
+      165
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T107",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 166)",
+    "pdf_pages": [
+      166
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T108",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 167)",
+    "pdf_pages": [
+      167
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T109",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 168)",
+    "pdf_pages": [
+      168
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T110",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 169)",
+    "pdf_pages": [
+      169
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T111",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 170)",
+    "pdf_pages": [
+      170
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T112",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 171)",
+    "pdf_pages": [
+      171
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T113",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 173)",
+    "pdf_pages": [
+      173
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T114",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 174)",
+    "pdf_pages": [
+      174
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 4",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T115",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 181)",
+    "pdf_pages": [
+      181,
+      182
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1; text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T116",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 183)",
+    "pdf_pages": [
+      183
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T117",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 184)",
+    "pdf_pages": [
+      184
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T118",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 185)",
+    "pdf_pages": [
+      185
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T119",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 186)",
+    "pdf_pages": [
+      186,
+      187
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1; text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T120",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 188)",
+    "pdf_pages": [
+      188,
+      189
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1; text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T121",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 190)",
+    "pdf_pages": [
+      190
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T122",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 191)",
+    "pdf_pages": [
+      191
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T123",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 192)",
+    "pdf_pages": [
+      192,
+      193,
+      194
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1; text mismatch at row 0, column 1; text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T124",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 195)",
+    "pdf_pages": [
+      195
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T125",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 196)",
+    "pdf_pages": [
+      196
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T126",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 197)",
+    "pdf_pages": [
+      197
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T127",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 198)",
+    "pdf_pages": [
+      198
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T128",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 199)",
+    "pdf_pages": [
+      199,
+      200
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1; text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T129",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 201)",
+    "pdf_pages": [
+      201,
+      202,
+      203
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=26 rows vs pdfplumber=22 rows; shape mismatch fitz=25 rows vs pdfplumber=24 rows; shape mismatch fitz=9 rows vs pdfplumber=8 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T130",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 204)",
+    "pdf_pages": [
+      204
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T131",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 205)",
+    "pdf_pages": [
+      205
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T132",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 206)",
+    "pdf_pages": [
+      206
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T133",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 207)",
+    "pdf_pages": [
+      207,
+      208
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1; text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T134",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 209)",
+    "pdf_pages": [
+      209,
+      210,
+      211
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1; text mismatch at row 0, column 1; text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T135",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 212)",
+    "pdf_pages": [
+      212,
+      213
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1; text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T136",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 214)",
+    "pdf_pages": [
+      214
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T137",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 215)",
+    "pdf_pages": [
+      215
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T138",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 216)",
+    "pdf_pages": [
+      216
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T139",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 217)",
+    "pdf_pages": [
+      217
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T140",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 218)",
+    "pdf_pages": [
+      218
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T141",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 219)",
+    "pdf_pages": [
+      219
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T142",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 220)",
+    "pdf_pages": [
+      220
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T143",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 221)",
+    "pdf_pages": [
+      221
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T144",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 222)",
+    "pdf_pages": [
+      222
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T145",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 223)",
+    "pdf_pages": [
+      223
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T146",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 224)",
+    "pdf_pages": [
+      224,
+      225
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0; text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T147",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 226)",
+    "pdf_pages": [
+      226
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 2, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T148",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 227)",
+    "pdf_pages": [
+      227
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T149",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 227)",
+    "pdf_pages": [
+      227
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no matching table region (overlap=0.19)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T150",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 228)",
+    "pdf_pages": [
+      228
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T151",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 229)",
+    "pdf_pages": [
+      229,
+      230
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 1; text mismatch at row 1, column 6",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T152",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 231)",
+    "pdf_pages": [
+      231,
+      232
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1; text mismatch at row 2, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T153",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 233)",
+    "pdf_pages": [
+      233
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T154",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 234)",
+    "pdf_pages": [
+      234
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T155",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 235)",
+    "pdf_pages": [
+      235
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T156",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 236)",
+    "pdf_pages": [
+      236
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T157",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 237)",
+    "pdf_pages": [
+      237
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T159",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 267)",
+    "pdf_pages": [
+      267
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T160",
+    "table_id_printed": "Table 1.2",
+    "caption": "Table 1.2: Actual vis-à-vis Budget Estimates",
+    "pdf_pages": [
+      269
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 16",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T161",
+    "table_id_printed": "Table 1.3",
+    "caption": "Table 1.3: Summarized position of Assets and Liabilities",
+    "pdf_pages": [
+      270
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 20, column 16",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T163",
+    "table_id_printed": "Table 1.4(a)",
+    "caption": "Table 1.4(a): Trend analysis of key fiscal targets prescribed in the Act during 2019-20 to 2023-24",
+    "pdf_pages": [
+      272
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=8 rows vs pdfplumber=27 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T168",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 283)",
+    "pdf_pages": [
+      283
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T177",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 291)",
+    "pdf_pages": [
+      291
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (18 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2019-20': sum(leaves)=9103.73 vs printed_total=14297.00",
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=11197.13 vs printed_total=15975.46",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=10011.77 vs printed_total=19306.70",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=11883.12 vs printed_total=16776.41",
+      "Vertical roll-up mismatch in '2023-24 BE': sum(leaves)=14619.70 vs printed_total=24169.70",
+      "Vertical roll-up mismatch in 'Actual': sum(leaves)=15827.97 vs printed_total=20857.94"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T181",
+    "table_id_printed": "Table 2.11",
+    "caption": "Table 2.11: Grants-in-aid released by GoI as per recommendation of Fifteenth Finance Commission",
+    "pdf_pages": [
+      295
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (40 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Recommendation': sum(leaves)=19799.00 vs printed_total=12966.00",
+      "Vertical roll-up mismatch in '': sum(leaves)=14907.01 vs printed_total=9902.73",
+      "Vertical roll-up mismatch in '': sum(leaves)=14907.01 vs printed_total=9902.73"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T190",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 302)",
+    "pdf_pages": [
+      302
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (80 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2019-20': sum(leaves)=117.75 vs printed_total=15.10",
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=123.85 vs printed_total=9.21",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=116.05 vs printed_total=10.32",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=109.02 vs printed_total=10.15",
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=108.50 vs printed_total=8.98"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T199",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 312)",
+    "pdf_pages": [
+      312
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (40 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2019-20': sum(leaves)=1890.04 vs printed_total=19305.08",
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=1826.30 vs printed_total=13743.68",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=6586.73 vs printed_total=18843.34",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=11233.52 vs printed_total=21493.24",
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=-7238.26 vs printed_total=13144.70"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T203",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 319)",
+    "pdf_pages": [
+      319
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (45 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2019-20': sum(leaves)=2730023.34 vs printed_total=87212.01",
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=2689882.98 vs printed_total=103396.91",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=3225970.79 vs printed_total=98530.72",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=3731437.84 vs printed_total=108369.61",
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=4139882.52 vs printed_total=114534.96"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T204",
+    "table_id_printed": "Table 2.30",
+    "caption": "Table 2.30: Receipts and Disbursements under components financing the Fiscal Deficit in 2023-24",
+    "pdf_pages": [
+      321
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=16 rows vs pdfplumber=16 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T205",
+    "table_id_printed": "Table 2.31",
+    "caption": "Table 2.31: Components of Fiscal deficit and its financing pattern",
+    "pdf_pages": [
+      321
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=9 rows vs pdfplumber=9 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T213",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 330)",
+    "pdf_pages": [
+      330
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no matching table region (overlap=0.36)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T223",
+    "table_id_printed": "Table 3.1",
+    "caption": "Table 3.1: Budget provision, disbursement and savings during 2023-24",
+    "pdf_pages": [
+      344
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=5 rows vs pdfplumber=4 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T226",
+    "table_id_printed": "Table 3.4",
+    "caption": "Table 3.4: Deviation of outturn as compared with RE",
+    "pdf_pages": [
+      346
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=12 rows vs pdfplumber=11 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T227",
+    "table_id_printed": "Table 3.5",
+    "caption": "Table 3.5: Grants having savings of more than ₹ 1,000 crore where Supplementary",
+    "pdf_pages": [
+      347
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=13 rows vs pdfplumber=12 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T230",
+    "table_id_printed": "Table 3.7",
+    "caption": "Table 3.7: Persistent saving under Grant O-4 - Other Rural Development Programmes",
+    "pdf_pages": [
+      352
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T233",
+    "table_id_printed": "Table 3.10",
+    "caption": "Table 3.10: Misclassification of Grants-in-Aid as Capital expenditure",
+    "pdf_pages": [
+      354
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (25 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2019-20': sum(leaves)=1580.59 vs printed_total=338690.64",
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=1423.66 vs printed_total=342638.31",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=1662.63 vs printed_total=398792.31",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=3440.70 vs printed_total=473922.42",
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=3544.73 vs printed_total=521898.02"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T234",
+    "table_id_printed": "Table 3.11",
+    "caption": "Table 3.11: Lumpsum Budgetary Provisions",
+    "pdf_pages": [
+      355
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=7 rows vs pdfplumber=6 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T235",
+    "table_id_printed": "Table 3.12",
+    "caption": "Table 3.12: Summarised position of actual Expenditure vis-à-vis Budget (Original/Supplementary)",
+    "pdf_pages": [
+      356
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 0",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '₹ in crore) Savings (in Per cent)': sum(leaves)=150.61 vs printed_total=19.82"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T237",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 359)",
+    "pdf_pages": [
+      359
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T242",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 363)",
+    "pdf_pages": [
+      363
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T245",
+    "table_id_printed": "Table 3.19",
+    "caption": "Table 3.19: Sub-head wise substantial saving under Grant ZE 01",
+    "pdf_pages": [
+      364
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=24 rows vs pdfplumber=17 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T247",
+    "table_id_printed": "Table 4.1",
+    "caption": "Table 4.1: Non-discharge of liability in respect of interest towards interest bearing deposits/ reserve funds",
+    "pdf_pages": [
+      370
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 2",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T248",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 371)",
+    "pdf_pages": [
+      371
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (9 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'Opening Balance as on 01/04/2023': sum(leaves)=561.22 vs printed_total=12881.59",
+      "Vertical roll-up mismatch in 'Interest due Interest due': sum(leaves)=13.19 vs printed_total=764.76",
+      "Vertical roll-up mismatch in 'Interest paid': sum(leaves)=0.00 vs printed_total=212.37"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T254",
+    "table_id_printed": "Table 4.7",
+    "caption": "Table 4.7: Significant expenditure booked under Minor Head 800 – Other Expenditure",
+    "pdf_pages": [
+      377
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=12 rows vs pdfplumber=12 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T260",
+    "table_id_printed": "Table 4.11",
+    "caption": "Table 4.11: Unreconciled difference of Cash Balance",
+    "pdf_pages": [
+      382
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T261",
+    "table_id_printed": "Table 4.12",
+    "caption": "Table 4.12: Compliance with Accounting Standards",
+    "pdf_pages": [
+      383
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T267",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 395)",
+    "pdf_pages": [
+      395
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 3, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T268",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 396)",
+    "pdf_pages": [
+      396
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=29 rows vs pdfplumber=28 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T269",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 397)",
+    "pdf_pages": [
+      397
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 1",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '2019-20': sum(leaves)=21.76 vs printed_total=119.60",
+      "Vertical roll-up mismatch in '2020-21': sum(leaves)=21.42 vs printed_total=127.15",
+      "Vertical roll-up mismatch in '2021-22': sum(leaves)=22.05 vs printed_total=119.65",
+      "Vertical roll-up mismatch in '2022-23': sum(leaves)=22.72 vs printed_total=116.82",
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=22.66 vs printed_total=121.20"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T270",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 398)",
+    "pdf_pages": [
+      398
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no matching table region (overlap=0.32)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T271",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 398)",
+    "pdf_pages": [
+      398
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=18 rows vs pdfplumber=34 rows",
+    "validation_errors": [
+      "Vertical roll-up mismatch in 'All India': sum(leaves)=31.90 vs printed_total=10.00",
+      "Vertical roll-up mismatch in '2022-23 to 2023-24 Growth Average of General States': sum(leaves)=30.43 vs printed_total=10.56",
+      "Vertical roll-up mismatch in 'Maharashtra': sum(leaves)=61.84 vs printed_total=10.12"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T273",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 401)",
+    "pdf_pages": [
+      401,
+      402
+    ],
+    "consensus_passed": false,
+    "consensus_note": "same-region consensus (160 numeric cells, overlap=1.00); shape mismatch fitz=21 rows vs pdfplumber=19 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T277",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 409)",
+    "pdf_pages": [
+      409
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 2, column 1",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T279",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 412)",
+    "pdf_pages": [
+      412,
+      413
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus; no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T280",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 414)",
+    "pdf_pages": [
+      414,
+      415
+    ],
+    "consensus_passed": false,
+    "consensus_note": "shape mismatch fitz=46 rows vs pdfplumber=46 rows; numeric mismatch at row 15, column 8",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T283",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 419)",
+    "pdf_pages": [
+      419,
+      420
+    ],
+    "consensus_passed": false,
+    "consensus_note": "same-region consensus (145 numeric cells, overlap=1.00); text mismatch at row 4, column 13",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T286",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 423)",
+    "pdf_pages": [
+      423,
+      424
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (105 numeric cells, overlap=1.00); same-region consensus (57 numeric cells, overlap=1.00)",
+    "validation_errors": [
+      "Vertical roll-up mismatch in '': sum(leaves)=115814.43 vs printed_total=211028.16",
+      "Vertical roll-up mismatch in '': sum(leaves)=11740.99 vs printed_total=13977.27",
+      "Vertical roll-up mismatch in '': sum(leaves)=20787.28 vs printed_total=26207.65",
+      "Vertical roll-up mismatch in '': sum(leaves)=21170.50 vs printed_total=34241.07",
+      "Vertical roll-up mismatch in '': sum(leaves)=62116.74 vs printed_total=136602.17",
+      "Vertical roll-up mismatch in '': sum(leaves)=1057.92 vs printed_total=64.73",
+      "Vertical roll-up mismatch in '': sum(leaves)=39024.38 vs printed_total=98130.12",
+      "Vertical roll-up mismatch in '': sum(leaves)=683.19 vs printed_total=46.50"
+    ]
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T293",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 433)",
+    "pdf_pages": [
+      433,
+      434
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 5, column 9; text mismatch at row 1, column 12",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T294",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 435)",
+    "pdf_pages": [
+      435,
+      436
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 7; text mismatch at row 1, column 7",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T295",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 437)",
+    "pdf_pages": [
+      437
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 1, column 7",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_MH_2023_24_T300",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 444)",
+    "pdf_pages": [
+      444,
+      445,
+      446,
+      447
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus; no numeric evidence for consensus; no numeric evidence for consensus; no numeric evidence for consensus",
+    "validation_errors": []
+  }
+]

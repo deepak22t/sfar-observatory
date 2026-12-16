@@ -8,7 +8,7 @@
       31
     ],
     "consensus_passed": false,
-    "consensus_note": "consensus ok (60/60 numeric cells matched); shape fitz=(13x8) vs plumber=(2x6)",
+    "consensus_note": "same-region consensus (60 numeric cells, overlap=1.00); shape mismatch fitz=13 rows vs pdfplumber=14 rows",
     "validation_errors": []
   },
   {
@@ -19,11 +19,11 @@
       33
     ],
     "consensus_passed": true,
-    "consensus_note": "consensus ok (9/9 numeric cells matched)",
+    "consensus_note": "same-region consensus (9 numeric cells, overlap=1.00)",
     "validation_errors": [
-      "Vertical roll-up mismatch in '': sum(leaves)=2938.93 vs printed_total=661994.45",
-      "Vertical roll-up mismatch in '': sum(leaves)=926.15 vs printed_total=721646.47",
-      "Vertical roll-up mismatch in '': sum(leaves)=-68.49 vs printed_total=9.01"
+      "Vertical roll-up mismatch in '2023-24': sum(leaves)=2938.93 vs printed_total=661994.45",
+      "Vertical roll-up mismatch in '2024-25': sum(leaves)=926.15 vs printed_total=721646.47",
+      "Vertical roll-up mismatch in 'Per cent increase/ decrease': sum(leaves)=-68.49 vs printed_total=9.01"
     ]
   },
   {
@@ -34,7 +34,18 @@
       34
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(10x19) vs plumber=(6x19)",
+    "consensus_note": "shape mismatch fitz=10 rows vs pdfplumber=10 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T009",
+    "table_id_printed": "Table 1.6(a)",
+    "caption": "Table 1.6(a): Irregularities in collection of Revenue",
+    "pdf_pages": [
+      39
+    ],
+    "consensus_passed": false,
+    "consensus_note": "numeric mismatch at row 2, column 10",
     "validation_errors": []
   },
   {
@@ -45,7 +56,7 @@
       41
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(10x17) vs plumber=(10x26)",
+    "consensus_note": "shape mismatch fitz=10 rows vs pdfplumber=10 rows",
     "validation_errors": []
   },
   {
@@ -56,7 +67,7 @@
       42
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(12x29) vs plumber=(12x32)",
+    "consensus_note": "shape mismatch fitz=12 rows vs pdfplumber=12 rows",
     "validation_errors": []
   },
   {
@@ -67,7 +78,18 @@
       43
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(21x29) vs plumber=(21x33)",
+    "consensus_note": "shape mismatch fitz=21 rows vs pdfplumber=21 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T016",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 45)",
+    "pdf_pages": [
+      45
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 10",
     "validation_errors": []
   },
   {
@@ -78,7 +100,7 @@
       46
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(10x31) vs plumber=(10x33)",
+    "consensus_note": "shape mismatch fitz=10 rows vs pdfplumber=10 rows",
     "validation_errors": []
   },
   {
@@ -89,7 +111,7 @@
       51
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(8x25) vs plumber=(8x32)",
+    "consensus_note": "shape mismatch fitz=8 rows vs pdfplumber=8 rows",
     "validation_errors": []
   },
   {
@@ -100,9 +122,9 @@
       54
     ],
     "consensus_passed": true,
-    "consensus_note": "consensus ok (21/21 numeric cells matched)",
+    "consensus_note": "same-region consensus (21 numeric cells, overlap=1.00)",
     "validation_errors": [
-      "Vertical roll-up mismatch in '': sum(leaves)=52009.41 vs printed_total=55009.41"
+      "Vertical roll-up mismatch in 'Total Budget': sum(leaves)=52009.41 vs printed_total=55009.41"
     ]
   },
   {
@@ -113,7 +135,7 @@
       59
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(9x23) vs plumber=(3x19)",
+    "consensus_note": "shape mismatch fitz=9 rows vs pdfplumber=9 rows",
     "validation_errors": []
   },
   {
@@ -124,7 +146,7 @@
       66
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(11x11) vs plumber=(12x15)",
+    "consensus_note": "shape mismatch fitz=11 rows vs pdfplumber=12 rows",
     "validation_errors": []
   },
   {
@@ -135,8 +157,8 @@
       68,
       69
     ],
-    "consensus_passed": true,
-    "consensus_note": "consensus ok (60/60 numeric cells matched); consensus ok (120/120 numeric cells matched)",
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 11, column 0; same-region consensus (120 numeric cells, overlap=1.00)",
     "validation_errors": [
       "Vertical roll-up mismatch in '2015-16': sum(leaves)=1587463.05 vs printed_total=4110.00",
       "Vertical roll-up mismatch in '2016-17': sum(leaves)=1861355.06 vs printed_total=7420.00",
@@ -158,7 +180,31 @@
       71
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(9x32) vs plumber=(8x19)",
+    "consensus_note": "shape mismatch fitz=9 rows vs pdfplumber=9 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T039",
+    "table_id_printed": "Table 1.31",
+    "caption": "Table 1.31: Compliance with provisions of State FRBM Act post Audit",
+    "pdf_pages": [
+      73,
+      74
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus; same-region consensus (50 numeric cells, overlap=1.00)",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T040",
+    "table_id_printed": "Table 1.32",
+    "caption": "Table 1.32: Trends in Debt Sustainability Indicators",
+    "pdf_pages": [
+      77,
+      78
+    ],
+    "consensus_passed": false,
+    "consensus_note": "same-region consensus (179 numeric cells, overlap=1.00); text mismatch at row 17, column 1",
     "validation_errors": []
   },
   {
@@ -169,9 +215,26 @@
       81
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(10x8) vs plumber=(3x18)",
+    "consensus_note": "shape mismatch fitz=10 rows vs pdfplumber=11 rows",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T054",
+    "table_id_printed": "Table 2.9",
+    "caption": "Table 2.9: Excess Supplementary Provision under Grant 10 during 2024-25",
+    "pdf_pages": [
+      96,
+      97
+    ],
+    "consensus_passed": true,
+    "consensus_note": "same-region consensus (15 numeric cells, overlap=1.00); same-region consensus (20 numeric cells, overlap=1.00)",
     "validation_errors": [
-      "Vertical roll-up mismatch in 'No. of cases': sum(leaves)=20534.00 vs printed_total=18509.00"
+      "Horizontal provision mismatch at row 0 ('2225-03-001-0-05-103 Grant-in-Aid General'): 191.0 + 142.83 != 54.09",
+      "Horizontal provision mismatch at row 1 ('2225-02-197-6-04-300'): 30.0 + 23.33 != 11.67",
+      "Horizontal provision mismatch at row 3 ('4225-03-277-7-01-132 Capital Expenses'): 0.01 + 13.03 != 10.01",
+      "Horizontal provision mismatch at row 4 ('2225-02-197-6-03-300 Lumpsum ZP'): 120.0 + 10.0 != 5.0",
+      "Horizontal provision mismatch at row 5 ('2225-04-102-0-10-059 Other Expenses'): 135.0 + 35.2 != 4.5",
+      "Horizontal provision mismatch at row 6 ('Total'): 476.01 + 224.39 != 85.27"
     ]
   },
   {
@@ -183,11 +246,55 @@
       101
     ],
     "consensus_passed": true,
-    "consensus_note": "consensus ok (12/12 numeric cells matched); consensus ok (8/8 numeric cells matched)",
+    "consensus_note": "same-region consensus (12 numeric cells, overlap=1.00); same-region consensus (8 numeric cells, overlap=1.00)",
     "validation_errors": [
       "Vertical roll-up mismatch in 'Expenditure': sum(leaves)=1.50 vs printed_total=238.12",
-      "Vertical roll-up mismatch in '': sum(leaves)=117.62 vs printed_total=238.12"
+      "Vertical roll-up mismatch in '15.55 10.00 13.22 5.35': sum(leaves)=193.50 vs printed_total=238.12"
     ]
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T061",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 104)",
+    "pdf_pages": [
+      104
+    ],
+    "consensus_passed": false,
+    "consensus_note": "no numeric evidence for consensus",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T068",
+    "table_id_printed": "Table 2.22",
+    "caption": "Table 2.22: Institutions where amount transferred to PD Accounts",
+    "pdf_pages": [
+      109
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 2, column 3",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T076",
+    "table_id_printed": "Table 3.6",
+    "caption": "Table 3.6: Status of PD Accounts during the year 2024-25",
+    "pdf_pages": [
+      122
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 0, column 19",
+    "validation_errors": []
+  },
+  {
+    "table_uid": "SFAR_KA_2024_25_T090",
+    "table_id_printed": "Appendix 1.2",
+    "caption": "Appendix 1.2",
+    "pdf_pages": [
+      140
+    ],
+    "consensus_passed": false,
+    "consensus_note": "text mismatch at row 38, column 2",
+    "validation_errors": []
   },
   {
     "table_uid": "SFAR_KA_2024_25_T095",
@@ -197,7 +304,7 @@
       146
     ],
     "consensus_passed": true,
-    "consensus_note": "consensus ok (165/165 numeric cells matched)",
+    "consensus_note": "same-region consensus (165 numeric cells, overlap=1.00)",
     "validation_errors": [
       "Vertical roll-up mismatch in '2017-18': sum(leaves)=2934.85 vs printed_total=3934.85",
       "Vertical roll-up mismatch in '2018-19': sum(leaves)=2972.15 vs printed_total=2942.15"
@@ -211,7 +318,7 @@
       158
     ],
     "consensus_passed": true,
-    "consensus_note": "consensus ok (113/113 numeric cells matched)",
+    "consensus_note": "same-region consensus (113 numeric cells, overlap=1.00)",
     "validation_errors": [
       "Vertical roll-up mismatch in 'Total Budget': sum(leaves)=101297.10 vs printed_total=98067.79",
       "Vertical roll-up mismatch in 'Total Expenditure': sum(leaves)=87724.72 vs printed_total=85448.27",
@@ -227,7 +334,7 @@
       159
     ],
     "consensus_passed": true,
-    "consensus_note": "consensus ok (29/29 numeric cells matched)",
+    "consensus_note": "same-region consensus (29 numeric cells, overlap=1.00)",
     "validation_errors": [
       "Vertical roll-up mismatch in 'Total Budget': sum(leaves)=104315.68 vs printed_total=178213.61",
       "Vertical roll-up mismatch in 'Total Expenditure': sum(leaves)=99776.76 vs printed_total=168136.59",
@@ -236,110 +343,33 @@
     ]
   },
   {
-    "table_uid": "SFAR_KA_2024_25_T107",
-    "table_id_printed": "Appendix 2.11",
-    "caption": "Appendix 2.11",
+    "table_uid": "SFAR_KA_2024_25_T112",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 166)",
     "pdf_pages": [
-      160
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172
     ],
-    "consensus_passed": true,
-    "consensus_note": "consensus ok (207/207 numeric cells matched)",
-    "validation_errors": [
-      "Vertical roll-up mismatch in '': sum(leaves)=79951.90 vs printed_total=276056.62",
-      "Vertical roll-up mismatch in 'Original': sum(leaves)=224251.98 vs printed_total=276056.62",
-      "Vertical roll-up mismatch in 'S': sum(leaves)=7641.68 vs printed_total=12963.87",
-      "Vertical roll-up mismatch in 'upplement': sum(leaves)=6761.32 vs printed_total=12963.87",
-      "Vertical roll-up mismatch in '': sum(leaves)=87593.58 vs printed_total=289020.49",
-      "Vertical roll-up mismatch in 'Total': sum(leaves)=231013.30 vs printed_total=289020.49",
-      "Vertical roll-up mismatch in '': sum(leaves)=77973.22 vs printed_total=264098.96",
-      "Vertical roll-up mismatch in 'Actual': sum(leaves)=212545.41 vs printed_total=264098.96",
-      "Vertical roll-up mismatch in 'Savings': sum(leaves)=9620.36 vs printed_total=24921.53",
-      "Vertical roll-up mismatch in '': sum(leaves)=17635.17 vs printed_total=24921.53",
-      "Vertical roll-up mismatch in 's': sum(leaves)=3197.47 vs printed_total=10546.42",
-      "Vertical roll-up mismatch in 'Amount no': sum(leaves)=8506.66 vs printed_total=10546.42"
-    ]
+    "consensus_passed": false,
+    "consensus_note": "same-region consensus (3 numeric cells, overlap=1.00); same-region consensus (6 numeric cells, overlap=1.00); text mismatch at row 35, column 13; same-region consensus (5 numeric cells, overlap=1.00); same-region consensus (8 numeric cells, overlap=1.00); same-region consensus (4 numeric cells, overlap=1.00); same-region consensus (4 numeric cells, overlap=1.00)",
+    "validation_errors": []
   },
   {
-    "table_uid": "SFAR_KA_2024_25_T109",
-    "table_id_printed": "Appendix 2.13",
-    "caption": "Appendix 2.13",
+    "table_uid": "SFAR_KA_2024_25_T114",
+    "table_id_printed": null,
+    "caption": "Untitled Table (PDF p. 174)",
     "pdf_pages": [
-      162
+      174,
+      175
     ],
-    "consensus_passed": true,
-    "consensus_note": "consensus ok (28/28 numeric cells matched)",
-    "validation_errors": [
-      "Magnitude alert in INR_crore table (19,95,64,547.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (49,95,53,000.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (3,11,22,70,000.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (7,49,30,72,633.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (5,90,00,00,000.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (59,99,53,368.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (7,82,75,26,236.00): possible raw Rupee value not scaled"
-    ]
-  },
-  {
-    "table_uid": "SFAR_KA_2024_25_T117",
-    "table_id_printed": "Appendix 2.16",
-    "caption": "Appendix 2.16",
-    "pdf_pages": [
-      180,
-      181
-    ],
-    "consensus_passed": true,
-    "consensus_note": "consensus ok (62/62 numeric cells matched); consensus ok (22/22 numeric cells matched)",
-    "validation_errors": [
-      "Magnitude alert in INR_crore table (8924100027045): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100027552): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (41409458010): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240200003794): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100013567): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100027855): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100026016): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100027241): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (40935590124): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (2827132000005): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (2827101023041): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (2827132000006): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (2827101022630): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100027775): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100027899): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (6369101000186): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (407080150811): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (9548178660): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (9548178547): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (0712302324): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (590802000000188): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (41100783242): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (7405092641): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (7852917674): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (0712302362): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100013568): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (89240100026265): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (40791763042): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (410,43,25,294): possible raw Rupee value not scaled"
-    ]
-  },
-  {
-    "table_uid": "SFAR_KA_2024_25_T118",
-    "table_id_printed": "Appendix 3.1",
-    "caption": "Appendix 3.1",
-    "pdf_pages": [
-      182
-    ],
-    "consensus_passed": true,
-    "consensus_note": "consensus ok (60/60 numeric cells matched)",
-    "validation_errors": [
-      "Magnitude alert in INR_crore table (50,63,20,628.90): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (14,22,29,665.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (11,65,60,815.88): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (59,98,08,000.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (1,97,41,16,390.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (3,39,85,19,182.38): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (12,78,03,479.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (57,59,91,79,028.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (57,74,83,80,506.86): possible raw Rupee value not scaled"
-    ]
+    "consensus_passed": false,
+    "consensus_note": "same-region consensus (3 numeric cells, overlap=1.00); no numeric evidence for consensus",
+    "validation_errors": []
   },
   {
     "table_uid": "SFAR_KA_2024_25_T119",
@@ -349,17 +379,8 @@
       183
     ],
     "consensus_passed": false,
-    "consensus_note": "numeric mismatch (55/61)",
-    "validation_errors": [
-      "Magnitude alert in INR_crore table (2,62,40,44,910.47): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (14,32,80,71,370.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (34,68,06,602.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (43,18,07,203.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (47,74,10,330.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (24,06,90,266.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (24,17,77,641.00): possible raw Rupee value not scaled",
-      "Magnitude alert in INR_crore table (19,11,91,86,101.96): possible raw Rupee value not scaled"
-    ]
+    "consensus_note": "numeric mismatch at row 26, column 0",
+    "validation_errors": []
   },
   {
     "table_uid": "SFAR_KA_2024_25_T120",
@@ -369,7 +390,7 @@
       184
     ],
     "consensus_passed": false,
-    "consensus_note": "shape fitz=(20x8) vs plumber=(19x6)",
+    "consensus_note": "shape mismatch fitz=20 rows vs pdfplumber=19 rows",
     "validation_errors": []
   }
 ]

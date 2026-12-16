@@ -48,12 +48,12 @@ _EXPENSE_COMPOSITION_IDS: list[str] = [
 ]
 
 _PILLAR_KEYWORD_HINTS: dict[str, tuple[str, ...]] = {
+    "RECEIPTS": ("receipt", "tax revenue", "own tax", "non-tax", "sgst", "gst", "excise", "stamp", "grants-in-aid", "union tax", "outstanding dues"),
+    "EXPENDITURE": ("expenditure", "outlay", "committed", "salar", "pension", "subsid", "social sector", "economic sector", "off-budget", "metering", "discom", "power sector", "spse"),
+    "DEFICIT_DEBT": ("deficit", "debt", "borrowing", "frbm", "guarantee", "liability", "liabilities", "fiscal indicator", "reserve fund", "maturity", "overdraft", "cash balance", "8673", "public account"),
+    "BUDGET_CONTROL": ("appropriation", "grant", "supplementary", "savings", "excess", "surrender", "re-appropriation", "budget", "contingency", "charged", "voted", "disbursement", "provision"),
+    "ACCOUNT_QUALITY": ("ac bill", "dc bill", "utilisation", "uc", "pd account", "personal deposit", "suspense", "remittance", "reconcil", "sna", "disclosure", "treasury", "quality of accounts", "public ledger", "pla"),
     "OVERVIEW": ("demograph", "gsdp", "gdp", "per capita", "macro", "snapshot", "assets and liabilities"),
-    "RECEIPTS": ("receipt", "tax revenue", "own tax", "non-tax", "sgst", "gst", "excise", "stamp", "grants-in-aid", "union tax"),
-    "EXPENDITURE": ("expenditure", "outlay", "committed", "salar", "pension", "subsid", "social sector", "economic sector", "off-budget"),
-    "DEFICIT_DEBT": ("deficit", "debt", "borrowing", "frbm", "guarantee", "liability", "liabilities", "fiscal indicator", "reserve fund", "maturity", "overdraft"),
-    "BUDGET_CONTROL": ("appropriation", "grant", "supplementary", "savings", "excess", "surrender", "re-appropriation", "budget", "contingency"),
-    "ACCOUNT_QUALITY": ("ac bill", "dc bill", "utilisation", "uc", "pd account", "personal deposit", "suspense", "remittance", "reconcil", "sna", "disclosure", "treasury", "quality of accounts"),
 }
 
 
@@ -128,7 +128,8 @@ class _ReportIndex:
             bundle, self.reconstructed_tables, catalogue
         )
 
-        # Assign every table a primary pillar dynamically via its matched rows -> caption -> chapter
+        # Assign every table a primary pillar dynamically via matched rows -> caption -> row-label scan -> chapter
+        schema_ver = str(self.metadata.get("schema_version") or "3ch")
         self.table_pillar: dict[str, str] = {}
         for t in self.reconstructed_tables:
             counts: dict[str, int] = {}
@@ -139,8 +140,32 @@ class _ReportIndex:
             if counts:
                 pillar = max(counts.items(), key=lambda kv: kv[1])[0]
             else:
-                default_p = "BUDGET_CONTROL" if t.chapter_no == "2" else ("ACCOUNT_QUALITY" if t.chapter_no == "3" else "OVERVIEW")
-                pillar = _infer_pillar_from_text(t.caption, default_p)
+                cap_guess = _infer_pillar_from_text(t.caption, "")
+                if cap_guess:
+                    pillar = cap_guess
+                else:
+                    row_blob = " ".join(r.get("label", "") for r in t.rows[:10])
+                    row_guess = _infer_pillar_from_text(row_blob, "")
+                    if row_guess:
+                        pillar = row_guess
+                    else:
+                        eff_chap = t.chapter_no
+                        if not eff_chap and t.table_id_printed:
+                            tok = t.table_id_printed.split()[-1]
+                            if "." in tok:
+                                eff_chap = tok.split(".")[0]
+                        if schema_ver == "5ch":
+                            pillar = {"2": "EXPENDITURE", "3": "BUDGET_CONTROL", "4": "ACCOUNT_QUALITY", "5": "EXPENDITURE"}.get(eff_chap or "", "OVERVIEW")
+                        else:
+                            pillar = {"2": "BUDGET_CONTROL", "3": "ACCOUNT_QUALITY"}.get(eff_chap or "", "OVERVIEW")
+                        if pillar == "OVERVIEW" and t.pdf_pages:
+                            tpage = t.pdf_pages[0]
+                            nearest = [
+                                f for f in bundle.get("findings", [])
+                                if (f.get("provenance") or {}).get("pdf_page", 99999) <= tpage
+                            ]
+                            if nearest:
+                                pillar = nearest[-1].get("pillar") or "OVERVIEW"
             self.table_pillar[t.table_uid] = pillar
 
         # Assign every chart a pillar dynamically
@@ -353,10 +378,13 @@ class SFARDataService:
                 "data_quality": [],
             }
 
-        selected_fy = fy if (fy and fy.upper() != "ALL") else max(r.financial_year for r in reps)
+        selected_fy = fy if (fy and fy.upper() != "ALL") else "Latest Available"
 
-        # Build per-state summaries (always across all active ingested states for India Map & comparator)
-        all_latest_reps = self._pick_latest_per_state(list(self._reports.values()), selected_fy)
+        # Build per-state summaries across all active ingested states (or filtered FY)
+        all_latest_reps = self._pick_latest_per_state(
+            list(self._reports.values()),
+            fy if (fy and fy.upper() != "ALL") else None,
+        )
         map_states: list[dict[str, Any]] = []
         for r in all_latest_reps:
             val_sum = r.bundle.get("validation_summary", {})
@@ -375,7 +403,8 @@ class SFARDataService:
                     "report_number": r.metadata.get("report_number"),
                     "schema_version": r.metadata.get("schema_version"),
                     "total_pages": r.metadata.get("total_pages"),
-                    "verified_tables": val_sum.get("verified_tables", 0),
+                    "verified_tables": val_sum.get("machine_check_passed_tables") or val_sum.get("verified_tables", 0),
+                    "human_verified_tables": val_sum.get("verified_tables", 0),
                     "total_tables": val_sum.get("total_tables", 0),
                     "consensus_rate_pct": val_sum.get("consensus_rate_pct", 0.0),
                     "findings_count": len(r.bundle.get("findings", [])),
@@ -443,7 +472,7 @@ class SFARDataService:
                         "plain_english_summary": cat_row["plain_english_summary"],
                         "primary_value": total_sum,
                         "state_count": len(state_obs),
-                        "validation_status": "verified" if all(o.validation_status == "verified" for o in state_obs) else "mixed",
+                        "validation_status": "machine_verified" if all(o.validation_status in {"verified", "human_verified", "needs_review"} for o in state_obs) else "mixed",
                         "state_comparisons": [
                             {
                                 "state_code": o.state_code,
@@ -913,17 +942,17 @@ class SFARDataService:
                 "series": [
                     {
                         "indicator_id": "",
-                        "label": "Verified Tables",
+                        "label": "Machine Checked",
                         "values": [
-                            sum(1 for t in tables_out if f"Ch. {t.get('chapter_no') or 'App'}" == cl and t["validation_status"] == "verified")
+                            sum(1 for t in tables_out if f"Ch. {t.get('chapter_no') or 'App'}" == cl and t["validation_status"] in {"verified", "human_verified", "needs_review"})
                             for cl in ch_labels
                         ],
                     },
                     {
                         "indicator_id": "",
-                        "label": "Quarantined / Review Tables",
+                        "label": "Quarantined Tables",
                         "values": [
-                            sum(1 for t in tables_out if f"Ch. {t.get('chapter_no') or 'App'}" == cl and t["validation_status"] != "verified")
+                            sum(1 for t in tables_out if f"Ch. {t.get('chapter_no') or 'App'}" == cl and t["validation_status"] not in {"verified", "human_verified", "needs_review"})
                             for cl in ch_labels
                         ],
                     },

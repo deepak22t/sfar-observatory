@@ -3,28 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Optional
 
 from lark import Lark, Token, Tree, UnexpectedInput
 
 # ---------------------------------------------------------------------------
-# 1. Indian Number / Currency / Missing Marker Grammar (Zero Regex)
+# 1. Indian Number / Currency / Missing Marker Grammar (Pure Zero-Regex Lark)
 # ---------------------------------------------------------------------------
-_NUMBER_GRAMMAR = r"""
-    start: missing | signed_number
-    missing: ("-" | "–" | "—" | "Nil" | "NIL" | "nil" | "NA" | "N.A." | "N/A")
-    signed_number: prefix_sign? currency? comma_number pct_suffix? paren_note?
-    prefix_sign: "(-)" | "(+)" | "-" | "+" | "−"
-    currency: "₹" | "Rs." | "Rs" | "INR"
-    comma_number: DIGIT+ ("," DIGIT+)* ("." DIGIT+)?
-    pct_suffix: "%" | "per cent"
-    paren_note: "(" /[^)]+/ ")"
-    DIGIT: "0".."9"
-    %import common.WS
-    %ignore WS
-"""
-
-# Note: named terminals (DOT, MINUS_SIGN, etc.) ensure Lark keeps punctuation in the parse tree.
+# Named terminals ensure Lark keeps punctuation in the parse tree.
 _NUMBER_GRAMMAR_PURE = r"""
     start: missing | signed_number
     missing: DASH | NIL_WORD | NA_WORD
@@ -151,6 +138,7 @@ def _collect_tokens(node: Tree | Token) -> str:
     return "".join(_collect_tokens(c) for c in node.children)
 
 
+@lru_cache(maxsize=16384)
 def parse_indian_number(raw: str) -> tuple[Optional[float], bool]:
     """Parse an Indian-formatted number or missing marker using a Lark CFG (zero regex).
 
@@ -172,8 +160,11 @@ def parse_indian_number(raw: str) -> tuple[Optional[float], bool]:
     if len(cleaned) > 32:
         return None, False
     low_c = cleaned.lower()
-    if low_c not in {"nil", "na", "n.a.", "n/a", "-", "–", "—", "--"} and not any(ch.isdigit() for ch in cleaned):
-        return None, False
+    if low_c not in {"nil", "na", "n.a.", "n/a", "-", "–", "—", "--"}:
+        if not any(ch.isdigit() for ch in cleaned):
+            return None, False
+        if any(ch.isalpha() for ch in cleaned) and not any(u in low_c for u in ("per cent", "rs", "inr")):
+            return None, False
 
     # Handle parenthesized negative numbers like "(1,234.50)" or "(5.51)" without regex
     paren_negative = False
@@ -227,10 +218,14 @@ def parse_caption(line: str) -> Optional[ParsedCaption]:
 
     code_token = rest.split(" ", 1)[0].rstrip(":–")
     code_end = len(code_token)
+    suffix = rest[code_end:].lstrip()
     if code_token.endswith("("):
-        suffix = rest[code_end:].lstrip()
-        if suffix.startswith("a)") or suffix.startswith("b)") or suffix.startswith("c)"):
+        if len(suffix) >= 2 and suffix[0].isalpha() and suffix[1] == ")":
             code_token += suffix[:2]
+            code_end = rest.find(")", code_end) + 1
+    elif len(suffix) >= 3 and suffix[0] == "(" and suffix[1].isalpha() and suffix[2] == ")":
+        code_token += suffix[:3]
+        code_end = rest.find(")", code_end) + 1
     code = code_token.rstrip(".")
     if not code or not code[0].isdigit() or not any(char.isdigit() for char in code):
         return None
@@ -238,11 +233,10 @@ def parse_caption(line: str) -> Optional[ParsedCaption]:
         return None
 
     title = rest[code_end:].strip(" :-–.")
-    if code_token.endswith(")") and title.startswith("a)") or title.startswith("b)") or title.startswith("c)"):
-        title = title[2:].strip(" :-–.")
     return ParsedCaption(kind=kind, code=code, title=title)
 
 
+@lru_cache(maxsize=4096)
 def parse_section_heading(line: str) -> Optional[ParsedSection]:
     """Parse numbered section heading like '1.2.1 Revenue Receipts' via Lark CFG."""
     s = " ".join(line.split())
@@ -273,6 +267,7 @@ def parse_section_heading(line: str) -> Optional[ParsedSection]:
     return ParsedSection(chapter_no=chapter_no, section_no=section_no, title=title)
 
 
+@lru_cache(maxsize=2048)
 def parse_unit_banner(line: str) -> Optional[tuple[str, float]]:
     """Parse unit banner such as '(₹ in crore)' or '(Amount in ₹)' -> (unit_code, multiplier_to_cr)."""
     s = " ".join(line.split())

@@ -20,7 +20,7 @@ def test_real_bundles_meta_geojson_and_overview() -> None:
     assert meta_res.status_code == 200
     meta = meta_res.json()
     state_codes = {s["state_code"] for s in meta["states"]}
-    assert {"KA", "AS"}.issubset(state_codes)
+    assert {"AP", "AS", "JH", "KA", "MH"}.issubset(state_codes)
     assert "2024-25" in meta["financial_years"]
     assert len(meta["pillars"]) == 6
 
@@ -37,6 +37,7 @@ def test_real_bundles_meta_geojson_and_overview() -> None:
 
     ov_all = client.get("/api/overview?state=ALL&fy=ALL").json()
     assert ov_all["mode"] == "all_states"
+    assert len(ov_all["map_states"]) >= 5
     assert len(ov_all["kpi_cards"]) >= 6
 
     for code in ("KA", "AS"):

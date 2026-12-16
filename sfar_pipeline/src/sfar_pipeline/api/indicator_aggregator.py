@@ -708,8 +708,10 @@ def extract_indicator_observations(
 
             # Structural priority score (purely data/metadata signals, zero state/table hardcoding)
             score = 0.0
-            if tbl.validation_status == "verified":
+            if tbl.validation_status in {"verified", "human_verified", "needs_review"}:
                 score += 24.0
+            if tbl.validation_status in {"verified", "human_verified"}:
+                score += 4.0
             if match["match_method"] == "exact_alias":
                 score += 26.0
             elif match["match_method"] == "flashtext":
@@ -818,6 +820,8 @@ def extract_indicator_observations(
         winner_map = {s["fy"]: s["value"] for s in winner.series if s["stage"] == "Actuals"}
 
         for alt in obs_list[1:]:
+            if alt.validation_status not in {"verified", "human_verified", "needs_review"} and winner.validation_status in {"verified", "human_verified", "needs_review"}:
+                continue
             alt_actuals = [s for s in alt.series if s["stage"] == "Actuals"]
             overlap = [s["fy"] for s in alt_actuals if s["fy"] in winner_actual_fys]
             compatible = True

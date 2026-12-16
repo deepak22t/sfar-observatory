@@ -167,6 +167,17 @@ function renderPdfGalleryHtml(chartsList, limit = 12) {
   `;
 }
 
+function formatStatusLabel(status) {
+  if (status === "verified" || status === "human_verified") return "Verified";
+  if (status === "needs_review" || status === "machine_verified") return "Machine Checked";
+  if (status === "mixed") return "Mixed";
+  return "Quarantined";
+}
+
+function isPassedStatus(status) {
+  return status === "verified" || status === "human_verified" || status === "needs_review" || status === "machine_verified";
+}
+
 function renderKpiCardHtml(card) {
   const spark = card.sparkline?.length ? renderSparklineSVG(card.sparkline) : "";
   const compareHtml = card.state_comparisons?.length
@@ -201,8 +212,8 @@ function renderKpiCardHtml(card) {
     <article class="kpi-card">
       <div class="kpi-top">
         <h3 class="kpi-name">${escapeHtml(card.canonical_name)}</h3>
-        <span class="badge ${card.validation_status === "verified" ? "badge-verified" : "badge-mixed"}">
-          ${escapeHtml(card.validation_status || "verified")}
+        <span class="badge ${isPassedStatus(card.validation_status) ? "badge-verified" : "badge-mixed"}">
+          ${escapeHtml(formatStatusLabel(card.validation_status))}
         </span>
       </div>
 
@@ -539,7 +550,7 @@ async function renderPillarView(pillarId) {
             <td>${escapeHtml(t.caption)}</td>
             <td class="mono-id">PDF ${(t.pdf_pages || []).join(",")}</td>
             <td>${escapeHtml(unitLabel(t.unit_as_printed))}</td>
-            <td><span class="badge ${t.validation_status === "verified" ? "badge-verified" : "badge-quarantined"}">${escapeHtml(t.validation_status)}</span></td>
+            <td><span class="badge ${isPassedStatus(t.validation_status) ? "badge-verified" : "badge-quarantined"}">${escapeHtml(formatStatusLabel(t.validation_status))}</span></td>
             <td class="num-cell" data-sort-num="${t.row_count}">${t.row_count}</td>
             <td style="white-space:nowrap">
               <button type="button" class="link-btn" data-open-table="${escapeHtml(t.table_uid)}">Inspect Ledger</button>

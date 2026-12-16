@@ -96,6 +96,21 @@ def _split_observation_reply_rejoinder(full_text: str) -> tuple[str, Optional[st
     )
 
 
+def _is_valid_recommendation_text(text: str) -> bool:
+    """Reject table-like numeric fragments from entering recommendation records."""
+    clean = " ".join(text.split())
+    if len(clean) < 28:
+        return False
+    tokens = clean.split()
+    alpha_words = sum(1 for tok in tokens if any(c.isalpha() for c in tok) and len([c for c in tok if c.isalpha()]) >= 2)
+    digit_tokens = sum(1 for tok in tokens if any(c.isdigit() for c in tok))
+    if alpha_words < 5:
+        return False
+    if digit_tokens / max(len(tokens), 1) > 0.30:
+        return False
+    return True
+
+
 def _split_sentences_simple(text: str) -> list[str]:
     """Deterministic sentence splitter without regex."""
     sentences: list[str] = []
@@ -158,8 +173,10 @@ def extract_findings_recommendations_glossary(
             if not bullets:
                 bullets = [p.strip() for p in full_text.split("\n\n") if len(p.strip()) > 15]
             for b_txt in bullets:
-                rec_seq += 1
                 clean_rec = " ".join(b_txt.split())
+                if not _is_valid_recommendation_text(clean_rec):
+                    continue
+                rec_seq += 1
                 inds = catalogue.extract_indicators_from_prose(clean_rec)
                 if not inds:
                     # Fallback to chapter pillar default indicator hint
@@ -230,7 +247,7 @@ def extract_findings_recommendations_glossary(
         # Inline recommendation mining (zero regex)
         for sent in _split_sentences_simple(full_text):
             low_s = sent.lower()
-            if any(cue in low_s for cue in _INLINE_REC_CUES):
+            if any(cue in low_s for cue in _INLINE_REC_CUES) and _is_valid_recommendation_text(sent):
                 rec_seq += 1
                 rec_id = f"{report_id}_REC_{rec_seq:03d}"
                 rec_inds = catalogue.extract_indicators_from_prose(sent) or inds

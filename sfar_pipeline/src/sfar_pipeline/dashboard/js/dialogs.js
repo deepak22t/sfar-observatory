@@ -161,8 +161,17 @@ export function createDialogControllers(getStateFilter, onNavigatePillar) {
       const data = await api.getTable(tableUid);
       activeTablePayload = data;
       titleEl.textContent = data.caption || data.table_id_printed || tableUid;
-      statusEl.textContent = data.validation_status === "verified" ? "VERIFIED" : "QUARANTINED / REVIEW";
-      statusEl.className = `badge ${data.validation_status === "verified" ? "badge-verified" : "badge-quarantined"}`;
+      statusEl.textContent =
+        data.validation_status === "verified" || data.validation_status === "human_verified"
+          ? "VERIFIED"
+          : data.validation_status === "needs_review"
+            ? "MACHINE CHECKED"
+            : "QUARANTINED / REVIEW";
+      statusEl.className = `badge ${
+        data.validation_status === "verified" || data.validation_status === "human_verified" || data.validation_status === "needs_review"
+          ? "badge-verified"
+          : "badge-quarantined"
+      }`;
 
       const activeCols = data.columns.filter((c) => {
         if (c.has_numeric_data || c.col_idx <= 1) return true;

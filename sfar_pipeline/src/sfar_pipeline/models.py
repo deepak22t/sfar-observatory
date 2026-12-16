@@ -15,9 +15,10 @@ class ExtractionTrack(str, Enum):
 
 
 class ValidationStatus(str, Enum):
-    VERIFIED = "verified"
+    NEEDS_REVIEW = "needs_review"
     QUARANTINED = "quarantined"
-    NEEDS_ALIAS = "needs_alias"
+    HUMAN_VERIFIED = "human_verified"
+    VERIFIED = "verified"  # backward-compatible legacy tag
 
 
 class BBox(BaseModel):
@@ -120,6 +121,7 @@ class ExtractedCell(BaseModel):
     is_numeric: bool = False
     is_missing_marker: bool = False
     bbox: Optional[BBox] = None
+    source_pdf_pages: list[int] = Field(default_factory=list)
 
 
 class ExtractedTable(BaseModel):
@@ -129,7 +131,7 @@ class ExtractedTable(BaseModel):
     caption: str
     chapter_no: Optional[str] = None
     section_no: Optional[str] = None
-    unit_as_printed: str = "INR_crore"
+    unit_as_printed: str = "UNKNOWN"
     unit_multiplier_to_cr: float = 1.0
     pdf_pages: list[int]
     printed_pages: list[str] = Field(default_factory=list)
@@ -140,7 +142,7 @@ class ExtractedTable(BaseModel):
     engine_primary: str
     consensus_passed: bool = False
     consensus_note: str = ""
-    validation_status: ValidationStatus = ValidationStatus.QUARANTINED
+    validation_status: ValidationStatus = ValidationStatus.NEEDS_REVIEW
     validation_errors: list[str] = Field(default_factory=list)
     canonical_mappings: list[dict[str, Any]] = Field(default_factory=list)
     bbox: Optional[BBox] = None
@@ -209,7 +211,9 @@ class UnmappedAliasCandidate(BaseModel):
 class ValidationSummary(BaseModel):
     report_id: str
     total_tables: int
-    verified_tables: int
+    machine_check_passed_tables: int = 0
+    review_required_tables: int = 0
+    verified_tables: int = 0
     quarantined_tables: int
     consensus_rate_pct: float
     math_pass_rate_pct: float

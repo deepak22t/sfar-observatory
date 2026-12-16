@@ -91,6 +91,19 @@ def persist_extraction_bundle(
     # Load into DuckDB warehouse
     db_path = output_dir / "sfar_warehouse.duckdb"
     with duckdb.connect(str(db_path)) as con:
+        for tbl_name, expected_cols in (
+            ("dim_report", 11),
+            ("fact_table_cells", 14),
+            ("fact_findings", 16),
+            ("fact_recommendations", 12),
+        ):
+            existing = con.execute(
+                "SELECT count(*) FROM information_schema.columns WHERE table_name = ?",
+                [tbl_name],
+            ).fetchone()[0]
+            if existing and existing != expected_cols:
+                con.execute(f"DROP TABLE IF EXISTS {tbl_name}")
+
         con.execute("""
             CREATE TABLE IF NOT EXISTS dim_report (
                 report_id VARCHAR PRIMARY KEY,
@@ -100,12 +113,15 @@ def persist_extraction_bundle(
                 report_number VARCHAR,
                 schema_version VARCHAR,
                 total_pages INTEGER,
-                pdf_track VARCHAR
+                pdf_track VARCHAR,
+                source_pdf_path VARCHAR,
+                source_pdf_sha256 VARCHAR,
+                extraction_version VARCHAR
             )
         """)
         con.execute("DELETE FROM dim_report WHERE report_id = ?", [metadata.report_id])
         con.execute(
-            "INSERT INTO dim_report VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO dim_report VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [
                 metadata.report_id,
                 metadata.state_or_ut,
@@ -115,6 +131,9 @@ def persist_extraction_bundle(
                 metadata.schema_version,
                 metadata.total_pages,
                 metadata.pdf_track.value,
+                profile.pdf_path,
+                profile.pdf_sha256,
+                "2.0.0",
             ],
         )
 
@@ -131,7 +150,9 @@ def persist_extraction_bundle(
                 text_as_printed VARCHAR,
                 numeric_value DOUBLE,
                 unit_as_printed VARCHAR,
-                pdf_page INTEGER
+                pdf_page INTEGER,
+                source_pdf_pages_json VARCHAR,
+                cell_bbox_json VARCHAR
             )
         """)
         con.execute("DELETE FROM fact_table_cells WHERE report_id = ?", [metadata.report_id])
@@ -155,11 +176,13 @@ def persist_extraction_bundle(
                             cell.text_as_printed,
                             cell.numeric_value,
                             tab.unit_as_printed,
-                            p0,
+                            (cell.source_pdf_pages or tab.pdf_pages)[0] if (cell.source_pdf_pages or tab.pdf_pages) else p0,
+                            json.dumps(cell.source_pdf_pages or tab.pdf_pages),
+                            json.dumps(cell.bbox.model_dump()) if cell.bbox else None,
                         )
                     )
         if cell_rows:
-            con.executemany("INSERT INTO fact_table_cells VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", cell_rows)
+            con.executemany("INSERT INTO fact_table_cells VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", cell_rows)
 
         con.execute("""
             CREATE TABLE IF NOT EXISTS fact_findings (
@@ -171,13 +194,20 @@ def persist_extraction_bundle(
                 pillar VARCHAR,
                 is_good_practice BOOLEAN,
                 pdf_page INTEGER,
-                citation_text VARCHAR
+                citation_text VARCHAR,
+                observation_text VARCHAR,
+                government_reply_text VARCHAR,
+                audit_rejoinder_text VARCHAR,
+                referenced_tables_json VARCHAR,
+                linked_indicators_json VARCHAR,
+                review_status VARCHAR,
+                bbox_json VARCHAR
             )
         """)
         con.execute("DELETE FROM fact_findings WHERE report_id = ?", [metadata.report_id])
         if findings:
             con.executemany(
-                "INSERT INTO fact_findings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO fact_findings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     (
                         f.finding_id,
@@ -189,6 +219,13 @@ def persist_extraction_bundle(
                         f.is_good_practice,
                         f.provenance.pdf_page,
                         f.provenance.citation_text,
+                        f.observation_text,
+                        f.govt_reply_text,
+                        f.audit_rejoinder_text,
+                        json.dumps(f.referenced_tables),
+                        json.dumps(f.linked_indicators),
+                        "needs_review",
+                        json.dumps(f.provenance.bbox.model_dump()) if f.provenance.bbox else None,
                     )
                     for f in findings
                 ],
@@ -204,13 +241,16 @@ def persist_extraction_bundle(
                 rec_text VARCHAR,
                 linked_indicators_json VARCHAR,
                 pdf_page INTEGER,
-                citation_text VARCHAR
+                citation_text VARCHAR,
+                linked_findings_json VARCHAR,
+                review_status VARCHAR,
+                bbox_json VARCHAR
             )
         """)
         con.execute("DELETE FROM fact_recommendations WHERE report_id = ?", [metadata.report_id])
         if recommendations:
             con.executemany(
-                "INSERT INTO fact_recommendations VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO fact_recommendations VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     (
                         r.rec_id,
@@ -222,6 +262,9 @@ def persist_extraction_bundle(
                         json.dumps(r.linked_indicators),
                         r.provenance.pdf_page,
                         r.provenance.citation_text,
+                        json.dumps(r.linked_findings),
+                        "needs_review",
+                        json.dumps(r.provenance.bbox.model_dump()) if r.provenance.bbox else None,
                     )
                     for r in recommendations
                 ],

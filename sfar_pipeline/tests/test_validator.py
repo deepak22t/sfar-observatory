@@ -36,8 +36,9 @@ def test_vertical_rollup_pass_and_subtotal_exclusion() -> None:
     )
     assert validate_table_math(tab, cfg) == []
     summary = validate_and_summarize("R1", [tab], [], [], cfg)
-    assert tab.validation_status == ValidationStatus.VERIFIED
-    assert summary.verified_tables == 1
+    assert tab.validation_status == ValidationStatus.NEEDS_REVIEW
+    assert summary.machine_check_passed_tables == 1
+    assert summary.verified_tables == 0
 
 
 def test_vertical_rollup_failure_and_unit_guard_quarantine() -> None:
