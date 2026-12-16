@@ -97,18 +97,42 @@ def _split_observation_reply_rejoinder(full_text: str) -> tuple[str, Optional[st
 
 
 def _is_valid_recommendation_text(text: str) -> bool:
-    """Reject table-like numeric fragments from entering recommendation records."""
+    """Reject table-like numeric fragments, chart ticks, and table captions from recommendation records."""
     clean = " ".join(text.split())
+    low = clean.lower()
     if len(clean) < 28:
+        return False
+    if low.startswith(("table ", "chart ", "appendix ", "no. source:", "source:")):
         return False
     tokens = clean.split()
     alpha_words = sum(1 for tok in tokens if any(c.isalpha() for c in tok) and len([c for c in tok if c.isalpha()]) >= 2)
     digit_tokens = sum(1 for tok in tokens if any(c.isdigit() for c in tok))
     if alpha_words < 5:
         return False
-    if digit_tokens / max(len(tokens), 1) > 0.30:
+    if digit_tokens / max(len(tokens), 1) > 0.25:
         return False
     return True
+
+
+def _split_recommendation_bullets(full_text: str) -> list[str]:
+    """Split chapter-end recommendation blocks cleanly across bullet glyphs, roman markers, or paragraphs."""
+    normalized = full_text.replace("", "\n• ").replace("➢", "\n• ").replace("", "\n• ")
+    for marker in (" (i) ", " (ii) ", " (iii) ", " (iv) ", " (v) ", " (vi) ", " i. ", " ii. ", " iii. ", " iv. ", " v. "):
+        normalized = normalized.replace(marker, "\n• ")
+    raw_chunks = [c.strip("• \t\n") for c in normalized.split("\n• ") if c.strip()]
+    if len(raw_chunks) <= 1:
+        raw_chunks = [p.strip("• \t\n") for p in normalized.split("\n\n") if p.strip()]
+    out: list[str] = []
+    for chunk in raw_chunks:
+        c = " ".join(chunk.split())
+        if len(c) > 650:
+            # Break overly long paragraphs into individual recommendation sentences
+            for sent in _split_sentences_simple(c):
+                if any(cue in sent.lower() for cue in _INLINE_REC_CUES):
+                    out.append(sent)
+        else:
+            out.append(c)
+    return out
 
 
 def _split_sentences_simple(text: str) -> list[str]:
@@ -168,11 +192,7 @@ def extract_findings_recommendations_glossary(
         is_good_practice = "good practice" in low_title
 
         if is_rec_section:
-            # Split bulleted or separate recommendation paragraphs
-            bullets = [b.strip("• \t\n") for b in full_text.split("•") if len(b.strip()) > 15]
-            if not bullets:
-                bullets = [p.strip() for p in full_text.split("\n\n") if len(p.strip()) > 15]
-            for b_txt in bullets:
+            for b_txt in _split_recommendation_bullets(full_text):
                 clean_rec = " ".join(b_txt.split())
                 if not _is_valid_recommendation_text(clean_rec):
                     continue
@@ -279,6 +299,9 @@ def extract_findings_recommendations_glossary(
             pdf_page = idx + 1
             pm = page_lookup.get(pdf_page)
             if not pm or pm.page_type in {"cover", "blank", "divider", "appendix"}:
+                _flush_section()
+                current_sec = None
+                current_paras = []
                 continue
 
             pw = float(page.rect.width)
@@ -286,6 +309,9 @@ def extract_findings_recommendations_glossary(
             blocks = sorted(page.get_text("blocks"), key=lambda b: (b[1], b[0]))
 
             if pm.page_type == "back_matter":
+                _flush_section()
+                current_sec = None
+                current_paras = []
                 for blk in blocks:
                     _, y0, _, y1, text, *_ = blk
                     if y1 <= ph * config.header_band_ratio or y0 >= ph * config.footer_band_ratio:
@@ -318,8 +344,28 @@ def extract_findings_recommendations_glossary(
                 if _inside_table(pdf_page, bx0, by0, bx1, by1):
                     continue
 
-                # Check if first line starts a new numbered section heading
+                # Check if first line starts a new numbered section heading or standalone Chapter/Recommendation/Conclusion heading
                 first_line = " ".join(str(text).splitlines()[0].split())
+                low_fl = first_line.lower()
+                if len(first_line) <= 70 and (low_fl.startswith("chapter ") or low_fl in {"recommendations", "conclusion", "conclusions"}):
+                    _flush_section()
+                    if low_fl in {"recommendations", "conclusion", "conclusions"} and current_sec is not None:
+                        chap_no = current_sec[0]
+                        current_sec = (
+                            chap_no,
+                            f"{chap_no}.end",
+                            first_line,
+                            pdf_page,
+                            pm.printed_page,
+                            BBox(x0=bx0, y0=by0, x1=bx1, y1=by1, page_width=pw, page_height=ph),
+                        )
+                        rest_lines = str(text).splitlines()[1:]
+                        current_paras = [" ".join(" ".join(rest_lines).split())] if rest_lines else []
+                    else:
+                        current_sec = None
+                        current_paras = []
+                    continue
+
                 sec = parse_section_heading(first_line)
                 if sec and len(first_line) <= 130:
                     _flush_section()

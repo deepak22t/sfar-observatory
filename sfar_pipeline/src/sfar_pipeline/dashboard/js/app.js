@@ -62,23 +62,23 @@ function populateDynamicFilters(meta) {
     fyFilterEl.value = "ALL";
   }
 
-  const lifecycleLabels = {
-    OVERVIEW: "01. Economy & Overview",
-    RECEIPTS: "02. Receipts",
-    EXPENDITURE: "03. Expenditure",
-    DEFICIT_DEBT: "04. Deficit & Debt",
-    BUDGET_CONTROL: "05. Budget Execution",
-    ACCOUNT_QUALITY: "06. Financial Governance",
+  const sectionLabels = {
+    OVERVIEW: "Overview & Macro Economy",
+    RECEIPTS: "Receipts",
+    EXPENDITURE: "Expenditure",
+    DEFICIT_DEBT: "Deficit & Debt",
+    BUDGET_CONTROL: "Budget Management",
+    ACCOUNT_QUALITY: "Quality of Accounts",
   };
   const tabs = [
-    ...meta.pillars.map((p) => ({ id: p.id, label: lifecycleLabels[p.id] || p.short_label })),
-    { id: "FINDINGS", label: "07. Findings & Recs" },
+    ...meta.pillars.map((p) => ({ id: p.id, label: sectionLabels[p.id] || p.short_label })),
+    { id: "FINDINGS", label: "Conclusions & Recs" },
   ];
 
   tablistEl.innerHTML = tabs.map((t) => `
     <button type="button" role="tab" class="pillar-tab" data-view-tab="${escapeHtml(t.id)}"
             aria-selected="${store.activeView === t.id ? "true" : "false"}">
-      ${escapeHtml(t.label)}
+      <span>${escapeHtml(t.label)}</span>
     </button>
   `).join("");
 
@@ -91,8 +91,8 @@ function populateDynamicFilters(meta) {
     });
     tabBtn.addEventListener("keydown", (ev) => {
       let targetIdx = null;
-      if (ev.key === "ArrowRight") targetIdx = (idx + 1) % tabBtns.length;
-      else if (ev.key === "ArrowLeft") targetIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+      if (ev.key === "ArrowDown" || ev.key === "ArrowRight") targetIdx = (idx + 1) % tabBtns.length;
+      else if (ev.key === "ArrowUp" || ev.key === "ArrowLeft") targetIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
       else if (ev.key === "Home") targetIdx = 0;
       else if (ev.key === "End") targetIdx = tabBtns.length - 1;
       if (targetIdx !== null) {
@@ -109,40 +109,34 @@ function populateDynamicFilters(meta) {
   }
 }
 
-const LIFECYCLE_WHY = {
+const SECTION_CONTEXT = {
   OVERVIEW: {
-    step: "Stage 01",
-    question: "How large is the State's economy, and what share of India's GDP does it generate?",
+    question: "Macroeconomic GSDP standing in India's economy, headline fiscal aggregates, and audit conclusions.",
     prev: null,
     next: "RECEIPTS",
   },
   RECEIPTS: {
-    step: "Stage 02",
-    question: "Where does the State's money come from—Own Tax/Non-Tax effort vs Central Transfers?",
+    question: "Revenue Receipts (Own-Tax, Non-Tax, Union Tax Share, GoI Grants) and Capital Receipts.",
     prev: "OVERVIEW",
     next: "EXPENDITURE",
   },
   EXPENDITURE: {
-    step: "Stage 03",
-    question: "Where is the money spent—Committed obligations (Salaries, Pensions, Interest) vs Capital Assets?",
+    question: "Revenue vs Capital Expenditure, Committed Expenditure (Salaries, Pensions, Interest), and Sectoral Outlays.",
     prev: "RECEIPTS",
     next: "DEFICIT_DEBT",
   },
   DEFICIT_DEBT: {
-    step: "Stage 04",
-    question: "How large is the borrowing gap (Deficit), and is Public Debt sustainable under FRBM limits?",
+    question: "Revenue Deficit, Fiscal Deficit (% of GSDP), Primary Deficit, Outstanding Liabilities, and Guarantees.",
     prev: "EXPENDITURE",
     next: "BUDGET_CONTROL",
   },
   BUDGET_CONTROL: {
-    step: "Stage 05",
-    question: "Was public money spent as voted by the Legislature—or distorted by savings, excess & rush spending?",
+    question: "Budget Estimates vs Actuals discipline: Savings, Excess Expenditure, Surrenders, and Re-appropriations.",
     prev: "DEFICIT_DEBT",
     next: "ACCOUNT_QUALITY",
   },
   ACCOUNT_QUALITY: {
-    step: "Stage 06",
-    question: "Are accounts transparent and reconciled—check pending UCs, AC bills, PD accounts & audit compliance?",
+    question: "Transparency & Accounting Controls: Pending UCs, AC/DC Bills, PD Accounts, and Minor Head 800.",
     prev: "BUDGET_CONTROL",
     next: "FINDINGS",
   },
@@ -171,7 +165,6 @@ function renderTreeNodeHtml(node, depth = 0) {
       <div style="display:flex; align-items:center; gap:6px">
         ${hasChildren ? `<span class="tree-toggle-caret" aria-hidden="true">▸</span>` : `<span style="inline-size:14px; display:inline-block; color:var(--ink-muted)">•</span>`}
         <strong style="font-size:${depth === 0 ? "0.86rem" : "0.81rem"}">${escapeHtml(node.canonical_name)}</strong>
-        <span class="mono-id">L${node.hierarchy_level}</span>
       </div>
       <div class="muted-note" style="padding-inline-start:20px; font-size:0.72rem">${escapeHtml(node.plain_english_summary || "")}</div>
     </div>
@@ -206,65 +199,22 @@ function renderHierarchyTreeHtml(roots, emptyMsg = "No hierarchical indicators e
   return `<div class="fiscal-tree">${roots.map((n) => renderTreeNodeHtml(n, 0)).join("")}</div>`;
 }
 
-function renderLifecycleStepperHtml(overview) {
-  const kpiMap = new Map((overview.kpi_cards || []).map((k) => [k.indicator_id, k]));
-  const pickVal = (id, fallback) => {
-    const k = kpiMap.get(id);
-    if (!k) return fallback;
-    return k.state_comparisons?.length ? formatFiscalValue(k.primary_value, k.unit) : formatFiscalValue(k.primary_value, k.unit);
-  };
-  const recsTotal = (overview.pillar_summary || []).reduce((a, p) => a + (p.recommendations_count || 0), 0);
-  const fndsTotal = (overview.pillar_summary || []).reduce((a, p) => a + (p.findings_count || 0), 0);
-
-  const steps = [
-    {
-      id: "OVERVIEW",
-      num: "01 Economy",
-      title: "Economic Footprint",
-      val: pickVal("SFAR.MACRO.GSDP", "State GSDP"),
-      why: "Baseline size & growth of the State's economy in India.",
-    },
-    {
-      id: "RECEIPTS",
-      num: "02 Money In",
-      title: "Revenue & Resources",
-      val: pickVal("SFAR.REC.REV.TOTAL", "Receipts"),
-      why: "Own tax collection vs Union tax share & GoI grants.",
-    },
-    {
-      id: "EXPENDITURE",
-      num: "03 Money Out",
-      title: "Spending & Priorities",
-      val: pickVal("SFAR.EXP.TOTAL", "Expenditure"),
-      why: "Salaries, pensions & interest vs capital asset creation.",
-    },
-    {
-      id: "DEFICIT_DEBT",
-      num: "04 Gap & Debt",
-      title: "Deficit & Borrowing",
-      val: pickVal("SFAR.DEF.FISCAL", "Fiscal Deficit"),
-      why: "Borrowing gap against GSDP & FRBM debt limits.",
-    },
-    {
-      id: "FINDINGS",
-      num: "05 Audit Verdict",
-      title: "Audit & Reforms",
-      val: `${recsTotal} Recs • ${fndsTotal} Findings`,
-      why: "What CAG audited, Govt replied & recommended.",
-    },
-  ];
-
+function renderConclusionCardHtml(c) {
+  const pdfPage = c.provenance?.pdf_page || 1;
   return `
-    <div class="lifecycle-stepper" role="region" aria-label="State fiscal lifecycle stages">
-      ${steps.map((s) => `
-        <button type="button" class="lifecycle-step ${store.activeView === s.id ? "is-active" : ""}" data-jump-pillar="${escapeHtml(s.id)}">
-          <span class="lifecycle-step-num">${escapeHtml(s.num)} →</span>
-          <span class="lifecycle-step-title">${escapeHtml(s.title)}</span>
-          <span class="lifecycle-step-val">${escapeHtml(s.val)}</span>
-          <span class="lifecycle-step-why">${escapeHtml(s.why)}</span>
-        </button>
-      `).join("")}
-    </div>
+    <article class="card finding-card">
+      <div class="finding-meta">
+        <span class="badge badge-verified">${escapeHtml(c.state_name)} • Ch.${escapeHtml(c.chapter_no)} Conclusion</span>
+        <span class="badge badge-pillar">${escapeHtml(c.pillar)}</span>
+      </div>
+      <ul style="margin:2px 0; padding-inline-start:18px; font-size:0.83rem; line-height:1.42; color:var(--ink)">
+        ${(c.summary_points || []).map((pt) => `<li style="margin-bottom:4px">${escapeHtml(pt)}</li>`).join("")}
+      </ul>
+      <div class="chip-row">
+        ${(c.linked_indicators || []).slice(0, 3).map((iid) => `<button type="button" class="chip-btn" data-open-ind="${escapeHtml(iid)}">${escapeHtml(iid.replace("SFAR.", ""))}</button>`).join("")}
+        ${c.report_id ? `<button type="button" class="chip-btn" data-open-pdf="${escapeHtml(c.report_id)}|${pdfPage}" data-bbox='${escapeHtml(JSON.stringify(c.provenance?.bbox || null))}' data-title="Chapter ${escapeHtml(c.chapter_no)} Conclusion">Open PDF p.${pdfPage}</button>` : ""}
+      </div>
+    </article>
   `;
 }
 
@@ -355,7 +305,7 @@ function renderExecutivePanelHtml(overview) {
       <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px">
         <div>
           <div class="finding-meta">
-            <span class="badge badge-verified">01 • ROLE IN INDIA'S ECONOMY</span>
+            <span class="badge badge-verified">Macro Economy &amp; State Profile</span>
             <span class="badge badge-pillar">${escapeHtml(st.state_code)} • FY ${escapeHtml(st.financial_year)}</span>
             <span class="badge badge-pillar">${escapeHtml(st.report_number || "CAG SFAR")}</span>
           </div>
@@ -363,15 +313,15 @@ function renderExecutivePanelHtml(overview) {
           <p class="muted-note" style="margin:0">
             ${sharePct !== null && sharePct !== undefined
               ? `${escapeHtml(st.state_name)} contributes <strong>${sharePct}%</strong> of India's national GDP${statePci && indiaPci ? `, with per-capita income <strong>${ep.pci_multiple}×</strong> the All-India average.` : "."}`
-              : `Macroeconomic GSDP baseline from CAG SFAR (${escapeHtml(st.financial_year)}) before tracing Receipts, Spending, Borrowing, and Audit Recommendations.`}
+              : `GSDP and macro baseline from CAG SFAR (${escapeHtml(st.financial_year)}). Use the left sections to inspect Receipts, Expenditure, Deficit & Debt, and Audit Conclusions.`}
           </p>
         </div>
 
         <div class="econ-metrics-grid">
           <div class="econ-tile">
-            <div class="econ-tile-label">State Economy (GSDP)</div>
+            <div class="econ-tile-label">State GSDP (Current Prices)</div>
             <div class="econ-tile-val">${formatFiscalValue(gsdpVal, "INR_crore")}</div>
-            <div class="econ-tile-sub">${gsdpGrowth !== null && gsdpGrowth !== undefined ? `Growth: ${formatSignedPct(gsdpGrowth)} YoY` : "Current Prices"}</div>
+            <div class="econ-tile-sub">${gsdpGrowth !== null && gsdpGrowth !== undefined ? `Growth: ${formatSignedPct(gsdpGrowth)} YoY` : "GSDP"}</div>
           </div>
 
           <div class="econ-tile">
@@ -387,7 +337,7 @@ function renderExecutivePanelHtml(overview) {
           </div>
 
           <div class="econ-tile">
-            <div class="econ-tile-label">Growth vs India Avg</div>
+            <div class="econ-tile-label">GSDP vs India Growth</div>
             <div class="econ-tile-val">${gsdpGrowth !== null && gsdpGrowth !== undefined ? formatSignedPct(gsdpGrowth) : "—"}</div>
             <div class="econ-tile-sub">${indiaGdpGrowth !== null && indiaGdpGrowth !== undefined ? `India GDP Growth: ${formatSignedPct(indiaGdpGrowth)}` : "Nominal GSDP growth"}</div>
           </div>
@@ -411,8 +361,8 @@ function renderExecutivePanelHtml(overview) {
         ` : ""}
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:8px; border-top:1px solid var(--border)">
-          <button type="button" class="btn btn-primary" data-jump-pillar="RECEIPTS">Trace Money In (Receipts) →</button>
-          <button type="button" class="btn btn-secondary" data-jump-pillar="FINDINGS">View Audit Findings &amp; Recs</button>
+          <button type="button" class="btn btn-primary" data-jump-pillar="RECEIPTS">Explore Receipts →</button>
+          <button type="button" class="btn btn-secondary" data-jump-pillar="FINDINGS">Audit Conclusions &amp; Recommendations</button>
           <a class="btn btn-ghost" href="/api/reports/${encodeURIComponent(st.report_id)}/pdf" target="_blank" rel="noopener">Full CAG Report PDF ↗</a>
           <button type="button" class="btn btn-ghost" data-reset-all>← All States</button>
         </div>
@@ -425,12 +375,12 @@ function renderExecutivePanelHtml(overview) {
     <div class="card" style="display:flex; flex-direction:column; gap:12px">
       <div>
         <div class="finding-meta">
-          <span class="badge badge-verified">01 • NATIONAL ECONOMIC CONTEXT</span>
+          <span class="badge badge-verified">Macro Economy &amp; Fiscal Snapshot</span>
           <span class="badge badge-pillar">${states.length} States Available</span>
         </div>
         <h2 style="margin:6px 0 2px; font-size:1.05rem">State Economies &amp; Fiscal Standing Across India</h2>
         <p class="muted-note" style="margin:0">
-          Select any state from the map or table below to enter its complete end-to-end fiscal lifecycle, from Economic Footprint to CAG Audit Recommendations.
+          Select any state from the map or table below to inspect its macro economy, receipts, expenditure, debt, and CAG audit conclusions.
         </p>
       </div>
 
@@ -440,11 +390,11 @@ function renderExecutivePanelHtml(overview) {
         columns: [
           { label: "State", sortable: true },
           { label: "FY", sortable: true },
-          { label: "Economy (GSDP)", sortable: true, numeric: true },
+          { label: "GSDP (₹ Cr)", sortable: true, numeric: true },
           { label: "India GDP %", sortable: true, numeric: true },
           { label: "Rev. Receipts", sortable: true, numeric: true },
           { label: "Fiscal Deficit %", sortable: true, numeric: true },
-          { label: "Recs / Findings", sortable: true, numeric: true },
+          { label: "Recs & Findings", sortable: true, numeric: true },
         ],
         rowsHtml: states.map((s) => `
           <tr>
@@ -475,6 +425,7 @@ async function renderOverviewView() {
   }
 
   const recsPreview = overview.recent_recommendations || [];
+  const conclusionsPreview = overview.conclusions || [];
   const findingsPreview = overview.recent_findings || [];
 
   viewContainer.innerHTML = `
@@ -485,34 +436,39 @@ async function renderOverviewView() {
 
     <div class="section-header">
       <div>
-        <h2 class="section-title">State Fiscal Lifecycle — Step-by-Step Flow</h2>
-        <p class="section-subtitle">Follow finances from Economic Base → Money In → Money Out → Deficit &amp; Debt → CAG Audit Verdict</p>
-      </div>
-    </div>
-    ${renderLifecycleStepperHtml(overview)}
-
-    <div class="section-header">
-      <div>
-        <h2 class="section-title">Visual Fiscal Analytics (${overview.selected_state ? escapeHtml(overview.selected_state.state_name) : "Cross-State"})</h2>
-        <p class="section-subtitle">Hover data points for exact printed figures; click any legend or bar to inspect trend, formula &amp; audit findings</p>
+        <h2 class="section-title">Statistical Visuals (${overview.selected_state ? escapeHtml(overview.selected_state.state_name) : "Cross-State"})</h2>
+        <p class="section-subtitle">Hover data points for exact printed figures; click any legend or bar for historical trend, formula &amp; audit links</p>
       </div>
     </div>
     <div id="overview-charts-grid" class="charts-grid"></div>
 
     <div class="section-header">
       <div>
-        <h2 class="section-title">Top-to-Leaf Fiscal Breakdown (Level 1 → Sub-Components)</h2>
-        <p class="section-subtitle">Expand any top-level head to trace its exact sub-components and click Analysis for full history &amp; proof</p>
+        <h2 class="section-title">Fiscal Hierarchy Breakdown (Top-to-Leaf Components)</h2>
+        <p class="section-subtitle">Expand any parent head to inspect its exact sub-components and source reference</p>
       </div>
     </div>
     ${renderHierarchyTreeHtml(overview.hierarchy_tree)}
 
+    ${conclusionsPreview.length ? `
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Chapter Audit Conclusions</h2>
+          <p class="section-subtitle">Key takeaways concluded by CAG across SFAR chapters</p>
+        </div>
+        <button type="button" class="btn btn-secondary" data-jump-pillar="FINDINGS">All Conclusions &amp; Recs →</button>
+      </div>
+      <div class="findings-grid">
+        ${conclusionsPreview.slice(0, 3).map(renderConclusionCardHtml).join("")}
+      </div>
+    ` : ""}
+
     <div class="section-header">
       <div>
-        <h2 class="section-title">CAG Audit Recommendations &amp; Key Findings</h2>
-        <p class="section-subtitle">Actionable reforms and irregularities flagged by the Comptroller and Auditor General</p>
+        <h2 class="section-title">Key Audit Recommendations &amp; Observations</h2>
+        <p class="section-subtitle">Specific actionable recommendations and audit findings from CAG SFAR</p>
       </div>
-      <button type="button" class="btn btn-primary" data-jump-pillar="FINDINGS">All Recommendations &amp; Findings →</button>
+      <button type="button" class="btn btn-primary" data-jump-pillar="FINDINGS">All Conclusions &amp; Recs →</button>
     </div>
     <div class="findings-grid">
       ${recsPreview.slice(0, 3).map(renderRecCardHtml).join("")}
@@ -657,24 +613,24 @@ async function renderPillarView(pillarId) {
   const data = await api.getPillar(pillarId, store.stateCode, store.fy);
   const p = data.pillar;
   const pc = data.pillar_charts || {};
-  const lc = LIFECYCLE_WHY[pillarId] || { step: "Fiscal Stage", question: p.description, prev: "OVERVIEW", next: "FINDINGS" };
+  const lc = SECTION_CONTEXT[pillarId] || { question: p.description, prev: "OVERVIEW", next: "FINDINGS" };
 
   viewContainer.innerHTML = `
     <div class="card" style="margin-bottom:14px">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px">
         <div>
           <div class="finding-meta">
-            <span class="badge badge-verified">${escapeHtml(lc.step)}</span>
+            <span class="badge badge-verified">${escapeHtml(p.short_label)}</span>
             <span class="badge badge-pillar">${data.indicators.length} Indicators</span>
             <span class="badge badge-pillar">${data.recommendations.length} Recommendations</span>
-            <span class="badge badge-pillar">${data.findings.length} Audit Findings</span>
+            <span class="badge badge-pillar">${data.findings.length} Findings</span>
           </div>
           <h1 style="margin:6px 0 3px; font-size:1.12rem">${escapeHtml(p.label)}</h1>
           <p class="muted-note" style="margin:0">${escapeHtml(lc.question)}</p>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap">
-          ${lc.prev ? `<button type="button" class="btn btn-secondary" data-jump-pillar="${escapeHtml(lc.prev)}">← Previous Stage</button>` : ""}
-          ${lc.next ? `<button type="button" class="btn btn-primary" data-jump-pillar="${escapeHtml(lc.next)}">Next Stage →</button>` : ""}
+          ${lc.prev ? `<button type="button" class="btn btn-secondary" data-jump-pillar="${escapeHtml(lc.prev)}">← Previous Section</button>` : ""}
+          ${lc.next ? `<button type="button" class="btn btn-primary" data-jump-pillar="${escapeHtml(lc.next)}">Next Section →</button>` : ""}
         </div>
       </div>
     </div>
@@ -686,17 +642,29 @@ async function renderPillarView(pillarId) {
 
     <div class="section-header">
       <div>
-        <h2 class="section-title">Top-to-Leaf Component Breakdown</h2>
-        <p class="section-subtitle">Click any row's Analysis button to inspect formula, trends, audit findings, and exact CAG PDF proof</p>
+        <h2 class="section-title">Component Breakdown</h2>
+        <p class="section-subtitle">Click Analysis on any indicator to inspect trends, formulas, audit observations, and CAG PDF reference</p>
       </div>
     </div>
     ${renderHierarchyTreeHtml(data.hierarchy_tree, `No hierarchical indicators available for ${p.label} in current selection.`)}
 
+    ${data.conclusions?.length ? `
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Chapter Conclusion</h2>
+          <p class="section-subtitle">Overall CAG audit conclusion for this section</p>
+        </div>
+      </div>
+      <div class="findings-grid">
+        ${data.conclusions.map(renderConclusionCardHtml).join("")}
+      </div>
+    ` : ""}
+
     ${data.recommendations?.length ? `
       <div class="section-header">
         <div>
-          <h2 class="section-title">CAG Recommendations (${data.recommendations.length})</h2>
-          <p class="section-subtitle">Actionable fiscal &amp; governance reforms recommended in this stage</p>
+          <h2 class="section-title">Audit Recommendations (${data.recommendations.length})</h2>
+          <p class="section-subtitle">Specific actionable recommendations from the Audit Report</p>
         </div>
       </div>
       <div class="findings-grid">
@@ -831,13 +799,14 @@ async function renderFindingsView() {
     api.getFindings({ state: store.stateCode, fy: store.fy }),
     api.getRecommendations({ state: store.stateCode, fy: store.fy }),
   ]);
+  const conclusions = rRes.conclusions || [];
 
   viewContainer.innerHTML = `
     <div class="card" style="margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center">
       <div>
-        <span class="badge badge-verified">Stage 07 • Audit Verdict</span>
-        <h1 style="margin:4px 0 0; font-size:1.15rem">CAG Audit Findings &amp; Formal Recommendations</h1>
-        <p class="muted-note" style="margin:2px 0 0">${rRes.count} Recommendations &amp; ${fRes.count} Audit Observations across the selected state report(s).</p>
+        <span class="badge badge-verified">CAG Audit Conclusions &amp; Recommendations</span>
+        <h1 style="margin:4px 0 0; font-size:1.15rem">Audit Conclusions, Recommendations &amp; Findings</h1>
+        <p class="muted-note" style="margin:2px 0 0">${conclusions.length} Chapter Conclusions • ${rRes.count} Specific Recommendations • ${fRes.count} Audit Observations.</p>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
         <search><input id="findings-local-filter" type="search" placeholder="Filter findings text…" style="padding:7px 12px; border:1px solid var(--border-strong); border-radius:8px; background:var(--surface-alt); color:var(--ink)" /></search>
@@ -849,15 +818,30 @@ async function renderFindingsView() {
 
     <div id="findings-charts-grid" class="charts-grid" style="margin-bottom:14px"></div>
 
+    ${conclusions.length ? `
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Chapter Audit Conclusions (${conclusions.length})</h2>
+          <p class="section-subtitle">Summary conclusions reached at the end of each SFAR audit chapter</p>
+        </div>
+      </div>
+      <div class="findings-grid" style="margin-bottom:20px">
+        ${conclusions.map(renderConclusionCardHtml).join("")}
+      </div>
+    ` : ""}
+
     <div class="section-header">
-      <h2 class="section-title">Formal Audit Recommendations (${rRes.count})</h2>
+      <div>
+        <h2 class="section-title">Specific Audit Recommendations (${rRes.count})</h2>
+        <p class="section-subtitle">Actionable individual recommendations extracted cleanly without full-chapter clutter</p>
+      </div>
     </div>
     <div class="findings-grid" style="margin-bottom:24px">
       ${rRes.items.map(renderRecCardHtml).join("")}
     </div>
 
     <div class="section-header">
-      <h2 class="section-title">Audit Findings &amp; Observations (<span id="findings-visible-count">${fRes.count}</span>)</h2>
+      <h2 class="section-title">Detailed Audit Observations (<span id="findings-visible-count">${fRes.count}</span>)</h2>
     </div>
     <div id="findings-cards-grid" class="findings-grid">
       ${fRes.items.map(renderFindingCardHtml).join("")}

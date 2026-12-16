@@ -57,24 +57,181 @@ _PILLAR_KEYWORD_HINTS: dict[str, tuple[str, ...]] = {
 }
 
 
-def _clean_rec_text(raw_text: str) -> Optional[str]:
-    """Strip PDF list/heading clutter and drop non-recommendation boilerplate fragments."""
-    s = " ".join((raw_text or "").split()).strip()
-    if not s or s.lower().startswith("no. source:") or "list of major and minor heads" in s.lower()[:90]:
-        return None
-    # Remove leading bullet numbers/roman numerals like '1. ', 'i. ', '3.5.6 Title ', 'No. 3.5.7 '
-    for _ in range(3):
-        parts = s.split(" ", 1)
+_REC_CUES = (
+    "should",
+    "may consider",
+    "must ensure",
+    "needs to",
+    "need to",
+    "ought to",
+    "recommended",
+    "avoid",
+    "expedite",
+    "ensure",
+    "review",
+    "rationalize",
+    "strengthen",
+    "formulate",
+    "mobiliz",
+)
+
+
+def _trim_chapter_bleed(text: str) -> str:
+    """Stop recommendation/conclusion blobs if legacy extraction crossed into next chapter or table blocks."""
+    s = " ".join((text or "").split()).strip()
+    cut_markers = (
+        " CHAPTER ",
+        " Appendix ",
+        " APPENDIX ",
+        " 3 Financial ",
+        " 4 Quality ",
+        " 2 Budget",
+        " 3.1 ",
+        " 4.1 ",
+        " 2.1 ",
+        " Table ",
+    )
+    for m in cut_markers:
+        idx = s.find(m, 80)
+        if idx > 80:
+            s = s[:idx].strip()
+    return s
+
+
+def _strip_rec_prefix(s: str) -> str:
+    out = s.strip("•➢ \t\n")
+    for _ in range(4):
+        parts = out.split(" ", 1)
         if len(parts) < 2:
             break
         head = parts[0].strip("().:-")
-        if head.lower() in {"no", "recommendation", "recommendations"} or head.lower() in {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii"} or (len(head) <= 7 and all(ch.isdigit() or ch == "." for ch in head)):
-            s = parts[1].strip()
+        if (
+            head.lower() in {"no", "recommendation", "recommendations", "a", "b", "c", "d"}
+            or head.lower() in {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii"}
+            or (len(head) <= 7 and all(ch.isdigit() or ch == "." for ch in head))
+        ):
+            out = parts[1].strip()
         else:
             break
-    if len(s) < 28:
+    return out
+
+
+def _clean_rec_text(raw_text: str) -> Optional[str]:
+    """Validate and trim a single concise recommendation string (no chapter walls or table numbers)."""
+    s = _strip_rec_prefix(raw_text)
+    low = s.lower()
+    if len(s) < 28 or low.startswith(("no. source:", "source:", "table ", "chart ", "appendix ")):
+        return None
+    if "list of major and minor heads" in low[:90]:
+        return None
+    tokens = s.split()
+    alpha_words = sum(1 for t in tokens if sum(c.isalpha() for c in t) >= 2)
+    digit_toks = sum(1 for t in tokens if any(c.isdigit() for c in t))
+    if alpha_words < 5 or (digit_toks / max(len(tokens), 1)) > 0.25:
         return None
     return s
+
+
+def _split_clean_recommendations(r: _ReportIndex, rec: dict[str, Any]) -> list[dict[str, Any]]:
+    """Expand multi-bullet or chapter-bleeding recommendations into concise individual action items."""
+    trimmed = _trim_chapter_bleed(rec.get("rec_text", ""))
+    if not trimmed:
+        return []
+
+    marked = trimmed.replace("", "\n• ").replace("➢", "\n• ").replace("", "\n• ")
+    for marker in (" (i) ", " (ii) ", " (iii) ", " (iv) ", " (v) ", " (vi) ", " i. ", " ii. ", " iii. ", " iv. ", " v. ", " vi. "):
+        marked = marked.replace(marker, "\n• ")
+    # Also split inline numbered bullets ' 2. Government/The State...'
+    for d in (" 2. ", " 3. ", " 4. ", " 5. ", " 6. "):
+        marked = marked.replace(d, "\n• ")
+
+    chunks = [c.strip() for c in marked.split("\n• ") if c.strip()]
+    out: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    for c_idx, chunk in enumerate(chunks):
+        # If single chunk is still long (> 420 chars), break out individual actionable sentences
+        candidates = [chunk]
+        if len(chunk) > 420:
+            sents = [s.strip() for s in chunk.split(". ") if len(s.strip()) > 25]
+            picked = [s + ("." if not s.endswith(".") else "") for s in sents if any(cue in s.lower() for cue in _REC_CUES)]
+            candidates = picked[:4] if picked else [chunk[:380].rsplit(" ", 1)[0] + "…"]
+
+        for cand in candidates:
+            cleaned = _clean_rec_text(cand)
+            if not cleaned:
+                continue
+            if len(cleaned) > 420:
+                cleaned = cleaned[:415].rsplit(" ", 1)[0].rstrip(",;") + "…"
+            dedup_key = cleaned[:80].lower()
+            if dedup_key in seen_texts:
+                continue
+            seen_texts.add(dedup_key)
+            out.append(
+                {
+                    "report_id": r.report_id,
+                    "state_code": r.state_code,
+                    "state_name": r.state_name,
+                    "financial_year": r.financial_year,
+                    "report_number": r.metadata.get("report_number"),
+                    **rec,
+                    "rec_id": f"{rec.get('rec_id', 'REC')}_{c_idx}" if len(candidates) > 1 or len(chunks) > 1 else rec.get("rec_id"),
+                    "rec_text": cleaned,
+                }
+            )
+    return out
+
+
+def _extract_conclusions(
+    reps: list[_ReportIndex],
+    pillar_filter: Optional[str] = None,
+) -> list[dict[str, Any]]:
+    """Extract clean CAG Chapter Conclusions with concise summary bullet points."""
+    out: list[dict[str, Any]] = []
+    for r in reps:
+        for f in r.bundle.get("findings", []):
+            title_low = (f.get("title") or "").lower()
+            if "conclusion" not in title_low:
+                continue
+            if pillar_filter and f.get("pillar") != pillar_filter:
+                continue
+            raw_obs = _trim_chapter_bleed(f.get("observation_text", ""))
+            if not raw_obs:
+                continue
+            for stop_word in ("Recommendations", "Recommendation", "3.7 ", "2.9 ", "1.8 "):
+                s_idx = raw_obs.find(stop_word, 80)
+                if s_idx > 80:
+                    raw_obs = raw_obs[:s_idx].strip()
+
+            marked = raw_obs.replace("", "\n• ").replace("•", "\n• ")
+            pts = [ _strip_rec_prefix(p) for p in marked.split("\n• ") if len(p.strip()) > 30 ]
+            if len(pts) <= 1:
+                # Split cleanly into first 3 concise sentences
+                sents = [s.strip() + ("." if not s.strip().endswith(".") else "") for s in raw_obs.split(". ") if len(s.strip()) > 35]
+                pts = sents[:3]
+            clean_pts = [
+                (p[:310].rsplit(" ", 1)[0] + "…" if len(p) > 315 else p)
+                for p in pts[:4]
+                if _clean_rec_text(p) or len(p) >= 40
+            ]
+            if not clean_pts:
+                continue
+            out.append(
+                {
+                    "conclusion_id": f.get("finding_id"),
+                    "report_id": r.report_id,
+                    "state_code": r.state_code,
+                    "state_name": r.state_name,
+                    "financial_year": r.financial_year,
+                    "chapter_no": f.get("chapter_no"),
+                    "section_no": f.get("section_no"),
+                    "pillar": f.get("pillar"),
+                    "title": f"Ch. {f.get('chapter_no')} Conclusion",
+                    "summary_points": clean_pts,
+                    "linked_indicators": f.get("linked_indicators") or [],
+                    "provenance": f.get("provenance"),
+                }
+            )
+    return out
 
 
 def _parse_float_simple(text: str) -> Optional[float]:
@@ -1008,21 +1165,12 @@ class SFARDataService:
             for f in r.bundle.get("findings", []):
                 all_findings.append(self._enrich_finding(r, f))
             for rec in r.bundle.get("recommendations", []):
-                cleaned_txt = _clean_rec_text(rec.get("rec_text", ""))
-                if not cleaned_txt:
-                    continue
-                all_recs.append({
-                    "report_id": r.report_id,
-                    "state_code": r.state_code,
-                    "state_name": r.state_name,
-                    "financial_year": r.financial_year,
-                    **rec,
-                    "rec_text": cleaned_txt,
-                })
+                all_recs.extend(_split_clean_recommendations(r, rec))
         all_recs.sort(key=lambda item: (0 if item.get("rec_source") == "chapter_end" else 1, -len(item.get("linked_indicators") or [])))
 
         economy_profile = self._extract_state_economy_profile(reps[0]) if len(reps) == 1 else None
         hierarchy_tree = self._build_hierarchy_tree(reps)
+        conclusions = _extract_conclusions(reps)
 
         return {
             "mode": "all_states" if is_all or len(reps) > 1 else "single_state",
@@ -1042,6 +1190,7 @@ class SFARDataService:
             ),
             "economy_profile": economy_profile,
             "hierarchy_tree": hierarchy_tree,
+            "conclusions": conclusions,
             "selected_fy": selected_fy,
             "map_states": map_states,
             "kpi_cards": kpi_cards,
@@ -1396,17 +1545,7 @@ class SFARDataService:
                     or (pillar_upper == "OVERVIEW" and not rec.get("linked_indicators"))
                 ):
                     continue
-                cleaned_txt = _clean_rec_text(rec.get("rec_text", ""))
-                if not cleaned_txt:
-                    continue
-                recs_out.append({
-                    "report_id": r.report_id,
-                    "state_code": r.state_code,
-                    "state_name": r.state_name,
-                    "financial_year": r.financial_year,
-                    **rec,
-                    "rec_text": cleaned_txt,
-                })
+                recs_out.extend(_split_clean_recommendations(r, rec))
         recs_out.sort(key=lambda item: (0 if item.get("rec_source") == "chapter_end" else 1, -len(item.get("linked_indicators") or [])))
 
         return {
@@ -1417,6 +1556,7 @@ class SFARDataService:
             "pillar_charts": pillar_charts,
             "tables": tables_out,
             "pdf_charts": pdf_charts_out,
+            "conclusions": _extract_conclusions(reps, pillar_filter=pillar_upper),
             "findings": findings_out,
             "recommendations": recs_out,
         }
@@ -1607,24 +1747,26 @@ class SFARDataService:
                     }
                     if p_up not in linked_pillars:
                         continue
-                cleaned_txt = _clean_rec_text(rec.get("rec_text", ""))
-                if not cleaned_txt:
-                    continue
-                if q_low and q_low not in cleaned_txt.lower():
-                    continue
-                out.append(
-                    {
-                        "report_id": r.report_id,
-                        "state_code": r.state_code,
-                        "state_name": r.state_name,
-                        "financial_year": r.financial_year,
-                        "report_number": r.metadata.get("report_number"),
-                        **rec,
-                        "rec_text": cleaned_txt,
-                    }
-                )
+                for item in _split_clean_recommendations(r, rec):
+                    if q_low and q_low not in item["rec_text"].lower():
+                        continue
+                    out.append(item)
         out.sort(key=lambda item: (0 if item.get("rec_source") == "chapter_end" else 1, -len(item.get("linked_indicators") or [])))
         return out
+
+    def get_conclusions(
+        self,
+        state_code: Optional[str] = None,
+        fy: Optional[str] = None,
+        pillar: Optional[str] = None,
+    ) -> list[dict[str, Any]]:
+        self.refresh()
+        reps = self._pick_latest_per_state(
+            self._select_reports(None if (not state_code or state_code.upper() == "ALL") else state_code, fy),
+            fy,
+        )
+        p_up = pillar.upper() if pillar and pillar.upper() != "ALL" else None
+        return _extract_conclusions(reps, pillar_filter=p_up)
 
     def get_explorer_data(
         self,

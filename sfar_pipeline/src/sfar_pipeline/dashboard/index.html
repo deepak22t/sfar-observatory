@@ -48,21 +48,25 @@
             <span aria-hidden="true">?</span>
             <span>Glossary</span>
           </button>
-          <button type="button" id="reload-data-btn" class="btn btn-ghost" title="Re-scan output directory for newly ingested SFAR bundles">
-            ↻ Refresh Data
-          </button>
         </div>
       </div>
     </div>
-
-    <nav class="pillar-nav-wrap" aria-label="SFAR thematic pillars">
-      <div id="pillar-tablist" class="pillar-tablist" role="tablist" aria-label="SFAR Fiscal Pillars and Views">
-        <!-- Populated dynamically from /api/meta + Findings view -->
-      </div>
-    </nav>
   </header>
 
-  <main id="main-content" class="main-shell">
+  <div class="app-layout">
+    <aside class="sidebar-nav" aria-label="Report Sections">
+      <div class="sidebar-heading">Report Sections</div>
+      <div id="pillar-tablist" class="sidebar-tablist" role="tablist" aria-orientation="vertical" aria-label="SFAR Fiscal Sections">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="sidebar-foot">
+        <button type="button" id="reload-data-btn" class="btn btn-ghost" style="width:100%; justify-content:flex-start" title="Reload SFAR bundles">
+          ↻ Reload Reports
+        </button>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-shell">
     <section id="status-banner" class="status-banner" hidden>
       <span id="status-banner-text"></span>
     </section>
@@ -73,7 +77,8 @@
         <p>Loading extracted SFAR reports and India States map…</p>
       </div>
     </div>
-  </main>
+    </main>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-inner">

@@ -112,7 +112,12 @@ def create_app(config: Optional[PipelineConfig] = None) -> FastAPI:
             rec_source=rec_source,
             q=q,
         )
-        return {"count": len(items), "items": items}
+        conclusions = service.get_conclusions(
+            state_code=state,
+            fy=fy,
+            pillar=pillar,
+        )
+        return {"count": len(items), "items": items, "conclusions": conclusions}
 
     @app.get("/api/glossary")
     def get_glossary(q: Optional[str] = Query(default="")) -> dict[str, Any]:
