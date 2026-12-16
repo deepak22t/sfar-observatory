@@ -79,23 +79,34 @@ _REC_CUES = (
 def _trim_chapter_bleed(text: str) -> str:
     """Stop recommendation/conclusion blobs if legacy extraction crossed into next chapter or table blocks."""
     s = " ".join((text or "").split()).strip()
+    low = s.lower()
     cut_markers = (
-        " CHAPTER ",
-        " Appendix ",
-        " APPENDIX ",
-        " 3 Financial ",
-        " 4 Quality ",
-        " 2 Budget",
-        " 3.1 ",
-        " 4.1 ",
-        " 2.1 ",
-        " Table ",
+        "chapter-",
+        "chapter i",
+        "chapter ii",
+        "chapter iii",
+        "chapter iv",
+        "chapter v",
+        "chapter 1",
+        "chapter 2",
+        "chapter 3",
+        "chapter 4",
+        "chapter 5",
+        "appendix ",
+        "3 financial ",
+        "4 quality ",
+        "2 budget",
+        "3.1 ",
+        "4.1 ",
+        "2.1 ",
+        "table ",
     )
+    earliest = len(s)
     for m in cut_markers:
-        idx = s.find(m, 80)
-        if idx > 80:
-            s = s[:idx].strip()
-    return s
+        idx = low.find(m, 60)
+        if 60 <= idx < earliest:
+            earliest = idx
+    return s[:earliest].strip()
 
 
 def _strip_rec_prefix(s: str) -> str:
@@ -116,13 +127,33 @@ def _strip_rec_prefix(s: str) -> str:
     return out
 
 
+def _strip_leading_source_noise(s: str) -> str:
+    """Strip chart-axis/caption 'Source: Office of ...' or broken 'crore. ' lead-in fragments."""
+    low = s.lower()
+    src_idx = low.find("source:")
+    if 0 <= src_idx <= 80:
+        # Advance to the first capitalized clause after common Source attribution words
+        after = s[src_idx + 7 :].strip()
+        for cue in ("Since ", "The ", "State ", "Government ", "In ", "Accordingly", "However", "Cleaning ", "PD ", "To ", "All ", "Department"):
+            pos = after.find(cue)
+            if 0 <= pos <= 95:
+                s = after[pos:].strip()
+                break
+    # Strip broken lowercase unit prefix like 'crore. In view of...'
+    if s and s[0].islower():
+        dot_pos = s.find(". ")
+        if 0 < dot_pos <= 28:
+            s = s[dot_pos + 2 :].strip()
+    return s
+
+
 def _clean_rec_text(raw_text: str) -> Optional[str]:
     """Validate and trim a single concise recommendation string (no chapter walls or table numbers)."""
-    s = _strip_rec_prefix(raw_text)
+    s = _strip_leading_source_noise(_strip_rec_prefix(raw_text))
     low = s.lower()
-    if len(s) < 28 or low.startswith(("no. source:", "source:", "table ", "chart ", "appendix ")):
+    if len(s) < 28 or low.startswith(("no. source:", "source:", "table ", "chart ", "appendix ", "chapter ", "chapter-", "this chapter")):
         return None
-    if "list of major and minor heads" in low[:90]:
+    if "list of major and minor heads" in low[:90] or "this chapter reviews" in low[:120]:
         return None
     tokens = s.split()
     alpha_words = sum(1 for t in tokens if sum(c.isalpha() for c in t) >= 2)
@@ -209,8 +240,8 @@ def _extract_conclusions(
                 sents = [s.strip() + ("." if not s.strip().endswith(".") else "") for s in raw_obs.split(". ") if len(s.strip()) > 35]
                 pts = sents[:3]
             clean_pts = [
-                (p[:310].rsplit(" ", 1)[0] + "…" if len(p) > 315 else p)
-                for p in pts[:4]
+                (p[:260].rsplit(" ", 1)[0] + "…" if len(p) > 265 else p)
+                for p in pts[:6]
                 if _clean_rec_text(p) or len(p) >= 40
             ]
             if not clean_pts:
@@ -499,6 +530,7 @@ class SFARDataService:
             "financial_years": years_sorted,
             "default_fy": years_sorted[0] if years_sorted else None,
             "pillars": get_pillar_definitions(),
+            "indicator_names": {iid: row["canonical_name"] for iid, row in self.catalogue.indicators.items()},
             "catalogue_stats": {
                 "indicators_count": len(self.catalogue.indicators),
                 "glossary_count": len(self.catalogue.glossary),

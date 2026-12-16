@@ -199,6 +199,35 @@ function renderHierarchyTreeHtml(roots, emptyMsg = "No hierarchical indicators e
   return `<div class="fiscal-tree">${roots.map((n) => renderTreeNodeHtml(n, 0)).join("")}</div>`;
 }
 
+function formatIndicatorName(iid) {
+  if (!iid) return "";
+  if (iid.startsWith("PILLAR:")) {
+    return iid.slice("PILLAR:".length).replaceAll("_", " ");
+  }
+  return store.meta?.indicator_names?.[iid] || iid.replace("SFAR.", "");
+}
+
+function renderCardFootLinksHtml({ linkedIndicators = [], tableLinks = [], reportId, pdfPage, bbox, pdfTitle }) {
+  const indLinks = (linkedIndicators || [])
+    .filter((iid) => !iid.startsWith("PILLAR:"))
+    .slice(0, 2)
+    .map((iid) => `<button type="button" class="link-btn" style="font-size:0.72rem" data-open-ind="${escapeHtml(iid)}">${escapeHtml(formatIndicatorName(iid))}</button>`);
+  const tblLinks = (tableLinks || [])
+    .slice(0, 2)
+    .map((tl) => `<button type="button" class="link-btn" style="font-size:0.72rem" data-open-table="${escapeHtml(tl.table_uid)}">${escapeHtml(tl.label)}</button>`);
+  const leftItems = [...indLinks, ...tblLinks].join(`<span class="muted-note"> • </span>`);
+  const rightPdf = reportId
+    ? `<button type="button" class="link-btn" style="font-size:0.72rem; color:var(--accent-hover)" data-open-pdf="${escapeHtml(reportId)}|${pdfPage}" data-bbox='${escapeHtml(JSON.stringify(bbox || null))}' data-title="${escapeHtml(pdfTitle || "SFAR Source")}">p.${pdfPage} ↗</button>`
+    : "";
+  if (!leftItems && !rightPdf) return "";
+  return `
+    <div class="kpi-footer" style="margin-top:auto">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:5px">${leftItems || `<span class="muted-note">CAG SFAR</span>`}</div>
+      ${rightPdf}
+    </div>
+  `;
+}
+
 function renderConclusionCardHtml(c) {
   const pdfPage = c.provenance?.pdf_page || 1;
   return `
@@ -210,10 +239,13 @@ function renderConclusionCardHtml(c) {
       <ul style="margin:2px 0; padding-inline-start:18px; font-size:0.83rem; line-height:1.42; color:var(--ink)">
         ${(c.summary_points || []).map((pt) => `<li style="margin-bottom:4px">${escapeHtml(pt)}</li>`).join("")}
       </ul>
-      <div class="chip-row">
-        ${(c.linked_indicators || []).slice(0, 3).map((iid) => `<button type="button" class="chip-btn" data-open-ind="${escapeHtml(iid)}">${escapeHtml(iid.replace("SFAR.", ""))}</button>`).join("")}
-        ${c.report_id ? `<button type="button" class="chip-btn" data-open-pdf="${escapeHtml(c.report_id)}|${pdfPage}" data-bbox='${escapeHtml(JSON.stringify(c.provenance?.bbox || null))}' data-title="Chapter ${escapeHtml(c.chapter_no)} Conclusion">Open PDF p.${pdfPage}</button>` : ""}
-      </div>
+      ${renderCardFootLinksHtml({
+        linkedIndicators: c.linked_indicators,
+        reportId: c.report_id,
+        pdfPage,
+        bbox: c.provenance?.bbox,
+        pdfTitle: `Chapter ${c.chapter_no} Conclusion`,
+      })}
     </article>
   `;
 }
@@ -759,11 +791,14 @@ function renderRecCardHtml(rec) {
         <span class="badge badge-pillar">${escapeHtml(rec.state_name)} • Ch.${escapeHtml(rec.chapter_no)}</span>
         <span class="badge ${rec.rec_source === "chapter_end" ? "badge-verified" : "badge-alert"}">${sourceBadge}</span>
       </div>
-      <p style="margin:0; font-size:0.86rem; line-height:1.45">${escapeHtml(rec.rec_text)}</p>
-      <div class="chip-row">
-        ${(rec.linked_indicators || []).map((iid) => `<button type="button" class="chip-btn" data-open-ind="${escapeHtml(iid)}">${escapeHtml(iid.replace("SFAR.", ""))}</button>`).join("")}
-        ${rec.report_id ? `<button type="button" class="chip-btn" data-open-pdf="${escapeHtml(rec.report_id)}|${pdfPage}" data-bbox='${escapeHtml(JSON.stringify(rec.provenance?.bbox || null))}' data-title="Recommendation Ch.${escapeHtml(rec.chapter_no)}">Open PDF p.${pdfPage}</button>` : ""}
-      </div>
+      <p style="margin:0; font-size:0.85rem; line-height:1.45">${escapeHtml(rec.rec_text)}</p>
+      ${renderCardFootLinksHtml({
+        linkedIndicators: rec.linked_indicators,
+        reportId: rec.report_id,
+        pdfPage,
+        bbox: rec.provenance?.bbox,
+        pdfTitle: `Recommendation Ch.${rec.chapter_no}`,
+      })}
     </article>
   `;
 }
@@ -778,18 +813,16 @@ function renderFindingCardHtml(f) {
         ${f.is_good_practice ? `<span class="badge badge-good">Good Practice</span>` : ""}
       </div>
       <h3 class="finding-title">${escapeHtml(f.title)}</h3>
-      <p class="finding-excerpt">${escapeHtml((f.observation_text || "").slice(0, 320))}${(f.observation_text || "").length > 320 ? "…" : ""}</p>
-      ${f.govt_reply_text ? `<div class="finding-subblock"><strong>Government Reply:</strong> ${escapeHtml(f.govt_reply_text.slice(0, 220))}${f.govt_reply_text.length > 220 ? "…" : ""}</div>` : ""}
-      ${f.provenance?.citation_text ? `<div class="mono-id">${escapeHtml(f.provenance.citation_text)}</div>` : ""}
-      <div class="chip-row">
-        ${(f.linked_indicators || []).slice(0, 4).map((iid) => `
-          <button type="button" class="chip-btn" data-open-ind="${escapeHtml(iid)}">${escapeHtml(iid.replace("SFAR.", ""))}</button>
-        `).join("")}
-        ${(f.referenced_table_links || []).map((tl) => `
-          <button type="button" class="chip-btn" data-open-table="${escapeHtml(tl.table_uid)}">${escapeHtml(tl.label)}</button>
-        `).join("")}
-        ${f.report_id ? `<button type="button" class="chip-btn" data-open-pdf="${escapeHtml(f.report_id)}|${pdfPage}" data-bbox='${escapeHtml(JSON.stringify(f.provenance?.bbox || null))}' data-title="${escapeHtml(f.title)}">Open PDF p.${pdfPage}</button>` : ""}
-      </div>
+      <p class="finding-excerpt">${escapeHtml((f.observation_text || "").slice(0, 300))}${(f.observation_text || "").length > 300 ? "…" : ""}</p>
+      ${f.govt_reply_text ? `<div class="finding-subblock"><strong>Government Reply:</strong> ${escapeHtml(f.govt_reply_text.slice(0, 210))}${f.govt_reply_text.length > 210 ? "…" : ""}</div>` : ""}
+      ${renderCardFootLinksHtml({
+        linkedIndicators: f.linked_indicators,
+        tableLinks: f.referenced_table_links,
+        reportId: f.report_id,
+        pdfPage,
+        bbox: f.provenance?.bbox,
+        pdfTitle: f.title,
+      })}
     </article>
   `;
 }

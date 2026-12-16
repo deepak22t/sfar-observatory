@@ -102,7 +102,7 @@ def _is_valid_recommendation_text(text: str) -> bool:
     low = clean.lower()
     if len(clean) < 28:
         return False
-    if low.startswith(("table ", "chart ", "appendix ", "no. source:", "source:")):
+    if low.startswith(("table ", "chart ", "appendix ", "chapter ", "chapter-", "no. source:", "source:")):
         return False
     tokens = clean.split()
     alpha_words = sum(1 for tok in tokens if any(c.isalpha() for c in tok) and len([c for c in tok if c.isalpha()]) >= 2)
@@ -347,7 +347,7 @@ def extract_findings_recommendations_glossary(
                 # Check if first line starts a new numbered section heading or standalone Chapter/Recommendation/Conclusion heading
                 first_line = " ".join(str(text).splitlines()[0].split())
                 low_fl = first_line.lower()
-                if len(first_line) <= 70 and (low_fl.startswith("chapter ") or low_fl in {"recommendations", "conclusion", "conclusions"}):
+                if len(first_line) <= 75 and (low_fl.startswith(("chapter ", "chapter-", "chapter:")) or low_fl in {"recommendations", "conclusion", "conclusions"}):
                     _flush_section()
                     if low_fl in {"recommendations", "conclusion", "conclusions"} and current_sec is not None:
                         chap_no = current_sec[0]
